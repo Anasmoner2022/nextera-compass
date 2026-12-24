@@ -1,0 +1,78 @@
+---
+import Frame from '../../components/Frame.astro';
+import Icon from '../../components/Icon.astro';
+import { electiveById } from '../../lib/electives';
+import { catalog } from '../../lib/catalog';
+const values=(items:string[])=>[...new Set(items)].sort();
+const extra=[
+  {label:'Guide status',key:'status',values:['Inventory only','Draft guide','Reviewed guide']},
+  {label:'Language',key:'language',values:values(catalog.map(p=>p.language))},
+  {label:'Official duration',key:'duration',values:values(catalog.map(p=>String(p.weeks)))},
+  {label:'Family',key:'family',values:values(catalog.map(p=>p.family))},
+  {label:'Topic domain',key:'domain',values:values(catalog.flatMap(p=>p.domains))},
+];
+const styles = {
+  Foundations:['code','purple'], 'ASCII Art':['terminal','mint'], 'Groupie Tracker':['layers','blue'],
+  Systems:['laptop','gold'],Algorithms:['path','rose'],Forum:['users','purple'],
+} as const;
+---
+<Frame page="projects" title="Projects">
+  <div class="page-head">
+    <h1>Project catalog</h1>
+    <p>11 core projects across two paths and 18 electives. Browse any project at any time.</p>
+    <a href="/career/options/" class="text-link">Compare optional work with your study time <Icon name="arrow" size={15}/></a>
+  </div>
+  <form id="catalog-filters" class="panel interactive" role="search" aria-label="Filter catalog">
+    <div class="filter-bar">
+      <label class="query">Search projects
+        <span><Icon name="search" size={18}/><input id="query" name="q" type="search" placeholder="Title, ID or topic" autocomplete="off"/></span>
+      </label>
+      <label>01Edu status
+        <select name="official"><option value="">All statuses</option>{['Mandatory','Optional','Open'].map(v=><option>{v}</option>)}</select>
+      </label>
+      <label>NextEra role
+        <select name="role">
+          <option value="">All roles</option><option value="Core">All core</option>
+          <option>Common core</option><option value="Progression-required (official optional)">Progression-required</option>
+          <option>Path A</option><option>Path B</option><option>Elective</option>
+        </select>
+      </label>
+    </div>
+    <details id="more-filters">
+      <summary><Icon name="filter" size={16}/><span>More filters</span><Icon name="down" size={15}/></summary>
+      <div class="extra">{extra.map(f => <label>{f.label}
+        <select name={f.key}><option value="">All</option>{f.values.map(v=><option value={v}>{f.key==='duration' ? v+' week'+(v==='1'?'':'s') : v}</option>)}</select>
+      </label>)}</div>
+    </details>
+    <button id="clear-filters" type="button" class="text-link">Clear filters</button>
+  </form>
+  <div class="results-line">
+    <p role="status" id="catalog-count">{catalog.length} projects</p>
+    <details class="guide-key">
+      <summary><Icon name="info" size={16}/>Guide status</summary>
+      <p>Inventory only means project facts and prerequisites. Draft guides include unapproved study material. A reviewed guide would have editorial sign-off. None has that status yet.</p>
+    </details>
+  </div>
+  <p id="empty" class="notice" hidden>No projects match. Try another topic or clear the filters.</p>
+  <ul class="catalog">
+    {catalog.map(p=>{
+      const [icon,tint]=styles[p.family as keyof typeof styles];
+      return <li data-item={JSON.stringify(p)}>
+        <div class="catalog-identity">
+          <span class:list={['tile',tint]}><Icon name={icon} size={21}/></span>
+          <div><a href={'/projects/'+p.slug+'/'} class="catalog-title">{p.title}</a>
+            <small>{p.id} · {p.language} · {p.weeks} {p.weeks===1?'week':'weeks'} <span class="sr">official estimate</span></small>
+          </div>
+        </div>
+        <div class="pair"><span>01Edu <b>{p.official}</b></span>
+        <span>NextEra <b>{p.role.startsWith('Progression') ? 'Progression-required' : p.role}</b></span></div>
+        <span class:list={['content-status',{drafted:p.status==='Draft guide'}]}>{p.status}{electiveById[p.id]?.compatibility==='Check first'&&<span> · Check first</span>}</span>
+        <Icon name="right" size={17}/>
+      </li>
+    })}
+  </ul>
+  <p class="fine catalog-note">Weeks come from the official overview snapshot. NextEra planning windows are shown on each project. Topic tags support discovery only. No Phase 1 student JavaScript.</p>
+  <script>
+    import '../../scripts/catalog';
+  </script>
+</Frame>

@@ -1,0 +1,86 @@
+---
+import Frame from '../../components/Frame.astro';
+import Icon from '../../components/Icon.astro';
+import { options } from '../../lib/career';
+import '../../styles/learning.css';
+import '../../styles/career.css';
+---
+<Frame page="career" title="Optional planning">
+  <div class="learn planner">
+    <a class="back-link" href="/career/">← Career</a>
+    <div class="learn-head">
+      <div class="kicker">Private planning<span>Draft</span></div>
+      <h1>Is there time for extra work?</h1>
+      <p>Compare one option with your own reports. You can skip every elective and career extension without affecting core progress or graduation.</p>
+    </div>
+    <div class="learn-grid">
+      <div class="learn-main">
+        <form id="planning-form" autocomplete="off" class="interactive panel">
+          <h2>Compare one option</h2>
+          <label>Elective or career extension
+            <select id="choice">
+              <option value="">Choose an option</option>
+              {['OPT','CE'].map(type=><optgroup label={type==='OPT'?'Elective projects':'After Forum'}>
+                {options.filter(o=>o.id.startsWith(type)).map(o=><option value={o.id} data-choice={JSON.stringify(o)}>{o.id} · {o.title}</option>)}
+              </optgroup>)}
+            </select>
+          </label>
+          <div id="item-details" hidden>
+            <div class="depth-panel">
+              <b id="item-cost"></b><p id="item-prior"></p><p class="timing-alert" id="item-warning" hidden></p>
+              <a class="text-link" id="choice-link" href="/projects/">Open the guide <Icon name="arrow" size={15}/></a>
+            </div>
+            <fieldset id="declarations">
+              <legend>Check your evidence and calendar</legend>
+              <label id="campus-rule">Applicable subject and audit
+                <select id="campus">
+                  <option value="unknown">Not confirmed</option>
+                  <option value="confirmed">I confirmed both are compatible with Phase 1</option>
+                  <option value="js">Requires JavaScript</option>
+                  <option value="conflict">Other conflict or unresolved requirement</option>
+                </select>
+              </label>
+              <label class="tick"><input type="checkbox" id="evidence"/><span id="evidence-label">I can demonstrate the prerequisites.</span></label>
+              <label class="tick"><input type="checkbox" id="resolved"/>I have addressed known learning, audit and checkpoint gaps.</label>
+              <label class="tick"><input type="checkbox" id="protected"/>This will leave scheduled core work and the next phase on time.</label>
+              <label class="tick" id="review-rule"><input type="checkbox" id="reserve"/>I have set aside separate time for the elective’s peer review and follow-up.</label>
+              <label class="hour-field">Spare focused hours after commitments
+                <input type="number" id="spare" min="0" step="any" inputmode="decimal" aria-describedby="spare-note"/>
+              </label>
+              <p class="fine" id="spare-note">Exclude scheduled learning, audit, review and buffer time. For planning, allow for the upper end of the estimate.</p>
+            </fieldset>
+            <button class="button primary" type="submit">Compare with my reports <Icon name="arrow" size={16}/></button>
+          </div>
+          <div id="decision" role="status" tabindex="-1" hidden>
+            <b id="decision-title"></b><p id="decision-message"></p>
+            <a id="decision-link" class="text-link" href="/journey/" hidden></a>
+          </div>
+          <p class="fine">This is a self-report. Compass cannot grant portal access, certify eligibility or verify professional readiness.</p>
+        </form>
+        <section class="interactive" id="preference">
+          <h2>Optional suggestions</h2>
+          <p id="choice-state" role="status"></p>
+          <button class="button secondary" id="decline" type="button">Decline all optional suggestions</button>
+          <p class="fine">Time and confirmations last for this visit only. Only your opt-out is remembered. <span data-storage-note></span></p>
+        </section>
+      </div>
+      <aside class="learn-side" aria-label="Planning rules">
+        <section class="panel">
+          <h2><Icon name="checklist" size={20}/>Reports used</h2>
+          <p id="planner-current" class="fine interactive"></p>
+          <h3>Electives</h3>
+          <p>Report learning, work and peer audit for your current core project and any named prerequisite. Resolve open gaps first.</p>
+          <h3>Career extensions</h3>
+          <p>After Forum, review the whole selected path, both readiness checks, individual evidence and checkpoint remediation. Keep time for the next phase.</p>
+          <div class="connection"><a href="/#current-project">Review current project <Icon name="arrow" size={15}/></a></div>
+          <div class="connection"><a href="/#history">View reports <Icon name="arrow" size={15}/></a></div>
+        </section>
+        <section class="panel">
+          <h2>Browse without a report</h2>
+          <div class="connection"><a href="/projects/?role=Elective">All electives <Icon name="right" size={15}/></a></div>
+          <div class="connection"><a href="/career/#extensions">Career extensions <Icon name="right" size={15}/></a></div>
+        </section>
+      </aside>
+    </div>
+  </div>
+</Frame>

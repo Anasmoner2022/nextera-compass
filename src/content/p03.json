@@ -1,0 +1,366 @@
+{
+  "projectId": "P03",
+  "revision": 1,
+  "status": "Draft",
+  "topics": [
+    {
+      "id": "NW-01",
+      "title": "IP, ports and DNS",
+      "depth": "L2",
+      "summary": "Explain how a browser finds the right service from a web address.",
+      "details": [
+        "DNS can map a hostname to one or more IPv4 or IPv6 addresses. The port selects a service on the host. HTTP defaults to 80 and HTTPS to 443.",
+        "A server binds to an address and port. Loopback reaches the current machine, so two laptops using localhost reach different listeners.",
+        "A switch forwards frames on a local network. Routers forward packets between networks. NAT can translate private addresses and ports at a network boundary."
+      ],
+      "evidence": "Label the host, port and path in a URL. Explain why a working local address can fail from a second device.",
+      "question": "Can you explain how a hostname and port lead to your Go server?",
+      "practice": "Open a local test page by hostname and then by its loopback IP. Change only the port to an unused one. Record what failed before any HTTP response arrived.",
+      "resources": [
+        "uri-authority"
+      ],
+      "related": [
+        "NW-10",
+        "NW-11"
+      ]
+    },
+    {
+      "id": "NW-02",
+      "title": "TCP and sockets",
+      "depth": "L2",
+      "summary": "Trace a new connection from the browser to a listening server.",
+      "details": [
+        "A socket is a communication endpoint. For a new TCP connection the client sends SYN, the server replies SYN-ACK and the client acknowledges with ACK.",
+        "TCP delivers an ordered byte stream and retransmits missing data. A read can contain only part of a message. UDP carries datagrams without these delivery guarantees.",
+        "Follow the layers as HTTP bytes travel in TCP segments, IP packets and link frames. Recognize OSI as another model of the same journey. HTTPS uses TLS to protect the exchange.",
+        "Latency measures delay. Bandwidth describes capacity. Throughput measures how much data actually arrives per unit of time."
+      ],
+      "evidence": "Sketch both endpoints, label the handshake and show where the first HTTP bytes travel.",
+      "question": "Can you trace a fresh TCP connection and explain what TCP guarantees?",
+      "practice": "Draw the three handshake messages between a browser and a server. Mark where a missing packet could cause a retransmission and where an HTTP request would begin.",
+      "resources": [
+        "tcp-handshake",
+        "http-flow"
+      ],
+      "related": [
+        "NW-03",
+        "NW-11",
+        "WS-01"
+      ]
+    },
+    {
+      "id": "NW-04",
+      "title": "HTTP messages",
+      "depth": "L2",
+      "summary": "Read a raw HTTP/1.1 request and explain the response it receives.",
+      "details": [
+        "Read the method, target and version on the request line. Header lines end with CRLF, a carriage return and line feed. An empty line separates headers from any body.",
+        "A response starts with a version and status code. For a redirect, follow the Location header to the next request. HTTP is stateless even if the connection stays open.",
+        "GET retrieves a representation. POST submits data for processing. Explain the intent of other methods such as PUT and DELETE without adding routes for them."
+      ],
+      "evidence": "Annotate one request and response. Point to the blank line, explain the body and distinguish a redirect from the response that follows it.",
+      "question": "Can you read a raw HTTP exchange and locate the method, headers, body and status?",
+      "practice": "Use an HTTP client in verbose HTTP/1.1 mode against a local form. Compare GET and POST, mark each header boundary and explain which fields traveled in the body.",
+      "resources": [
+        "http-messages",
+        "http-flow"
+      ],
+      "related": [
+        "NW-03",
+        "NW-10"
+      ]
+    },
+    {
+      "id": "BE-01",
+      "title": "Server and handlers",
+      "depth": "L3",
+      "summary": "Connect a browser form to a Go handler and render HTML on the server.",
+      "details": [
+        "Trace startup, listening, request dispatch and shutdown. Route by method and path. Distinguish URL query values from fields in a submitted form.",
+        "Use GET to display a form and POST to process it. Keep HTTP decisions separate from the reusable renderer. Pass the result to a template and return it in the response.",
+        "Handlers can run at the same time. Keep each submission's values local to its request and identify mutable state that multiple requests could share."
+      ],
+      "evidence": "Demonstrate two different submissions without one affecting the other. Independently change a route or handler outside your team role and explain the result.",
+      "question": "Can you change a handler and show how two requests keep their inputs separate?",
+      "practice": "Make a small Go greeting form with GET and POST. Submit two names in different tabs, then change the form action and route together. Explain where each name lives.",
+      "resources": [
+        "go-server",
+        "go-form"
+      ],
+      "related": [
+        "BE-02",
+        "FE-05",
+        "FE-06",
+        "SA-03"
+      ]
+    },
+    {
+      "id": "WS-02",
+      "title": "Validation and safe rendering",
+      "depth": "L3",
+      "summary": "Check untrusted input on the server and display submitted text safely.",
+      "details": [
+        "A client can bypass browser controls. Validate required fields and allowed choices in Go before using them. Distinguish a malformed request from a valid request for a missing resource.",
+        "Choose a status before writing a body. Distinguish success (200), bad input (400), missing resources (404) and unexpected server failures (500). Check unsupported methods separately.",
+        "Pass ordinary text to a trusted HTML template. Contextual escaping keeps user input from becoming executable markup. Avoid exposing internal failure details in the response."
+      ],
+      "evidence": "Show one rejected submission and one safely displayed value containing angle brackets. Justify the status and resulting HTML for each.",
+      "question": "Can you reject invalid input on the server and show that user text stays text?",
+      "practice": "Send a request with a required field missing directly to a local test form. Then submit a name containing <b> as text. Check the status and page source for both responses.",
+      "resources": [
+        "go-escaping",
+        "go-form"
+      ],
+      "related": [
+        "WS-05",
+        "BE-03"
+      ]
+    },
+    {
+      "id": "TD-03",
+      "title": "HTTP testing",
+      "depth": "L3",
+      "summary": "Reproduce a failed request and turn the failure into a repeatable test.",
+      "details": [
+        "Inspect method, path, submitted fields, status and response using the browser's Network panel. Replay the request with an HTTP client to separate a browser issue from a server issue.",
+        "Exercise a handler with a test request and record its response. Assert both the status and meaningful body content. Include normal input, malformed input and a missing route.",
+        "Predict the result before each run. Break one expectation deliberately, explain the failure and restore the correct behavior."
+      ],
+      "evidence": "Capture a valid and a rejected POST in DevTools. Compare the payload, headers, status and response with an HTTP client replay. Run independent success and failure tests that assert both response code and body. Show a failing test and the targeted fix.",
+      "question": "Can you trace a failed POST from the raw request to the response and show the test that detected it?",
+      "practice": "For a separate form, omit a field and replay the POST outside the browser. Write a handler test for that failure and a second for valid input. Check status and body in both.",
+      "resources": [
+        "go-recorder",
+        "network-tools"
+      ],
+      "related": [
+        "NW-10",
+        "BE-03"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "id": "uri-authority",
+      "title": "URI authority",
+      "publisher": "MDN",
+      "section": "Syntax · host and port",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/URI/Reference/Authority#syntax",
+      "priority": "Essential",
+      "why": "Identify the listener a browser will contact from a URL.",
+      "level": "L2",
+      "format": "Reference",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Annotate a URL and predict which part changes to reach a different listening service."
+    },
+    {
+      "id": "tcp-handshake",
+      "title": "TCP handshake",
+      "publisher": "MDN",
+      "section": "The three steps that establish a connection",
+      "url": "https://developer.mozilla.org/en-US/docs/Glossary/TCP_handshake",
+      "priority": "Essential",
+      "why": "Trace SYN, SYN-ACK and ACK before the first request.",
+      "level": "L2",
+      "format": "Reference",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Draw the three messages and identify the first point at which the connection is established."
+    },
+    {
+      "id": "http-messages",
+      "title": "HTTP messages",
+      "publisher": "MDN",
+      "section": "Anatomy of an HTTP message through HTTP responses",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Messages#anatomy_of_an_http_message",
+      "priority": "Essential",
+      "why": "Compare a form submission with the server’s reply line by line. Stop before HTTP/2.",
+      "level": "L2",
+      "format": "Guide",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Label the start line, header boundaries, body and response status in a captured exchange."
+    },
+    {
+      "id": "http-flow",
+      "title": "Overview of HTTP",
+      "publisher": "MDN",
+      "section": "HTTP flow",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview#http_flow",
+      "priority": "Recommended",
+      "why": "Relate a TCP connection to the messages sent over it.",
+      "level": "L2",
+      "format": "Guide",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Trace a request and its response, then explain when a connection can be reused."
+    },
+    {
+      "id": "go-server",
+      "title": "net/http",
+      "publisher": "Go",
+      "section": "Servers",
+      "url": "https://pkg.go.dev/net/http#hdr-Servers",
+      "priority": "Essential",
+      "why": "Connect a listening address to a handler and trace where the response is written.",
+      "level": "L3",
+      "format": "Reference",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Trace a test request from listener to handler and describe a startup failure."
+    },
+    {
+      "id": "go-form",
+      "title": "net/http",
+      "publisher": "Go",
+      "section": "Request.ParseForm",
+      "url": "https://pkg.go.dev/net/http#Request.ParseForm",
+      "priority": "Essential",
+      "why": "Compare query values with submitted form values and check parsing errors before validation.",
+      "level": "L3",
+      "format": "Reference",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Compare form and URL query values for a GET and a POST."
+    },
+    {
+      "id": "go-escaping",
+      "title": "html/template",
+      "publisher": "Go",
+      "section": "Contexts · introductory example",
+      "url": "https://pkg.go.dev/html/template#hdr-Contexts",
+      "priority": "Essential",
+      "why": "Compare how a template treats one value in a URL and in visible text.",
+      "level": "L3",
+      "format": "Reference",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Show that an HTML-like value appears as text and explain the escaping context."
+    },
+    {
+      "id": "go-recorder",
+      "title": "net/http/httptest",
+      "publisher": "Go",
+      "section": "ResponseRecorder · example",
+      "url": "https://pkg.go.dev/net/http/httptest#example-ResponseRecorder",
+      "priority": "Essential",
+      "why": "Test a handler’s status, headers and body without opening a port.",
+      "level": "L3",
+      "format": "Reference",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Run independent success and failure tests that assert both response code and body."
+    },
+    {
+      "id": "network-tools",
+      "title": "Inspect network activity",
+      "publisher": "Chrome DevTools",
+      "section": "Inspect a resource's details",
+      "url": "https://developer.chrome.com/docs/devtools/network#details",
+      "priority": "Recommended",
+      "why": "Use the Headers and Response tabs to diagnose one failing request.",
+      "level": "L3",
+      "format": "Tutorial",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Capture a valid and a rejected POST in DevTools. Compare the payload, headers, status and response with an HTTP client replay."
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "CP03",
+      "week": 6,
+      "title": "IP, ports and DNS",
+      "topics": [
+        "NW-01"
+      ],
+      "summary": "Explain how a name resolves to an address and how a port identifies a listening service. The common syllabus also includes maps, hashing, indexing, structure selection, relations and functions.",
+      "practice": "Sketch the route from a hostname to a running service. Predict how a failed name lookup differs from reaching the wrong port."
+    },
+    {
+      "id": "CP04",
+      "week": 8,
+      "title": "Client, server and raw HTTP",
+      "topics": [
+        "NW-04"
+      ],
+      "summary": "Read both sides of an HTTP/1.1 exchange, including methods, status, CRLF boundaries and body. Search, sorting and growth rates are also part of the common syllabus.",
+      "practice": "Mark the request line, headers and body on an unrelated form submission. Find the status in the response and explain what the client would do next."
+    }
+  ],
+  "pitfalls": [
+    {
+      "title": "Assuming POST encrypts the form",
+      "detail": "POST describes how the server should handle a request. HTTPS provides protection in transit. Never use real personal data in practice traces."
+    },
+    {
+      "title": "Relying on browser validation alone",
+      "detail": "An HTTP client can send fields that the form never offered. Repeat the request without a required field and check the server’s response."
+    },
+    {
+      "title": "Stopping at a 200 response",
+      "detail": "Inspect the body too. A broken template or the wrong output can hide behind a successful status."
+    },
+    {
+      "title": "Sharing the latest submission across requests",
+      "detail": "Two requests may overlap. Trace which handler owns each piece of mutable data and show that one request cannot overwrite another’s result."
+    }
+  ],
+  "ai": [
+    "Describe one behavior, its constraints and the expected result before asking for help. Remove private data from shared traces.",
+    "Check generated suggestions against the subject and allowed packages. Try a counterexample, such as a missing field or HTML-like text.",
+    "Run the tests, explain every change and make a second change independently."
+  ],
+  "recommended": [
+    "Compare browser and command-line traces of the same redirect.",
+    "Explore how subnet boundaries affect routing after you can explain the basic connection."
+  ],
+  "exclusions": [
+    "JavaScript and client frameworks",
+    "Databases and cloud deployment",
+    "TCP socket programming and advanced synchronization",
+    "Advanced HTTP versions and WebSockets"
+  ],
+  "outcomes": [
+    "Trace a request from the browser to your Go server.",
+    "Handle GET and POST requests with HTML forms.",
+    "Validate input and render ASCII art safely in a template.",
+    "Test handlers and diagnose errors using HTTP status codes."
+  ],
+  "prior": {
+    "question": "Can you call the renderer from Go without a terminal and test the output, including spaces and newlines?",
+    "practice": "Call your renderer with a two-line input in a separate Go test. Compare the exact output, then test a missing banner. Keep terminal input outside the rendering function."
+  },
+  "defense": {
+    "question": "Can you explain the whole app and independently change a handler outside your original team role?",
+    "practice": "Ask a teammate to choose an unfamiliar route. Predict how a change will affect the response, modify it yourself and demonstrate the result with a test."
+  },
+  "days": [
+    "Follow a browser request. Trace a hostname to a listening port and sketch the TCP handshake.",
+    "Annotate a raw HTTP/1.1 exchange. Compare a GET, a POST and a redirect.",
+    "Connect your renderer. Test route dispatch and form parsing with two distinct inputs.",
+    "Render a result in a template. Demonstrate that separate requests keep their values isolated.",
+    "Handle failures and test. Bypass the form controls and check status codes and escaping.",
+    "Compare DevTools Network traces with an HTTP client replay. Write passing and failing handler tests.",
+    "Prepare for peer review. Document startup and independently change a handler outside your usual role."
+  ]
+}

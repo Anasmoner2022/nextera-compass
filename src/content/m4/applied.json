@@ -1,0 +1,1910 @@
+{
+  "BE-01": {
+    "title": "HTTP servers and handlers",
+    "aliases": [
+      "web server",
+      "net/http",
+      "request lifecycle",
+      "ServeHTTP",
+      "response writer"
+    ],
+    "purpose": "A listening server accepts connections and dispatches requests to handlers. Each handler reads a request and chooses the status, headers and body for its response.",
+    "prior": [
+      "NW-01",
+      "NW-03",
+      "NW-04"
+    ],
+    "related": [
+      "BE-02",
+      "BE-09",
+      "TD-03"
+    ],
+    "practice": "Run a local Go page that shows a different greeting for two paths. Trace one request from startup to the response. Stop the server and repeat the request.",
+    "evidence": "Show the trace and explain how a stopped server differs from a running server that cannot find a page.",
+    "readings": [
+      "P03:go-server",
+      "P03:http-flow"
+    ]
+  },
+  "BE-02": {
+    "title": "Routing and request inputs",
+    "aliases": [
+      "HTTP methods",
+      "GET",
+      "POST",
+      "URL path",
+      "query parameters",
+      "form data",
+      "method not allowed"
+    ],
+    "purpose": "A route connects a method and path to an action. Query parameters and form fields can carry similar names but come from different parts of a request.",
+    "prior": [
+      "BE-01",
+      "NW-04"
+    ],
+    "related": [
+      "FE-05",
+      "WS-02",
+      "TD-03"
+    ],
+    "practice": "Sketch a search form and a submission form for a local noticeboard. Inspect where each sends its fields. Predict the outcome of an unknown path and of an unsupported method on a known path.",
+    "evidence": "Show a method and path table with input sources, expected responses and observed responses. Explain any differences.",
+    "readings": [
+      "P03:go-form",
+      "P04:form-http",
+      "P03:http-messages"
+    ]
+  },
+  "BE-03": {
+    "title": "Failure handling and user feedback",
+    "aliases": [
+      "error mapping",
+      "response status",
+      "bad request",
+      "not found",
+      "server error",
+      "failure isolation"
+    ],
+    "purpose": "A handler translates failures into responses. Separating invalid input, missing records and internal failures helps the user decide what to do next and keeps one request’s error local.",
+    "prior": [
+      "PG-07",
+      "BE-01"
+    ],
+    "related": [
+      "SA-06",
+      "FE-07",
+      "TD-05"
+    ],
+    "practice": "Give a small lookup handler a malformed key, an absent key and a simulated read failure. Follow each with a valid lookup. Decide what the user and maintainer each need to know.",
+    "evidence": "Compare statuses and visible messages, then show that a later valid request still succeeds without inheriting error details.",
+    "readings": [
+      "P03:http-messages",
+      "P03:go-recorder"
+    ]
+  },
+  "BE-04": {
+    "title": "JSON and data contracts",
+    "aliases": [
+      "serialization",
+      "deserialization",
+      "marshal",
+      "unmarshal",
+      "JSON encoding",
+      "JSON decoding",
+      "API schema"
+    ],
+    "purpose": "A JSON data contract describes field names, types and required values. A decoder can accept a document that still lacks information the application needs.",
+    "prior": [
+      "PG-05",
+      "PG-07",
+      "PG-09"
+    ],
+    "related": [
+      "NW-05",
+      "BE-05",
+      "SA-03"
+    ],
+    "practice": "Decode small station records from a local fixture. Compare a missing ID, a mistyped ID, malformed JSON and an explicit zero. Encode a valid record again and inspect the result.",
+    "evidence": "Show where syntax, type and required-field checks occur. Explain which values survive a round trip and why.",
+    "readings": [
+      "P06:json-codec",
+      "P06:io-contract"
+    ]
+  },
+  "BE-05": {
+    "title": "Identity and relationships",
+    "aliases": [
+      "entities",
+      "domain model",
+      "ID indexing",
+      "record lookup",
+      "data mapping"
+    ],
+    "purpose": "A stable identifier connects records across data sources. Mapping by identity keeps relationships intact when order or display names change.",
+    "prior": [
+      "DS-02",
+      "DM-02",
+      "BE-04"
+    ],
+    "related": [
+      "DS-09",
+      "SA-05",
+      "DB-02"
+    ],
+    "practice": "Join two local lists of performances and venues by venue ID. Shuffle one list, repeat a name and remove a referenced venue. Compare scanning with building a lookup map.",
+    "evidence": "Show that valid matches survive reordering, explain the missing reference and justify the memory cost of the lookup.",
+    "readings": [
+      "P06:map-lookup",
+      "P06:json-codec"
+    ]
+  },
+  "BE-06": {
+    "title": "Business rules and state changes",
+    "aliases": [
+      "domain logic",
+      "semantic validation",
+      "state transition",
+      "invariant",
+      "filters"
+    ],
+    "purpose": "Fields can have valid types while the requested change violates a rule. An invariant describes what must remain true before and after each accepted change.",
+    "prior": [
+      "PS-02",
+      "PS-06",
+      "BE-05"
+    ],
+    "related": [
+      "WS-02",
+      "DB-06",
+      "SA-05"
+    ],
+    "practice": "Model a reading club with a seat limit. Try one booking, a duplicate, a booking after the room fills and a cancellation. Compare the resulting member list with a filtered view.",
+    "evidence": "Trace accepted and rejected changes. Show that the capacity rule holds and explain why filtering a view leaves the underlying records intact.",
+    "readings": [
+      "P10:input-rules",
+      "P10:select-clauses"
+    ]
+  },
+  "BE-07": {
+    "title": "Registration, identity and permissions",
+    "aliases": [
+      "authentication",
+      "authorization",
+      "authn",
+      "authz",
+      "sign in",
+      "user scope",
+      "registration"
+    ],
+    "purpose": "Registration creates an identity. Authentication establishes who is making a request, while authorization checks whether that identity can perform an action on a particular record.",
+    "prior": [
+      "BE-02",
+      "BE-06"
+    ],
+    "related": [
+      "BE-08",
+      "WS-03",
+      "WS-08"
+    ],
+    "practice": "Use two synthetic users in a local exercise. Compare duplicate registration, a successful sign-in, a failed sign-in and an attempt to change a record belonging to the other user.",
+    "evidence": "Show distinct identity and permission decisions, including denial for a signed-in user. Check that the denied change left the record intact.",
+    "readings": [
+      "P10:permissions",
+      "P10:password-storage"
+    ]
+  },
+  "BE-08": {
+    "title": "Server-side session lifecycle",
+    "aliases": [
+      "login session",
+      "session cookie",
+      "renewal",
+      "expiration",
+      "logout",
+      "single session"
+    ],
+    "purpose": "A session links separate requests to server-side state. Renewal, expiry and logout each change which session references the server will accept.",
+    "prior": [
+      "NW-04",
+      "BE-07"
+    ],
+    "related": [
+      "WS-07",
+      "WS-08",
+      "TD-03"
+    ],
+    "practice": "Using disposable users in a local test, follow sign-in, a later request, renewal, expiry and logout. Compare two browser sessions with the rule in the applicable subject.",
+    "evidence": "Present a timeline of allowed and denied requests with all token values removed. Show which server decision ends access.",
+    "readings": [
+      "P10:session-lifetime"
+    ]
+  },
+  "BE-09": {
+    "title": "Request isolation and cancellation",
+    "aliases": [
+      "request context",
+      "context cancellation",
+      "concurrent requests",
+      "shared state",
+      "timeout"
+    ],
+    "purpose": "Two requests can overlap. Request-local data belongs to one operation, while shared mutable state needs coordination. Cancellation signals that work may no longer be needed.",
+    "prior": [
+      "OS-06",
+      "BE-01"
+    ],
+    "related": [
+      "OS-08",
+      "SA-05",
+      "TD-07"
+    ],
+    "practice": "Trace two overlapping local requests with different inputs. Mark the values each owns and the resources they share. Imagine the first client leaves while a lookup is pending.",
+    "evidence": "Explain what should continue for the second client, what can stop for the first and which resources still need cleanup.",
+    "readings": [
+      "P06:map-concurrency"
+    ]
+  },
+  "BE-10": {
+    "title": "Coordinating persistent changes",
+    "aliases": [
+      "persistence boundary",
+      "transaction failure",
+      "commit",
+      "rollback",
+      "storage errors"
+    ],
+    "purpose": "A request may require several writes to succeed together. The response must reflect the final storage outcome, including a failure while committing the changes.",
+    "prior": [
+      "BE-03",
+      "BE-06"
+    ],
+    "related": [
+      "DB-08",
+      "DB-11",
+      "SA-06"
+    ],
+    "practice": "Use a disposable booking database. Record a reservation and its seat allocation as one operation. Force a failure after the first write and compare the result with a successful run.",
+    "evidence": "Show the rows before and after each request. Identify where the transaction ends, which failure is reported and why a partial change cannot be presented as success.",
+    "readings": [
+      "P10:go-transaction",
+      "P10:acid-concurrency"
+    ]
+  },
+  "DB-01": {
+    "title": "Relational data and SQLite",
+    "aliases": [
+      "DBMS",
+      "database management system",
+      "schema",
+      "data types",
+      "embedded database",
+      "tables"
+    ],
+    "purpose": "A relational schema defines tables, columns and rules for stored facts. SQLite runs inside the application process, so a local file can hold a database across program runs.",
+    "prior": [
+      "PS-02",
+      "DM-02"
+    ],
+    "related": [
+      "DB-02",
+      "DB-06",
+      "SD-05"
+    ],
+    "practice": "Create a disposable SQLite file for a tool library. Pick names and types for tool records. Insert two rows, close the program and reopen the file.",
+    "evidence": "Show the schema beside the stored rows. Explain what the database manages and which data remains after the program exits.",
+    "readings": [
+      "P10:schema-rules"
+    ]
+  },
+  "DB-02": {
+    "title": "Entity relationships and cardinality",
+    "aliases": [
+      "ERD",
+      "entity relationship diagram",
+      "one to many",
+      "many to many",
+      "data modeling"
+    ],
+    "purpose": "A diagram connects the things you store to the relationships between them. Cardinality describes how many records can participate on each side.",
+    "prior": [
+      "DM-02",
+      "DB-01"
+    ],
+    "related": [
+      "BE-05",
+      "DB-03",
+      "DB-07"
+    ],
+    "practice": "Draw members, events and registrations for a reading club. Include a member with no registrations and an event with two members. Decide which relationships can be absent.",
+    "evidence": "Explain both directions of each relationship on the diagram. Trace the sample records and identify an impossible link.",
+    "readings": [
+      "P10:entity-keys"
+    ]
+  },
+  "DB-03": {
+    "title": "Keys and junction tables",
+    "aliases": [
+      "primary key",
+      "PK",
+      "foreign key",
+      "FK",
+      "candidate key",
+      "composite key",
+      "join table"
+    ],
+    "purpose": "A candidate key uniquely identifies a row with no unnecessary columns. A primary key is the candidate selected as the row identifier. A junction table can use two foreign keys together to represent a many-to-many relationship.",
+    "prior": [
+      "DB-01",
+      "DB-02"
+    ],
+    "related": [
+      "DB-06",
+      "DB-07"
+    ],
+    "practice": "Model enrollment in classes where each student can join a particular class once. Give two students the same name. Try a repeated enrollment and a reference to an absent class.",
+    "evidence": "Identify candidate and chosen keys. Explain what the composite key prevents and what the foreign keys protect.",
+    "readings": [
+      "P10:entity-keys",
+      "P10:schema-rules"
+    ]
+  },
+  "DB-04": {
+    "title": "SQL statements and filtered results",
+    "aliases": [
+      "DDL",
+      "DML",
+      "CRUD",
+      "CREATE TABLE",
+      "INSERT",
+      "SELECT",
+      "UPDATE",
+      "DELETE",
+      "WHERE",
+      "ORDER BY",
+      "DISTINCT",
+      "LIMIT"
+    ],
+    "purpose": "Schema statements describe the shape of a table. Data statements create, read, update and delete records. Filters, ordering and limits determine which rows the caller sees.",
+    "prior": [
+      "DB-01",
+      "DB-03"
+    ],
+    "related": [
+      "DB-05",
+      "BE-06",
+      "WS-04"
+    ],
+    "practice": "Create a small SQLite catalog with repeated categories and ties in price. Insert items, edit a price and delete one item. Compare a list of distinct categories with the first three items in a deterministic order.",
+    "evidence": "Show before and after rows. Predict which ties appear at the limit and explain the ordering that makes the result repeatable.",
+    "readings": [
+      "P10:select-clauses",
+      "P10:data-changes",
+      "P10:schema-rules"
+    ]
+  },
+  "DB-05": {
+    "title": "Joins, grouping and aggregates",
+    "aliases": [
+      "SQL JOIN",
+      "LEFT JOIN",
+      "COUNT",
+      "aggregate functions",
+      "GROUP BY",
+      "HAVING",
+      "subqueries"
+    ],
+    "purpose": "Joining tables can multiply rows or leave some records unmatched. Grouping defines the unit being counted. HAVING filters completed groups, and a subquery supplies results to another statement.",
+    "prior": [
+      "DB-03",
+      "DB-04"
+    ],
+    "related": [
+      "DB-07",
+      "TD-08"
+    ],
+    "practice": "List event registration counts for an empty event and two populated events. Compare an inner join with a left join. Filter the grouped counts, then explain a subquery that finds registered members.",
+    "evidence": "Predict the joined rows before counting them. Explain the empty event’s count and how a row filter differs from a group filter.",
+    "readings": [
+      "P10:query-relations",
+      "P10:select-clauses"
+    ]
+  },
+  "DB-06": {
+    "title": "Constraints and data integrity",
+    "aliases": [
+      "referential integrity",
+      "foreign key enforcement",
+      "UNIQUE",
+      "NOT NULL",
+      "CHECK",
+      "database validation"
+    ],
+    "purpose": "Constraints protect stored facts across callers. Application validation can give earlier feedback, while the database enforces declared rules when data changes. SQLite foreign key enforcement must be checked for each connection.",
+    "prior": [
+      "DB-03",
+      "DB-04"
+    ],
+    "related": [
+      "BE-06",
+      "DB-08",
+      "WS-02"
+    ],
+    "practice": "In a disposable database, verify foreign key enforcement. Try a valid enrollment, a duplicate and an enrollment with a missing student. Compare direct writes with the same operations through a form.",
+    "evidence": "Identify which rule rejected each invalid row, inspect the final table and explain where a helpful message belongs.",
+    "readings": [
+      "P10:sqlite-foreign",
+      "P10:schema-rules"
+    ]
+  },
+  "DB-07": {
+    "title": "Normalization and dependencies",
+    "aliases": [
+      "1NF",
+      "2NF",
+      "3NF",
+      "first normal form",
+      "second normal form",
+      "third normal form",
+      "functional dependency",
+      "redundancy"
+    ],
+    "purpose": "Repeated facts can disagree after an update. First normal form keeps each field to one value in its domain. Second normal form addresses partial dependencies on a candidate key, and third normal form addresses transitive dependencies involving non-key attributes.",
+    "prior": [
+      "DB-02",
+      "DB-03"
+    ],
+    "related": [
+      "DB-06",
+      "DM-02"
+    ],
+    "practice": "Reshape a list of members with several workshops in one field into rows in first normal form. For a membership and workshop key, mark which facts depend on only one part and which depend through another fact.",
+    "evidence": "Present the revised rows and keys. Explain a partial dependency and a transitive dependency, and connect each to the appropriate normal form.",
+    "readings": [
+      "P10:normal-forms",
+      "P10:entity-keys"
+    ]
+  },
+  "DB-08": {
+    "title": "Transactions, ACID and rollback",
+    "aliases": [
+      "atomicity",
+      "consistency",
+      "isolation",
+      "durability",
+      "COMMIT",
+      "ROLLBACK",
+      "contention"
+    ],
+    "purpose": "A transaction groups related database operations. Atomicity covers all-or-nothing changes, consistency concerns valid states, isolation governs overlapping work and durability protects committed changes.",
+    "prior": [
+      "DB-04",
+      "DB-06"
+    ],
+    "related": [
+      "BE-10",
+      "DB-11",
+      "TD-07"
+    ],
+    "practice": "Move an inventory item between two rooms in a local SQLite fixture. Complete one transfer. In another, force the second write to fail and roll back. Consider a second request for the same item.",
+    "evidence": "Show both final states and the failed write. Explain the invariant, the rollback and what could happen when two transfers compete.",
+    "readings": [
+      "P10:acid-concurrency",
+      "P10:go-transaction"
+    ]
+  },
+  "DB-09": {
+    "title": "Indexes and query plans",
+    "aliases": [
+      "EXPLAIN QUERY PLAN",
+      "SQLite index",
+      "table scan",
+      "index scan",
+      "lookup cost",
+      "query optimization"
+    ],
+    "purpose": "An index gives the database another way to find rows. Its storage and maintenance costs matter even when the planner chooses a table scan.",
+    "prior": [
+      "DB-04",
+      "PS-04"
+    ],
+    "related": [
+      "AL-01",
+      "TD-06"
+    ],
+    "practice": "On the same SQLite fixture, inspect the plan for a filtered lookup before and after adding a relevant index. Repeat with a filter that matches most rows.",
+    "evidence": "Compare the plans and check that the returned records agree. Explain one benefit, one write cost and why a plan might stay unchanged.",
+    "readings": [
+      "P10:sqlite-plan",
+      "P10:plan-detail"
+    ]
+  },
+  "DB-10": {
+    "title": "Schema changes and data preservation",
+    "aliases": [
+      "migration",
+      "schema initialization",
+      "ALTER TABLE",
+      "schema evolution",
+      "existing database"
+    ],
+    "purpose": "Initialization creates a usable starting schema. A migration changes an existing one while protecting previously stored data. The starting version determines which change is appropriate.",
+    "prior": [
+      "DB-01",
+      "DB-04",
+      "DB-06"
+    ],
+    "related": [
+      "SD-05",
+      "SD-06"
+    ],
+    "practice": "Use a copy of a tiny fixture to plan adding a new field. Compare startup against an empty file and against existing rows. Predict what a second startup should do.",
+    "evidence": "Describe the order of changes, how older rows receive valid values and how you would detect data loss or a repeated migration.",
+    "readings": [
+      "P10:schema-rules"
+    ]
+  },
+  "DB-11": {
+    "title": "Using database/sql in Go",
+    "aliases": [
+      "sql.DB",
+      "database/sql",
+      "connection pool",
+      "Query",
+      "Exec",
+      "Scan",
+      "rows.Close",
+      "SQL parameters",
+      "sql.Tx"
+    ],
+    "purpose": "A Go database handle manages a connection pool. Statements that return rows need scanning and cleanup. Grouped writes must use the transaction handle so the operations share a transaction.",
+    "prior": [
+      "PG-07",
+      "PG-08",
+      "DB-04",
+      "DB-08"
+    ],
+    "related": [
+      "BE-10",
+      "WS-04",
+      "TD-07"
+    ],
+    "practice": "Write a local Go exercise that lists borrowed tools using a bound parameter and records a return. Compare a query that produces rows with an update. Simulate a scan failure and a failed transaction.",
+    "evidence": "Trace query, scan, iteration error checks and cleanup. Show how you report an update failure and where the transaction commits or rolls back.",
+    "readings": [
+      "P10:go-query",
+      "P10:go-pool",
+      "P10:go-transaction"
+    ]
+  },
+  "FE-01": {
+    "title": "Semantic HTML",
+    "aliases": [
+      "document structure",
+      "landmarks",
+      "headings",
+      "HTML elements",
+      "semantic markup"
+    ],
+    "purpose": "HTML elements communicate what content means. A heading identifies a section, a link leads somewhere and a button triggers an action. A page should still make sense before styling.",
+    "prior": [
+      "NW-03"
+    ],
+    "related": [
+      "FE-04",
+      "FE-05",
+      "FE-07"
+    ],
+    "practice": "Mark up a local timetable with a page title, navigation, one main task and a list of departures. Disable the stylesheet and follow the reading order.",
+    "evidence": "Explain why you chose each structural element. Show how someone can identify the next departure and navigate the page without visual cues alone.",
+    "readings": [
+      "P04:html-structure"
+    ]
+  },
+  "FE-02": {
+    "title": "CSS cascade and box sizing",
+    "aliases": [
+      "CSS selectors",
+      "specificity",
+      "source order",
+      "box model",
+      "margin",
+      "padding",
+      "border",
+      "box-sizing"
+    ],
+    "purpose": "The cascade resolves competing style declarations. Specificity and source order help decide which rule wins. A box’s content, padding, border and margin affect how much space it occupies.",
+    "prior": [
+      "FE-01"
+    ],
+    "related": [
+      "FE-03",
+      "FE-04"
+    ],
+    "practice": "Give a notice two competing style rules and a fixed width. Predict the winning rule and total space used. Change the selector and box sizing one at a time, then inspect the computed styles.",
+    "evidence": "Explain why one declaration wins. Reconcile the measured width with content, padding and borders, and identify the margin separately.",
+    "readings": [
+      "P04:css-cascade",
+      "P04:css-box"
+    ]
+  },
+  "FE-03": {
+    "title": "Responsive layouts with Flexbox",
+    "aliases": [
+      "responsive design",
+      "Flexbox",
+      "media queries",
+      "breakpoint",
+      "flex wrap",
+      "CSS Grid"
+    ],
+    "purpose": "A flex container distributes space along an axis. Wrapping and media queries help preserve readable content as available width changes. Grid is a recommended extension.",
+    "prior": [
+      "FE-02"
+    ],
+    "related": [
+      "FE-04",
+      "FE-07"
+    ],
+    "practice": "Lay out a label, a control and a long result using Flexbox. Narrow the viewport until the content becomes hard to use. Try wrapping or a media query at that point, then retest at a wider size.",
+    "evidence": "Show both widths and explain the content constraint that motivated the breakpoint. Check that controls remain reachable and important output stays visible.",
+    "readings": [
+      "P04:css-flex",
+      "P04:css-queries",
+      "P04:css-grid"
+    ]
+  },
+  "FE-04": {
+    "title": "From HTML and CSS to pixels",
+    "aliases": [
+      "DOM",
+      "CSSOM",
+      "render tree",
+      "computed styles",
+      "layout",
+      "paint",
+      "browser rendering"
+    ],
+    "purpose": "A browser builds a document tree from HTML and a style model from CSS. Style calculation resolves values, layout determines geometry and painting draws the visible result.",
+    "prior": [
+      "FE-01",
+      "FE-02"
+    ],
+    "related": [
+      "FE-03",
+      "NW-10",
+      "TD-04"
+    ],
+    "practice": "Compare two local changes in browser tools. First change a heading’s color, then increase its size enough to wrap. Predict the impact on the paragraph below it.",
+    "evidence": "Draw the stages from parsing to paint. Relate the inspected styles and measured positions to one change that affected layout and one that only changed appearance.",
+    "readings": [
+      "P04:browser-render",
+      "P04:css-box"
+    ]
+  },
+  "FE-05": {
+    "title": "Forms and navigation",
+    "aliases": [
+      "form action",
+      "method",
+      "input name",
+      "submit",
+      "HTML forms",
+      "GET form",
+      "POST form",
+      "user feedback"
+    ],
+    "purpose": "A form’s action selects the destination and its method shapes the request. Named controls provide values for the handler. Success and error messages help the user choose a next action.",
+    "prior": [
+      "NW-04",
+      "BE-01"
+    ],
+    "related": [
+      "FE-06",
+      "WS-02",
+      "TD-03"
+    ],
+    "practice": "Create a local search form and a form that submits a short note. Inspect the query and request body for each. Submit an empty value and follow the recovery link or message.",
+    "evidence": "Match field names to received values and show how a user corrects an invalid submission without losing their place.",
+    "readings": [
+      "P04:form-http",
+      "P03:go-form",
+      "P03:network-tools"
+    ]
+  },
+  "FE-06": {
+    "title": "Server rendering and redirects",
+    "aliases": [
+      "SSR",
+      "Go templates",
+      "html/template",
+      "conditional rendering",
+      "iteration",
+      "template composition",
+      "Post Redirect Get",
+      "PRG",
+      "303"
+    ],
+    "purpose": "A server can compose an HTML response from templates and data. For a successful state change, a redirect to a GET page lets the browser refresh the displayed result without repeating the original POST.",
+    "prior": [
+      "BE-01",
+      "FE-05"
+    ],
+    "related": [
+      "WS-05",
+      "WS-06",
+      "TD-03"
+    ],
+    "practice": "Render a local reading list with shared page fragments, an empty state and repeated entries. In a separate form exercise, trace a successful POST, a redirect and the resulting GET. Refresh the page.",
+    "evidence": "Show the rendered empty and populated lists. Explain each request in the redirect sequence and check whether refresh repeats the write.",
+    "readings": [
+      "P10:form-redirect",
+      "P06:safe-templates",
+      "P03:go-escaping"
+    ]
+  },
+  "FE-07": {
+    "title": "Usability and clear feedback",
+    "aliases": [
+      "UX",
+      "UI",
+      "usability testing",
+      "outside user",
+      "interaction feedback",
+      "error recovery",
+      "consistency"
+    ],
+    "purpose": "Consistent controls and clear feedback let a person predict an action and recover from errors. Observing someone outside the team can reveal assumptions that the designers share.",
+    "prior": [
+      "FE-01",
+      "FE-03",
+      "FE-05"
+    ],
+    "related": [
+      "PE-04",
+      "TD-04"
+    ],
+    "practice": "Invite someone outside your team to complete a small form task with fictional data. Observe without directing them. Note a hesitation or recovery problem, adjust the interface and try the task again.",
+    "evidence": "Describe the task, an anonymous observation and the design change it informed. Compare the two attempts and explain whether the change helped.",
+    "readings": [
+      "P04:ux-test"
+    ]
+  },
+  "WS-01": {
+    "title": "Web trust boundaries and TLS",
+    "aliases": [
+      "transport layer security",
+      "TLS",
+      "HTTPS",
+      "confidentiality",
+      "integrity",
+      "server identity"
+    ],
+    "purpose": "TLS protects data in transit and lets a client verify the server’s identity when configured correctly. The application still has to decide which requests and supplied values it accepts.",
+    "prior": [
+      "NW-02",
+      "NW-04"
+    ],
+    "related": [
+      "WS-02",
+      "WS-07",
+      "WS-08"
+    ],
+    "practice": "Draw a sign-in request from a browser to a server and then to stored data. Mark the connection protected by TLS and the points where the application handles sensitive values.",
+    "evidence": "Explain which risks TLS addresses, why a protected connection still needs input and permission checks and what should stay out of diagnostic records.",
+    "readings": [
+      "P10:session-lifetime"
+    ]
+  },
+  "WS-02": {
+    "title": "Validating untrusted input",
+    "aliases": [
+      "input validation",
+      "server-side checks",
+      "allowlist",
+      "syntax",
+      "semantics",
+      "trust boundary"
+    ],
+    "purpose": "Server-side checks establish whether an input has an acceptable shape and whether its value makes sense for the requested operation. Browser controls help users but cannot enforce a server rule.",
+    "prior": [
+      "BE-02",
+      "FE-05"
+    ],
+    "related": [
+      "BE-06",
+      "DB-06",
+      "WS-05"
+    ],
+    "practice": "Give a local booking handler a missing quantity, text instead of a number, a negative quantity and a value above available capacity. Include one valid case.",
+    "evidence": "Show the rule applied to each value, the response and the stored result. Explain why a syntactically valid number can still be rejected.",
+    "readings": [
+      "P10:input-rules",
+      "P03:go-recorder"
+    ]
+  },
+  "WS-03": {
+    "title": "Safe password storage",
+    "aliases": [
+      "password hashing",
+      "salt",
+      "password verification",
+      "hashing vs encryption"
+    ],
+    "purpose": "A password-hashing library lets the server verify a password without storing a recoverable copy. A unique salt separates stored representations of identical passwords.",
+    "prior": [
+      "BE-07",
+      "WS-01"
+    ],
+    "related": [
+      "WS-07",
+      "TD-01"
+    ],
+    "practice": "Use a subject-permitted password-hashing library with disposable sample values in a local exercise. Verify matching and nonmatching inputs, then check what the application stores and logs.",
+    "evidence": "Explain the role of a salt and the difference between password hashing and reversible encryption. Show the verification outcomes using redacted records.",
+    "readings": [
+      "P10:password-storage"
+    ]
+  },
+  "WS-04": {
+    "title": "Parameterized SQL",
+    "aliases": [
+      "SQL injection prevention",
+      "SQLi",
+      "bound parameters",
+      "query placeholders",
+      "prepared statements"
+    ],
+    "purpose": "Parameter binding keeps a supplied value separate from SQL syntax. The program determines the query structure and passes data through the database driver’s parameter API.",
+    "prior": [
+      "DB-04",
+      "DB-11",
+      "WS-02"
+    ],
+    "related": [
+      "BE-06",
+      "TD-02"
+    ],
+    "practice": "In a disposable database, look up fictional names with spaces and apostrophes. Inspect the Go call to identify the fixed statement, placeholders and values. Compare the returned rows with hand-written expectations.",
+    "evidence": "Show a parameterized query and a test for a name containing punctuation. Explain how each value reaches the driver without being inserted into the SQL text.",
+    "readings": [
+      "P10:bind-values",
+      "P10:go-query"
+    ]
+  },
+  "WS-05": {
+    "title": "Safe HTML output",
+    "aliases": [
+      "cross-site scripting",
+      "XSS prevention",
+      "contextual escaping",
+      "output encoding",
+      "html/template"
+    ],
+    "purpose": "A browser interprets markup according to its context. Go’s HTML templates can encode untrusted values for their output position when the template source stays trusted.",
+    "prior": [
+      "BE-01",
+      "WS-02"
+    ],
+    "related": [
+      "FE-06",
+      "BE-03",
+      "TD-03"
+    ],
+    "practice": "Render a local label containing an ampersand, quotes and angle brackets as visible text and as an ordinary quoted title attribute. Compare the page source and the displayed result.",
+    "evidence": "Show that the characters remain data in both positions. Explain why validation and contextual output encoding have different jobs.",
+    "readings": [
+      "P03:go-escaping",
+      "P06:safe-templates",
+      "P10:output-context"
+    ]
+  },
+  "WS-06": {
+    "title": "Protecting state-changing forms",
+    "aliases": [
+      "cross-site request forgery",
+      "CSRF",
+      "synchronizer token",
+      "form token"
+    ],
+    "purpose": "A browser can attach session cookies automatically. A server-validated token tied to the session helps distinguish an expected form submission from a request lacking that proof.",
+    "prior": [
+      "BE-08",
+      "FE-05"
+    ],
+    "related": [
+      "WS-07",
+      "WS-08",
+      "TD-03"
+    ],
+    "practice": "In an isolated form test, compare a state change carrying the expected CSRF token with requests that omit it or carry an unrelated test value. Use fictional data and keep tokens out of reports.",
+    "evidence": "Show the accepted and denied outcomes and confirm the stored state after each. Explain why a signed-in session alone cannot establish form intent.",
+    "readings": [
+      "P10:form-origin",
+      "P10:session-lifetime"
+    ]
+  },
+  "WS-07": {
+    "title": "Session token and cookie safety",
+    "aliases": [
+      "session fixation",
+      "session identifier",
+      "cookie scope",
+      "Secure",
+      "HttpOnly",
+      "SameSite",
+      "token leakage",
+      "session expiry"
+    ],
+    "purpose": "An unpredictable session reference needs protection throughout its lifetime. Renewal after sign-in helps prevent fixation. Cookie restrictions, expiry and server-side invalidation address different risks.",
+    "prior": [
+      "BE-08",
+      "WS-01"
+    ],
+    "related": [
+      "WS-06",
+      "WS-08",
+      "TD-03"
+    ],
+    "practice": "Draw a local test session before sign-in, after sign-in, at expiry and after logout. Use labels in place of secrets. Review cookie flags, URL contents and log fields for unintended disclosure.",
+    "evidence": "Show when the reference changes and when the server stops accepting it. Explain the purpose of Secure, HttpOnly, SameSite and the chosen cookie scope.",
+    "readings": [
+      "P10:session-lifetime"
+    ]
+  },
+  "WS-08": {
+    "title": "Access control on each request",
+    "aliases": [
+      "authorization",
+      "ownership checks",
+      "object permissions",
+      "deny by default",
+      "resource scope"
+    ],
+    "purpose": "An authenticated user may only be allowed to act on particular records. Each server operation needs a permission decision for the current identity, action and target.",
+    "prior": [
+      "BE-07",
+      "BE-08"
+    ],
+    "related": [
+      "BE-06",
+      "WS-06",
+      "TD-03"
+    ],
+    "practice": "For a local draft notebook, draw a permissions table for an owner, a different signed-in user and a guest. Exercise a read and an edit for each role using test fixtures.",
+    "evidence": "Compare expected and observed decisions, including a denial for a signed-in user. Show that a denied operation leaves stored data unchanged.",
+    "readings": [
+      "P10:permissions",
+      "P03:go-recorder"
+    ]
+  },
+  "SA-01": {
+    "title": "Keeping responsibilities separate",
+    "aliases": [
+      "separation of concerns",
+      "cohesion",
+      "coupling",
+      "single responsibility"
+    ],
+    "purpose": "Cohesion describes how closely the work inside one component belongs together. Coupling describes what that component must know about others. Clear boundaries can keep a small change local.",
+    "prior": [
+      "PG-02",
+      "PS-01"
+    ],
+    "related": [
+      "SA-02",
+      "SA-03",
+      "TD-01"
+    ],
+    "practice": "Take a small program that reads names, formats them and prints them. Change only the output destination, then change only a formatting rule. Mark every place you had to edit.",
+    "evidence": "Explain which decisions were linked and show a formatting test that runs without opening a file or writing to the terminal.",
+    "readings": [
+      "P01:go-results",
+      "P01:go-test"
+    ]
+  },
+  "SA-02": {
+    "title": "Reusable abstractions",
+    "aliases": [
+      "function contracts",
+      "reuse",
+      "abstraction boundary",
+      "reusable renderer"
+    ],
+    "purpose": "An abstraction states what a caller supplies and receives while leaving internal choices private. Reuse becomes easier when the caller can choose where data comes from and where results go.",
+    "prior": [
+      "PG-02",
+      "SA-01"
+    ],
+    "related": [
+      "SA-03",
+      "PG-05",
+      "TD-01"
+    ],
+    "practice": "Design a small text renderer for two callers, one using a file and one using a fixed input string. Decide which caller handles errors and output. Try changing the internal representation.",
+    "evidence": "Show both callers using the same operation. Explain which behavior they depend on and what you could change without updating them.",
+    "readings": [
+      "P02:go-results",
+      "P02:go-contract"
+    ]
+  },
+  "SA-03": {
+    "title": "Component boundaries and contracts",
+    "aliases": [
+      "input contract",
+      "output contract",
+      "API boundary",
+      "data adapter",
+      "component interface"
+    ],
+    "purpose": "A boundary defines the inputs, outputs and failure cases a caller can depend on. Keeping external formats at a clear boundary makes changes easier to trace.",
+    "prior": [
+      "PS-03",
+      "SA-01",
+      "SA-02"
+    ],
+    "related": [
+      "BE-04",
+      "SA-04",
+      "TD-02"
+    ],
+    "practice": "Sketch the boundary between a local timetable page and a source of station records. Supply an empty list, a malformed record and an unavailable source. Decide how the page can distinguish them.",
+    "evidence": "Show the input, result and failure contract. Replace the source with a local fixture and explain why the page still behaves predictably.",
+    "readings": [
+      "P06:io-contract",
+      "P06:json-codec"
+    ]
+  },
+  "SA-04": {
+    "title": "Dependencies and responsibility",
+    "aliases": [
+      "dependency direction",
+      "responsibility assignment",
+      "dependency graph",
+      "external services"
+    ],
+    "purpose": "A dependency appears when one part needs another part’s behavior or representation. Naming who owns a decision makes it easier to predict the effect of a change.",
+    "prior": [
+      "PS-01",
+      "SA-03"
+    ],
+    "related": [
+      "BE-05",
+      "SA-05",
+      "TD-05"
+    ],
+    "practice": "Draw arrows between a display, an ID lookup and an external data reader. Imagine the upstream field names change while the display stays the same. Trace which decisions must change.",
+    "evidence": "Identify the owner of input decoding, matching and presentation. Justify which parts require a new test after the field change.",
+    "readings": [
+      "P06:json-codec",
+      "P06:map-lookup"
+    ]
+  },
+  "SA-05": {
+    "title": "State ownership and transitions",
+    "aliases": [
+      "mutable state",
+      "shared state",
+      "state machine",
+      "cache freshness",
+      "invalidation"
+    ],
+    "purpose": "A state owner decides when a value can change and who may observe it. A cached copy can become stale, and overlapping requests can observe a change at different moments.",
+    "prior": [
+      "PS-02",
+      "BE-05"
+    ],
+    "related": [
+      "OS-06",
+      "BE-09",
+      "TD-07"
+    ],
+    "practice": "Trace two page requests around an update to a local data source. Compare reading fresh data with using a cached copy. Mark who could replace that copy and when readers would see it.",
+    "evidence": "Show a timeline with old and new values, describe a freshness rule and identify a shared update that would need coordination.",
+    "readings": [
+      "P06:http-freshness",
+      "P06:map-concurrency"
+    ]
+  },
+  "SA-06": {
+    "title": "Where failures are handled",
+    "aliases": [
+      "error propagation",
+      "logging boundary",
+      "diagnostics",
+      "redaction",
+      "error translation"
+    ],
+    "purpose": "A low-level error describes an operation that failed. Higher layers decide whether to recover, add context or report a safe response. Diagnostic records need enough detail for investigation without exposing private data.",
+    "prior": [
+      "PG-07",
+      "BE-03",
+      "SA-03"
+    ],
+    "related": [
+      "BE-10",
+      "TD-04",
+      "AI-08"
+    ],
+    "practice": "Trace a simulated storage failure through a local page request. Draft a diagnostic entry and a separate response for the user. Inspect both for accidental disclosure and repeated reporting.",
+    "evidence": "Explain where the original error gains context and where it changes form. Show how a maintainer can locate the failed operation using redacted information.",
+    "readings": [
+      "P01:go-errors",
+      "P03:go-recorder"
+    ]
+  },
+  "SA-07": {
+    "title": "Middleware concepts",
+    "aliases": [
+      "request pipeline",
+      "handler wrapper",
+      "cross-cutting concerns",
+      "shared request checks"
+    ],
+    "purpose": "Middleware can surround a handler with behavior shared by multiple routes. The order of checks affects which work runs and what information is available when a request stops early.",
+    "prior": [
+      "BE-01",
+      "SA-03"
+    ],
+    "related": [
+      "WS-08",
+      "SA-06",
+      "TD-03"
+    ],
+    "practice": "Sketch two requests to a local members page. Place a shared session check and an action-specific ownership check on the diagram. Trace the path for an expired session and for a valid owner.",
+    "evidence": "Explain which work is shared, which belongs to the action and how an early return changes the trace. A diagram is enough to discuss this pattern.",
+    "readings": [
+      "P03:go-server",
+      "P10:permissions"
+    ]
+  },
+  "SD-01": {
+    "title": "Image and container lifetimes",
+    "aliases": [
+      "Docker image",
+      "container instance",
+      "image layers",
+      "writable layer",
+      "container lifecycle"
+    ],
+    "purpose": "An image supplies reusable filesystem layers and run defaults. Each container adds its own writable state. Stopping an instance and replacing it have different effects on that state.",
+    "prior": [
+      "OS-03",
+      "OS-12"
+    ],
+    "related": [
+      "SD-02",
+      "SD-05"
+    ],
+    "practice": "Run two disposable containers from the same local image. Create a different marker file inside each. Compare the files after restarting one instance and then replacing it with a fresh one.",
+    "evidence": "Draw the shared image layers and the two writable layers. Explain which marker survived each operation and why.",
+    "readings": [
+      "P05:docker-image",
+      "P05:docker-layers",
+      "P05:docker-vm"
+    ]
+  },
+  "SD-02": {
+    "title": "Building and verifying images",
+    "aliases": [
+      "Dockerfile",
+      "build context",
+      ".dockerignore",
+      "build cache",
+      "dependency compatibility",
+      "multi-stage build"
+    ],
+    "purpose": "A Dockerfile describes how to build an image. The build context determines which local files are available, and earlier build steps affect when later work can reuse cached results.",
+    "prior": [
+      "PG-06",
+      "SD-01"
+    ],
+    "related": [
+      "SD-03",
+      "SD-06",
+      "TD-04"
+    ],
+    "practice": "Build a local exercise twice. Change one source file, then change a dependency declaration separately. Compare build output and verify the resulting executable starts with its required files.",
+    "evidence": "Point to the first affected step, explain the relevant context and cache inputs and show how you checked compatible dependencies in a clean build.",
+    "readings": [
+      "P05:docker-file",
+      "P05:docker-context",
+      "P05:docker-layers",
+      "P05:docker-multistage"
+    ]
+  },
+  "SD-03": {
+    "title": "Runtime configuration",
+    "aliases": [
+      "environment variables",
+      "env vars",
+      "runtime defaults",
+      "configuration errors",
+      "startup settings"
+    ],
+    "purpose": "Runtime settings let the same image run with different inputs. Documented defaults and explicit handling of invalid values help another person reproduce the behavior.",
+    "prior": [
+      "SD-01",
+      "PG-07"
+    ],
+    "related": [
+      "SD-04",
+      "SD-06",
+      "PE-01"
+    ],
+    "practice": "Use a harmless local setting such as a page title or listening port. Run the same image with the value omitted, set and invalid. Document the observed default and the failure behavior.",
+    "evidence": "Show the three runs and explain which decision occurs at startup. Supply example configuration using fictional values.",
+    "readings": [
+      "P05:docker-env",
+      "P05:docker-exit"
+    ]
+  },
+  "SD-04": {
+    "title": "Reproducible container networking",
+    "aliases": [
+      "port mapping",
+      "publish port",
+      "bind address",
+      "host port",
+      "container port",
+      "bridge network",
+      "Docker DNS"
+    ],
+    "purpose": "A reproducible run states where the process listens, which container port it uses and how a client reaches it. Recording both ends helps separate a binding problem from an incorrect client address.",
+    "prior": [
+      "NW-09",
+      "SD-01"
+    ],
+    "related": [
+      "NW-10",
+      "SD-03",
+      "SD-06"
+    ],
+    "practice": "Run a local test service with a loopback-only published host port. Record the internal listening address, host mapping and client URL. Change only the host port and predict which client request will stop working.",
+    "evidence": "Give another person the run settings and verify the expected page. Trace a failed request to the changed mapping and explain the role of the container network.",
+    "readings": [
+      "P05:docker-ports",
+      "P05:docker-bridge"
+    ]
+  },
+  "SD-05": {
+    "title": "Persistent data and mounts",
+    "aliases": [
+      "Docker volume",
+      "bind mount",
+      "persistence",
+      "container replacement",
+      "database path"
+    ],
+    "purpose": "A mount places storage at a path inside a container. A named volume is managed by Docker, while a bind mount links a specific host path. The application must write to the path whose data you intend to keep.",
+    "prior": [
+      "OS-05",
+      "SD-01"
+    ],
+    "related": [
+      "DB-10",
+      "SD-06",
+      "TD-02"
+    ],
+    "practice": "Use disposable files to compare a writable layer, a named volume and a bind mount across replacement. In Forum, check that a sample SQLite record survives a container restart.",
+    "evidence": "Show where each marker was written and what remained. Distinguish the independent P05 mount exercise from P10 database persistence.",
+    "readings": [
+      "P05:docker-storage",
+      "P10:docker-data"
+    ]
+  },
+  "SD-06": {
+    "title": "Clean execution and diagnosis",
+    "aliases": [
+      "clean run",
+      "reproducibility",
+      "troubleshooting",
+      "runbook",
+      "exit status",
+      "startup failure"
+    ],
+    "purpose": "A clean run reveals dependencies on files, settings or processes left behind during development. A useful diagnosis connects the first observable failure to one changed condition.",
+    "prior": [
+      "PG-06",
+      "PG-07"
+    ],
+    "related": [
+      "SD-02",
+      "SD-03",
+      "SD-04",
+      "PE-01"
+    ],
+    "practice": "Ask a peer to follow the documented startup steps in a fresh local workspace. Compare a working run with one missing a required fixture or using an occupied port. Change one condition at a time.",
+    "evidence": "Record the initial symptom, the evidence for its cause and the successful retry. Revise the run instructions so a second person can repeat the check.",
+    "readings": [
+      "P05:docker-exit",
+      "P05:docker-env"
+    ]
+  },
+  "TD-01": {
+    "title": "Unit tests and edge cases",
+    "aliases": [
+      "Go testing",
+      "go test",
+      "function tests",
+      "test cases",
+      "expected output",
+      "table-driven tests"
+    ],
+    "purpose": "A unit test exercises a small behavior with a defined input and an independently chosen expected result. Narrow tests make it easier to locate the cause of a mismatch.",
+    "prior": [
+      "PG-02",
+      "PS-03"
+    ],
+    "related": [
+      "TD-04",
+      "TD-08",
+      "AI-07"
+    ],
+    "practice": "Choose a text rule and predict the outcome for a normal value, an empty value and two adjacent separators. Write Go tests and temporarily change one expectation to see how the failure is reported.",
+    "evidence": "Show a failing and corrected run, explain how you derived each expectation and identify the behavior each case isolates.",
+    "readings": [
+      "P01:go-test",
+      "P02:go-test",
+      "P08B:listing-tests"
+    ]
+  },
+  "TD-02": {
+    "title": "Integration tests",
+    "aliases": [
+      "component interaction",
+      "integration testing",
+      "fixture",
+      "HTTP integration",
+      "database integration"
+    ],
+    "purpose": "Components can each work alone and still disagree about fields, errors or state. An integration test follows a real interaction across a boundary and inspects the combined result.",
+    "prior": [
+      "SA-03",
+      "TD-01"
+    ],
+    "related": [
+      "TD-03",
+      "TD-05",
+      "BE-10"
+    ],
+    "practice": "Connect a local data reader to a handler using a controlled source. Supply an empty list and a populated list, then change a required field in the fixture. Compare the response with the expected contract.",
+    "evidence": "Show the path across both components, a mismatch that isolated unit tests could miss and a repeatable way to reproduce it.",
+    "readings": [
+      "P06:test-server",
+      "P06:json-codec"
+    ]
+  },
+  "TD-03": {
+    "title": "Testing HTTP behavior",
+    "aliases": [
+      "httptest",
+      "ResponseRecorder",
+      "handler test",
+      "HTTP assertions",
+      "request replay",
+      "DevTools Network"
+    ],
+    "purpose": "An HTTP test sends a controlled request and inspects the response. Comparing it with an observed browser exchange helps locate differences in fields, methods, routes and server behavior.",
+    "prior": [
+      "BE-01",
+      "BE-02",
+      "TD-01"
+    ],
+    "related": [
+      "NW-10",
+      "BE-03",
+      "TD-05"
+    ],
+    "practice": "Capture a successful and rejected form submission in DevTools. Replay one with an HTTP client, then create Go handler tests that check the status and meaningful body content for both inputs.",
+    "evidence": "Match request fields and response details across the browser, client and tests. Show a failing assertion and explain the change that fixes it.",
+    "readings": [
+      "P03:go-recorder",
+      "P03:network-tools",
+      "P06:test-server"
+    ]
+  },
+  "TD-04": {
+    "title": "Debugging from evidence",
+    "aliases": [
+      "debugging",
+      "reproduction",
+      "fault isolation",
+      "hypothesis",
+      "regression test"
+    ],
+    "purpose": "A reproducible mismatch gives you a starting point. Competing explanations become useful when each predicts a different observation.",
+    "prior": [
+      "PS-01",
+      "PS-03",
+      "TD-01"
+    ],
+    "related": [
+      "PG-07",
+      "TD-05",
+      "AI-05"
+    ],
+    "practice": "Find a local input that loses a space during formatting. Reduce it to the smallest failing example. Predict what the intermediate values would look like if the fault were in parsing or in output assembly.",
+    "evidence": "Show the first incorrect intermediate value, explain which hypothesis it rules out and retain a test for the original symptom.",
+    "readings": [
+      "P01:go-fields",
+      "P02:go-join",
+      "P01:go-test"
+    ]
+  },
+  "TD-05": {
+    "title": "Simulating failures",
+    "aliases": [
+      "failure injection",
+      "test doubles",
+      "timeout tests",
+      "malformed response",
+      "error paths",
+      "mock server"
+    ],
+    "purpose": "A controlled failure lets you test behavior that would be unreliable to reproduce against a live service. The same setup can reveal whether the next request recovers.",
+    "prior": [
+      "PG-07",
+      "NW-05",
+      "TD-01"
+    ],
+    "related": [
+      "BE-03",
+      "TD-02",
+      "SA-06"
+    ],
+    "practice": "Use a local test server to return malformed data, a non-success status and a delayed response. Follow each failure with a valid response. Keep the expected outcome for each condition separate.",
+    "evidence": "Show how the client distinguishes the failures, handles response resources and recovers. Explain which observation establishes each diagnosis.",
+    "readings": [
+      "P06:test-server",
+      "P06:client-do",
+      "P06:json-codec"
+    ]
+  },
+  "TD-06": {
+    "title": "Measuring time and memory",
+    "aliases": [
+      "benchmarks",
+      "performance testing",
+      "runtime measurements",
+      "allocations",
+      "input scaling"
+    ],
+    "purpose": "A benchmark measures a particular implementation and workload. Varying input size and shape helps connect measured time and memory use with the operations predicted by an analysis.",
+    "prior": [
+      "AL-01",
+      "PS-04",
+      "TD-01"
+    ],
+    "related": [
+      "TD-08",
+      "AI-04"
+    ],
+    "practice": "Compare two searches over the same small and larger inputs. Keep setup separate from the measured operation. Repeat the runs and record input shape, environment, runtime and allocation behavior.",
+    "evidence": "Present the observations beside your cost prediction. Explain one source of variation and why a small timing difference alone cannot establish asymptotic growth.",
+    "readings": [
+      "P09:route-bench",
+      "P07B:growth-model"
+    ]
+  },
+  "TD-07": {
+    "title": "Concurrent behavior and race testing",
+    "aliases": [
+      "Go race detector",
+      "go test -race",
+      "data race",
+      "logical race",
+      "concurrent tests",
+      "lost update"
+    ],
+    "purpose": "A race detector can find unsynchronized conflicting memory accesses on exercised paths. A final business result can still be wrong when individual accesses are synchronized. Test both properties.",
+    "prior": [
+      "OS-06",
+      "OS-08",
+      "TD-01"
+    ],
+    "related": [
+      "BE-09",
+      "DB-08",
+      "SA-05"
+    ],
+    "practice": "Arrange two local requests for the last place in a workshop. Repeat the overlap with Go’s race detector enabled. Compare the admitted requests, final count and stored registrations with the capacity rule.",
+    "evidence": "Show the detector output and a separate assertion about the final state. Explain which failure each check could reveal and which behavior remains untested.",
+    "readings": [
+      "P10:go-races",
+      "P10:acid-concurrency",
+      "P07A:go-race"
+    ]
+  },
+  "TD-08": {
+    "title": "Known results and regression cases",
+    "aliases": [
+      "test oracle",
+      "known optimum",
+      "counterexample",
+      "regression testing",
+      "correctness checks"
+    ],
+    "purpose": "A useful reference result comes from reasoning independent of the code under test. For optimization problems, several valid outputs can share the same best cost.",
+    "prior": [
+      "PS-05",
+      "PS-06",
+      "TD-01"
+    ],
+    "related": [
+      "DM-05",
+      "TD-06",
+      "AI-07"
+    ],
+    "practice": "Draw a tiny route map with two equally short paths. List the feasible paths by hand. Check a candidate result for legality and cost, then change one edge to challenge the original choice.",
+    "evidence": "Show an independently justified optimum, explain how you accept tied answers and preserve a counterexample as a regression test.",
+    "readings": [
+      "P09:route-tests",
+      "P07B:optimization-goal"
+    ]
+  },
+  "PE-01": {
+    "title": "Documentation others can use",
+    "aliases": [
+      "README",
+      "usage instructions",
+      "setup guide",
+      "reproduction steps",
+      "troubleshooting notes"
+    ],
+    "purpose": "Useful documentation gives a reader the prerequisites, action and observable outcome needed to repeat a task. A small failure example helps the reader recognize when something went wrong.",
+    "prior": [
+      "PS-03"
+    ],
+    "related": [
+      "SD-06",
+      "TD-04",
+      "PE-04"
+    ],
+    "practice": "Write a short local run guide for an existing exercise using fictional input. Include the starting directory, dependencies, expected result and one recovery step. Follow it from a fresh workspace.",
+    "evidence": "Show where the first run diverged from the instructions and the revision that made the next run reproducible.",
+    "readings": []
+  },
+  "PE-02": {
+    "title": "Working across team boundaries",
+    "aliases": [
+      "teamwork",
+      "collaboration",
+      "handoff",
+      "shared ownership",
+      "peer review"
+    ],
+    "purpose": "A team needs a shared understanding of how contributions fit together. Agreeing on examples at a boundary helps people work independently and spot incompatible assumptions early.",
+    "prior": [
+      "PS-01",
+      "PS-03"
+    ],
+    "related": [
+      "SA-03",
+      "PE-04",
+      "PE-05"
+    ],
+    "practice": "Choose two cooperating parts of a team project. Agree on one normal case and one failure at their boundary. Each person predicts the interaction separately, then compare predictions and exchange roles.",
+    "evidence": "Describe one difference the team resolved, the shared test that records the agreement and a part of the combined behavior you can explain independently.",
+    "readings": []
+  },
+  "PE-03": {
+    "title": "Evidence-based peer audits",
+    "aliases": [
+      "peer audit",
+      "peer assessment",
+      "review feedback",
+      "audit preparation",
+      "retest"
+    ],
+    "purpose": "An audit connects a stated requirement to observable behavior. Separating what you saw from your interpretation makes feedback easier to reproduce and act on.",
+    "prior": [
+      "PS-03",
+      "TD-04"
+    ],
+    "related": [
+      "PE-01",
+      "PE-04",
+      "PE-05"
+    ],
+    "practice": "Choose one applicable subject requirement and one separate NextEra learning goal. Rehearse a review with a peer using a normal input and a boundary case. Ask the author to predict the outcome before the run.",
+    "evidence": "Record the source of each expectation, observed results, an open question and a useful follow-up check. Keep rehearsal notes separate from any official decision.",
+    "readings": []
+  },
+  "PE-04": {
+    "title": "Explaining technical decisions",
+    "aliases": [
+      "technical communication",
+      "design rationale",
+      "walkthrough",
+      "trade-offs",
+      "technical presentation"
+    ],
+    "purpose": "A useful explanation connects a decision to its constraints, alternatives and consequences. A concrete example gives another person a way to challenge the reasoning.",
+    "prior": [
+      "PS-02",
+      "PS-04"
+    ],
+    "related": [
+      "PE-02",
+      "PE-05",
+      "AI-04"
+    ],
+    "practice": "Explain a choice between scanning records and indexing them by ID. First use a small example for a new teammate. Then discuss lookup cost, memory and changing data with a reviewer.",
+    "evidence": "Show how the same decision changes under a different workload. Identify a question from the listener that exposed an assumption in your explanation.",
+    "readings": []
+  },
+  "PE-05": {
+    "title": "Individual technical defense",
+    "aliases": [
+      "technical defense",
+      "oral defense",
+      "individual understanding",
+      "unfamiliar change",
+      "explain your code"
+    ],
+    "purpose": "Individual defense connects a design choice to the behavior of the entire project. Team members need to reason beyond the portion each originally wrote.",
+    "prior": [
+      "PE-04"
+    ],
+    "related": [
+      "PE-06",
+      "TD-04",
+      "AI-09"
+    ],
+    "practice": "Pick an unfamiliar part of your existing project. Trace one input through it, predict how a small requirement change will affect the rest of the system and make the change independently in a local copy.",
+    "evidence": "Explain the whole path, justify the change and show the test that checks your prediction. Discuss an alternative and its consequences without relying on another author.",
+    "readings": []
+  },
+  "PE-06": {
+    "title": "Transferring a skill to a new task",
+    "aliases": [
+      "knowledge transfer",
+      "independent adaptation",
+      "change request",
+      "graduation evidence"
+    ],
+    "purpose": "Transfer means recognizing a familiar principle in an unfamiliar task and adapting it to a new constraint. Existing work can supply the starting evidence for this demonstration.",
+    "prior": [
+      "PS-04"
+    ],
+    "related": [
+      "PE-05",
+      "PS-06",
+      "TD-08",
+      "AI-09"
+    ],
+    "practice": "Take a lookup that assumed one record per key. Adapt a small copy to a situation where a key can have several records. Predict how callers, ordering and missing-key behavior may change.",
+    "evidence": "Show the original assumption, a case that breaks it and the independently revised behavior. Explain which parts of your earlier reasoning still hold.",
+    "readings": []
+  },
+  "AI-01": {
+    "title": "Framing a problem for AI assistance",
+    "aliases": [
+      "prompt context",
+      "problem framing",
+      "assumptions",
+      "requirements",
+      "AI prompt design"
+    ],
+    "purpose": "A precise request distinguishes known requirements from open questions. Giving constraints and expected behavior makes it easier to recognize when a suggested answer solves a different problem.",
+    "prior": [
+      "PS-03"
+    ],
+    "related": [
+      "PS-02",
+      "AI-02",
+      "AI-08"
+    ],
+    "practice": "Draft a request for help investigating a formatting bug. Include fictional input, expected output, permitted tools and a specific uncertainty. Check each sentence against the subject before sharing anything.",
+    "evidence": "Show which details came from the subject, which are assumptions and how one example would expose a mistaken interpretation.",
+    "readings": []
+  },
+  "AI-02": {
+    "title": "Planning and limiting AI assistance",
+    "aliases": [
+      "task decomposition",
+      "scope control",
+      "AI planning",
+      "dependencies",
+      "incremental work"
+    ],
+    "purpose": "Breaking a problem into testable parts creates places to review a suggestion before it affects later decisions. The student owns the plan and decides what belongs in scope.",
+    "prior": [
+      "PS-01",
+      "AI-01"
+    ],
+    "related": [
+      "SA-01",
+      "AI-03",
+      "AI-07"
+    ],
+    "practice": "Sketch a plan for importing a local list of events. Review a hypothetical suggestion to add a database and a background service. Compare each addition with the stated task and identify a smaller experiment.",
+    "evidence": "Present the task order, dependencies and one check after each part. Justify an addition you would reject or defer.",
+    "readings": []
+  },
+  "AI-03": {
+    "title": "Checking generated code and dependencies",
+    "aliases": [
+      "AI code review",
+      "hallucinated API",
+      "dependency checks",
+      "package restrictions",
+      "verification"
+    ],
+    "purpose": "Plausible code can rely on a missing API, a disallowed package or an assumption that changes the output. Review the suggestion against the subject, library documentation and independent checks.",
+    "prior": [
+      "PG-06",
+      "TD-01",
+      "AI-01"
+    ],
+    "related": [
+      "PG-07",
+      "TD-08",
+      "AI-08"
+    ],
+    "practice": "Review a suggestion to split a spacing-sensitive line with a convenience function. Check its documented behavior and package eligibility. Compare predicted and observed results for repeated spaces and a blank line.",
+    "evidence": "Show the requirement, library behavior and counterexample that support your decision to accept, revise or reject the suggestion.",
+    "readings": [
+      "P01:go-fields",
+      "P02:go-split"
+    ]
+  },
+  "AI-04": {
+    "title": "Challenging algorithm suggestions",
+    "aliases": [
+      "AI algorithm review",
+      "complexity claims",
+      "optimality",
+      "correctness argument",
+      "counterexample"
+    ],
+    "purpose": "An algorithm suggestion needs a precise objective, valid assumptions and a cost argument. A method that works well on one input may fail when the constraints change.",
+    "prior": [
+      "AL-01",
+      "PS-05",
+      "PS-06"
+    ],
+    "related": [
+      "AL-08",
+      "AL-09",
+      "TD-06",
+      "TD-08"
+    ],
+    "practice": "Review a claim that sending every job to the fastest worker always finishes the batch first. Give two workers different processing times and let each handle one job at a time. Compare schedules and count the decisions needed by each strategy.",
+    "evidence": "Give a counterexample or a condition under which the claim holds. Justify feasibility, completion time and the cost of the proposed decision procedure separately.",
+    "readings": [
+      "P07B:optimization-goal",
+      "P07B:growth-model"
+    ]
+  },
+  "AI-05": {
+    "title": "Testing AI debugging hypotheses",
+    "aliases": [
+      "AI debugging",
+      "root cause",
+      "minimal reproduction",
+      "hypothesis testing",
+      "fix verification"
+    ],
+    "purpose": "A debugging suggestion is a hypothesis. State what you would observe if it were true, then collect evidence before changing the code.",
+    "prior": [
+      "TD-04",
+      "AI-01"
+    ],
+    "related": [
+      "TD-05",
+      "TD-08",
+      "AI-07"
+    ],
+    "practice": "A local form returns an empty value. Compare two proposed explanations involving the submitted field name and the handler’s parsing. Use a synthetic request to tell them apart and test one change at a time.",
+    "evidence": "Show the original mismatch, the observation that distinguishes the causes and a regression test that exercises the corrected behavior.",
+    "readings": [
+      "P03:go-form",
+      "P03:go-recorder"
+    ]
+  },
+  "AI-06": {
+    "title": "Reviewing database and security advice",
+    "aliases": [
+      "AI SQL review",
+      "schema verification",
+      "security review",
+      "generated queries",
+      "transaction checks"
+    ],
+    "purpose": "A generated query or access rule can look reasonable while returning another user’s records or leaving partial changes. Check the proposed design against relationships, permissions and failure behavior.",
+    "prior": [
+      "DB-03",
+      "DB-08",
+      "WS-04",
+      "WS-08",
+      "AI-03"
+    ],
+    "related": [
+      "BE-10",
+      "DB-05",
+      "TD-07"
+    ],
+    "practice": "Review a proposed reservation query and update using two fictional users. Predict which rows each may see. Inspect parameter binding and ownership checks, then force a failure between related writes in a disposable database.",
+    "evidence": "Compare expected and returned rows, demonstrate denial and rollback, and justify what you would change before using the suggestion.",
+    "readings": [
+      "P10:bind-values",
+      "P10:permissions",
+      "P10:go-transaction"
+    ]
+  },
+  "AI-07": {
+    "title": "Critiquing generated tests",
+    "aliases": [
+      "AI test review",
+      "expected results",
+      "test quality",
+      "missing cases",
+      "test oracle"
+    ],
+    "purpose": "A generated test can repeat the implementation’s mistake. Derive expected results from the requirement and ask whether each check could actually detect a wrong result.",
+    "prior": [
+      "TD-01",
+      "TD-08",
+      "AI-03"
+    ],
+    "related": [
+      "PS-03",
+      "TD-05",
+      "AI-05"
+    ],
+    "practice": "Review a proposed test that only checks whether a renderer returns some output. Add expectations for exact spacing, empty input and a failed lookup. Temporarily break the behavior in a private copy.",
+    "evidence": "Show which incorrect behavior the original test missed and which revised check catches it. Explain the source of each expected result.",
+    "readings": [
+      "P02:go-test"
+    ]
+  },
+  "AI-08": {
+    "title": "Privacy and ownership in AI use",
+    "aliases": [
+      "responsible AI",
+      "data minimization",
+      "redaction",
+      "confidentiality",
+      "human accountability",
+      "AI policy"
+    ],
+    "purpose": "Shared context can expose sensitive data or restricted material. Use fictional examples and keep responsibility for the final work. AI is permitted in projects, labs and peer audits with verification and defense. Checkpoints prohibit AI.",
+    "prior": [
+      "PS-03",
+      "AI-01"
+    ],
+    "related": [
+      "SA-06",
+      "PE-03",
+      "AI-09"
+    ],
+    "practice": "Take a fictional debugging report containing a name, a token placeholder and unrelated records. Build a minimal synthetic example that preserves the failure. Identify what must stay private, including confidential assessment material.",
+    "evidence": "Present the sanitized example and a local reproduction. Explain what you omitted, how you would verify advice and when the AI prohibition applies.",
+    "readings": []
+  },
+  "AI-09": {
+    "title": "Defending and adapting AI-assisted work",
+    "aliases": [
+      "AI-assisted defense",
+      "human ownership",
+      "independent modification",
+      "knowledge transfer",
+      "technical defense"
+    ],
+    "purpose": "A defensible decision survives questions about its assumptions, alternatives and failure cases. The student must be able to explain and change accepted work independently.",
+    "prior": [
+      "PE-05",
+      "PE-06",
+      "AI-03"
+    ],
+    "related": [
+      "AI-04",
+      "AI-07",
+      "AI-08"
+    ],
+    "practice": "Use an existing project or lab suggestion. Set the original explanation aside, predict its behavior on a new input and independently adapt it to a changed requirement. Keep this practice separate from checkpoints.",
+    "evidence": "Trace the behavior in your own words. Show the independent modification and its test, then defend one suggestion you accepted and explain a limitation you found.",
+    "readings": []
+  }
+}

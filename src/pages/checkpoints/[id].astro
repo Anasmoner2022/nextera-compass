@@ -1,0 +1,96 @@
+---
+import Frame from '../../components/Frame.astro';
+import Icon from '../../components/Icon.astro';
+import Reading from '../../components/Reading.astro';
+import GroupLinks from '../../components/GroupLinks.astro';
+import { checkpoints,type Checkpoint } from '../../lib/checkpoints';
+import { cpURL,monthURL,groupURL,guideLinks } from '../../lib/knowledge';
+import { branches } from '../../lib/teaching';
+import '../../styles/learning.css';
+export function getStaticPaths(){
+  return checkpoints.map(cp=>({params:{id:cp.id},props:{cp}}));
+}
+interface Props {cp:Checkpoint}
+const {cp}=Astro.props;
+const earlier=checkpoints[cp.week/2-2];
+const later=checkpoints[cp.week/2];
+const projects=guideLinks.filter(p=>p.guide.checkpoints.some(link=>link.id===cp.id));
+const timing=cp.topics[0]!.A;
+---
+<Frame page="checkpoints" title={cp.id}>
+  <div class="learn">
+    <a class="back-link" href={monthURL(cp.month)}>← Month {cp.month} syllabus</a>
+    <div class="learn-head">
+      <div class="kicker">{cp.id}<span>Week {cp.week}</span><span>Draft</span></div>
+      <h1>{cp.title}</h1>
+      <p>{cp.scope}.</p>
+    </div>
+    <div class="cp-rules"><span><Icon name="path"/>Both paths</span><span><Icon name="clock"/>3 hours</span><span><Icon name="users"/>Individual</span><span><Icon name="flag"/>No AI</span></div>
+    <div class="learn-grid">
+      <div class="learn-main">
+        <section class="depth-panel">
+          <h2><Icon name="layers" size={22}/>Before you practise</h2>
+          <p>{cp.prior}</p>
+          <p><b>Rehearsal</b> · {cp.rehearsal}</p>
+          {cp.warning && <p class="timing-alert">{cp.warning}</p>}
+          {timing.conflict && <p class="timing-alert">Week {timing.priorWeek} is reserved for peer audit. Review the week {timing.studyWeek} option with your cohort before planning practice. Its checkpoint commitments also need space.</p>}
+        </section>
+        <section id="activities">
+          <h2><Icon name="terminal" size={22}/>Practice by topic</h2>
+          <p class="fine">Use the listed sections for specific gaps. These independent exercises carry no grade and contain no official exam items. Only the common depth below applies, even if a reading comes from a branch guide.</p>
+          {cp.topics.map((t,n)=><article class="panel cp-task" id={t.anchor}>
+            <div class="kicker">Topic {String(n+1).padStart(2,'0')}</div>
+            <h3>{t.title}</h3>
+            <p><b>Target</b> · {t.depth}</p>
+            <GroupLinks ids={t.groups}/>
+            <h4>Learn the idea</h4>
+            <p>{t.introduce}</p>
+            {t.dependencies.length>0 && <><p class="fine">Suggested prior review</p><GroupLinks ids={t.dependencies} short/></>}
+            <h4>Try it independently</h4><p>{t.practice}</p>
+            <div class="evidence"><b>What to show</b><p>{t.evidence}</p></div>
+            {t.books.length?t.books.map(book=><Reading item={book} compact/>):<p class="fine">No dedicated reading selected. Use the group explanation and independent activity.</p>}
+            <details class="learn-more">
+              <summary>Teaching and practice on both paths <Icon name="down" size={16}/></summary>
+              {branches.map(path=><div class="time-note">
+                <b>Path {path} · {t[path].basis}</b>
+                <p>{t[path].windows.map(w=>w.label).join(' · ')||'No direct project window'}</p>
+                <p>{t[path].note}</p>
+                <p class="fine">Proposed introduction or review · {t[path].timing}<br/>Rehearse · {t[path].practice}</p>
+              </div>)}
+              <p class="fine">Days count from the start of Phase 1. The proposed study window is for independent work or review. Its project may cover a different topic. Review the <a href="/checkpoints/#planning">path budget</a> before scheduling. Dates and workload are unconfirmed.</p>
+            </details>
+            <div class="task-links">
+              <a href={groupURL(t.groups[0]!)+'#practice'}>Try another exercise <Icon name="arrow" size={15}/></a>
+              <button class="button secondary interactive" data-save-practice={cp.id+'#'+t.anchor} aria-pressed="false">Save for practice</button>
+            </div>
+          </article>)}
+        </section>
+        <section id="remediation">
+          <h2><Icon name="undo" size={22}/>Revisit a gap</h2>
+          <p>{cp.remediation}</p>
+          <p>Bring the original trace and your revised reasoning to feedback. Reassessment arrangements and thresholds await campus confirmation.</p>
+          <a class="text-link" href="/checkpoints/">All checkpoints and saved practice <Icon name="arrow" size={15}/></a>
+        </section>
+      </div>
+      <aside class="learn-side" aria-label="Preparation links">
+        <nav class="panel study-index" aria-label="Jump to a topic">
+          <h2><Icon name="book" size={20}/>Study outline</h2>
+          {cp.topics.map((t,n)=><a href={'#'+t.anchor}><span>{n+1}</span>{t.title}</a>)}
+          <a href="#remediation"><Icon name="undo" size={16}/>Revisit a gap</a>
+        </nav>
+        {projects.length>0&&<section class="panel">
+          <h2>Project connections</h2>
+          <p class="fine">Use as additional practice. Some guides come later or belong to the other path.</p>
+          {projects.map(p=><div class="connection"><a href={p.url+'#'+cp.id}>{p.id} · {p.title}<Icon name="arrow" size={15}/></a></div>)}
+        </section>}
+        <p class="fine">Group-level preview · Individual records are unavailable. Practice reminders are private and separate from project self-reports. No official results are stored.</p>
+        <p class="fine interactive" data-storage-note></p>
+      </aside>
+    </div>
+    <nav aria-label="Checkpoint sequence" class="learn-pager">
+      {earlier && <a href={cpURL(earlier.id)}>← {earlier.id}</a>}
+      {later && <a href={cpURL(later.id)}>{later.id} →</a>}
+    </nav>
+    <span id="practice-status" class="sr" role="status"></span>
+  </div>
+</Frame>

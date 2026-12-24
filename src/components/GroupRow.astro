@@ -1,0 +1,18 @@
+---
+import Icon from './Icon.astro';
+import { electives } from '../lib/electives';
+import { groupURL, type Group } from '../lib/knowledge';
+interface Props {group:Group; filter?:boolean}
+const {group:g,filter=false}=Astro.props;
+const projects=[...g.opportunities,...electives.filter(e=>e.groups.includes(g.id))].map(p=>p.id);
+---
+<li class="group-row" data-search={filter?g.keywords:undefined}
+  data-domain={g.domain.id} data-projects={projects.join(' ')}
+  data-branch={g.branch??''} data-extra={g.extra?.path??''} data-extension={g.extension?'yes':'no'}>
+  <a href={groupURL(g.id)}>
+    <span class="group-code">{g.id}</span>
+    <span class="row-name"><b>{g.title}</b><small>{g.domain.name}</small></span>
+    <span class="row-scope">{g.scope}{g.extension && <small>Recommended extension</small>}</span>
+    <Icon name="right" size={17}/>
+  </a>
+</li>

@@ -1,0 +1,22 @@
+---
+import Icon from './Icon.astro';
+import { checkpoints } from '../lib/checkpoints';
+import { cpURL } from '../lib/knowledge';
+---
+<section class="panel review-list interactive" id="saved-practice" hidden>
+  <h2><Icon name="flag" size={20}/>Saved checkpoint practice</h2>
+  <p class="fine">Private reminders only. Project reports are separate. No assessment results are recorded.</p>
+  <ul>
+    {checkpoints.flatMap(cp=>cp.topics.map(topic=>
+      <li data-review={cp.id+'#'+topic.anchor} hidden>
+        <a href={cpURL(cp.id)+'#'+topic.anchor}>{cp.id} · {topic.title}<Icon name="right" size={16}/></a>
+      </li>
+    ))}
+  </ul>
+</section>
+<style>
+  .review-list { margin-block:1.3rem }
+  ul { list-style:none; margin-top:.5rem }
+  a { display:flex; gap:.5rem; align-items:center; justify-content:space-between; font-size:.92rem; font-weight:560; text-decoration:none; padding-block:.65rem }
+  a:hover { text-decoration:underline }
+</style>

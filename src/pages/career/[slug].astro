@@ -1,0 +1,89 @@
+---
+import Frame from '../../components/Frame.astro';
+import Icon from '../../components/Icon.astro';
+import GroupLinks from '../../components/GroupLinks.astro';
+import { roles,extensions,extensionById,careerURL,optionURL,projectById,projectURL,type Extension,type Role } from '../../lib/career';
+import '../../styles/learning.css';
+import '../../styles/career.css';
+export function getStaticPaths(){
+  return [...roles.map(role=>({params:{slug:role.slug},props:{role}})),
+    ...extensions.map(ext=>({params:{slug:ext.id},props:{ext}}))];
+}
+interface Props {role?:Role;ext?:Extension}
+const {role:r,ext:e}=Astro.props;
+const page=(r??e)!;
+const readingFocus:Record<string,string>={
+  'CE-01':'Follow one change from its branch to a reviewable request. Compare it with your own history.',
+  'CE-02':'Relate the documented operation, parameters and responses to one success case and one failure test.',
+  'CE-03':'Identify the scan and estimated cost on your sample query. Explain your interpretation.',
+  'CE-04':'Map the services in your rehearsal to their network and storage needs.',
+  'CE-05':'Distinguish an attempted task from a useful outcome. Use that distinction to judge synthetic examples.',
+  'CE-06':'Check whether someone new to your project can find its purpose, setup and a way to get help.',
+};
+const ai=e?.id==='CE-05'||r?.slug==='ai-integration'||r?.slug==='machine-learning';
+---
+<Frame page="career" title={page.title}>
+  <div class="learn career-detail">
+    <a class="back-link" href={e?'/career/#extensions':'/career/#roles'}>← {e?'Career extensions':'Role profiles'}</a>
+    <div class="learn-head">
+      <div class="kicker">{r?r.kind+' direction':e!.id}<span>{r?'Role profile':'Optional extension'}</span><span>Draft</span></div>
+      <h1>{page.title}</h1><p>{r?r.pitch:e!.outcome}</p>
+    </div>
+    {e&&<div class="cp-rules"><span><Icon name="clock"/>{e.hours.join('–')} extra hours</span><span>After Forum and foundation evidence</span><span>{ai?'Separate from the backend selection':'Part of the 46–66 hour backend selection'}</span></div>}
+    <div class="learn-grid">
+      <div class="learn-main">
+        {r&&<>
+          <section class="depth-panel"><h2><Icon name="layers"/>Phase 1 foundations</h2>
+            <p>{r.foundation}</p><p class="fine">Use examples you can demonstrate individually. These are learning opportunities, with no inference about your performance.</p>
+          </section>
+          <section><h2>What to develop</h2><p>{r.gap}</p>
+            <h3>Limits of the foundation</h3><p>{r.limit}</p>
+          </section>
+          <section><h2>Evidence to prepare</h2><div class="evidence">{r.evidence}</div>
+            <h3>Portfolio idea</h3><p>{r.portfolio}</p>
+            <a class="text-link" href="/career/#portfolio">Review the portfolio checklist <Icon name="arrow" size={15}/></a>
+          </section>
+          <section><h2>Application considerations</h2><p>Compare your evidence with the actual vacancy. Check location, language, degree and experience requirements individually. Completing Phase 1 cannot guarantee a job.</p></section>
+        </>}
+        {e&&<>
+          <section class="depth-panel"><h2><Icon name="clock"/>Before considering this work</h2>
+            <p>Finish Forum and address the required common and path-specific evidence, audits and checkpoint gaps first. Keep the next phase on schedule.</p>
+            <p class="fine">This estimate is a provisional focused study range outside Phase 1. There is no additional graduation requirement.</p>
+            <a class="text-link" href={optionURL(e.id)}>Compare with my reports <Icon name="arrow" size={16}/></a>
+          </section>
+          <section><h2>Try it independently</h2><p>{e.exercise}</p>
+            <div class="evidence"><b>Evidence to keep</b><p>{e.evidence}</p></div>
+            <h3>Explain your decision</h3><p>{e.question}</p>
+          </section>
+          <section><h2>Build on existing knowledge</h2><GroupLinks ids={e.groups}/>
+            <p class="fine">Group-level connections only. Individual competency records remain unavailable.</p>
+            <div class="reading"><small>Reference · {e.reading.publisher}</small>
+              <a href={e.reading.url} target="_blank" rel="noopener noreferrer">{e.reading.title} · {e.reading.section}<Icon name="external" size={16}/></a>
+              <p>{readingFocus[e.id]}</p>
+              <small>English · Access checked 23 Dec 2026 · Editorial fit and study time pending</small>
+            </div>
+          </section>
+          {e.id==='CE-01'&&<p class="fine">The <a href="/projects/Git/">Git elective</a> overlaps this extension. Either can be skipped. The other is never a prerequisite.</p>}
+        </>}
+        {ai&&<section id="ai"><h2>AI assistance and integration</h2>
+          <p>Phase 1 allows AI assistance in projects, labs, peer audits and graduation evidence with independent verification and defense. No AI during checkpoints.</p>
+          <GroupLinks ids={['AI-01','AI-02','AI-03','AI-04','AI-05','AI-06','AI-07','AI-08','AI-09']} short/>
+          <p>Calling a model from an application is separate optional work in CE-05. No external connection or API key is needed to explore these examples.</p>
+        </section>}
+      </div>
+      <aside class="learn-side" aria-label="Career connections">
+        <section class="panel"><h2><Icon name="folder" size={20}/>Project examples</h2>
+          {page.projects.map(id=><div class="connection"><a href={projectURL(id)}>{id} · {projectById[id]!.title}<Icon name="right" size={15}/></a>
+            <a class="small-link" href={'/career/#upgrade-'+id}>Portfolio idea</a></div>)}
+        </section>
+        {r&&<section class="panel"><h2>Optional extensions</h2>
+          <p class="fine">Explore by gap. Only consider action after Forum and foundation evidence, without delaying the next phase.</p>
+          {r.extensions.map(id=><div class="connection"><a href={careerURL(id)}>{id} · {extensionById[id]!.title}<Icon name="right" size={15}/></a></div>)}
+        </section>}
+        {e&&<section class="panel"><h2>Related profiles</h2>
+          {roles.filter(role=>role.extensions.includes(e.id)).map(role=><div class="connection"><a href={careerURL(role.slug)}>{role.title}<Icon name="right" size={15}/></a></div>)}
+        </section>}
+      </aside>
+    </div>
+  </div>
+</Frame>

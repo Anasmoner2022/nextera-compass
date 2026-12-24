@@ -1,0 +1,95 @@
+---
+import ReviewList from '../components/ReviewList.astro';
+import Frame from '../components/Frame.astro';
+import Icon from '../components/Icon.astro';
+import { projects } from '../lib/inventory';
+import { checkpointWeeks } from '../lib/roadmap';
+const topics = ['Go basics and logic','Slices, Unicode and sets','Maps, relations and DNS','Search, sorting and HTTP','Stacks, queues and recursion','Complexity and resource use','Graphs and shared state','Graph traversal','Routing and constraints','Greedy choices and correctness','Relational models and SQL','Transactions and web security'];
+---
+<Frame page="home" title="Home">
+  <div class="hero home-hero">
+    <div class="intro">
+      <div class="hero-label"><strong>Phase 1</strong>Software engineering foundations</div>
+      <h1 id="home-title">Plan your next step</h1>
+      <p id="home-copy">Follow a learning path from Go fundamentals to your first full web forum.</p>
+      <div class="actions">
+        <a id="resume" class="button primary" href="/journey/"><span>Explore journey</span><Icon name="arrow" size={17}/></a>
+        <a class="button secondary" href="/projects/"><Icon name="folder" size={17}/>Browse projects</a>
+      </div>
+    </div>
+    <img src="/trail.svg" width="442" height="254" alt="" fetchpriority="high" />
+  </div>
+  <div class="home-grid">
+      <section class="priorities">
+        <h2><Icon name="target" size={24}/>Your priorities</h2>
+        <div class="task-list">
+          <a href="/projects/go-reloaded/" id="priority" class="task">
+            <span class="tile"><Icon name="terminal" size={21}/></span>
+            <span><b>Find your starting point</b><small>Start with Go Reloaded or choose the project you’re already working on.</small></span>
+            <Icon name="right"/>
+          </a>
+          <a class="task" id="route-task" href="/journey/#compare">
+            <span class="tile mint"><Icon name="path" size={21}/></span>
+            <span><b>Compare Path A and Path B</b><small>The first six projects are shared. Explore where the paths split and meet again.</small></span>
+            <Icon name="right"/>
+          </a>
+          <a class="task" id="study-task" href="/projects/?status=Draft+guide">
+            <span class="tile gold"><Icon name="book" size={21}/></span>
+            <span><b>Browse the core guides</b><small>Explore both pathways and find a project to practice. All guides are drafts.</small></span>
+            <Icon name="right"/>
+          </a>
+        </div>
+        <div class="panel interactive" id="gaps" hidden>
+          <h3>Practice to revisit</h3>
+          <p class="fine">Based on your private self-checks</p>
+          <div class="gap-list"></div>
+        </div>
+      </section>
+
+    <div class="home-aside">
+      <section id="current-project" class="panel interactive">
+        <h2><Icon name="folder" size={20}/>Current project</h2>
+        <label><span class="sr">Choose current project</span>
+          <select id="current">
+            <option value="">Choose a project</option>
+            {projects.map(project => <option value={project.id}>{project.id} · {project.title}</option>)}
+          </select>
+        </label>
+        <p class="fine" id="current-note" role="status"></p>
+        <button type="button" id="unpin" class="text-link" hidden>Clear current project</button>
+        <p class="fine" data-storage-note></p>
+      </section>
+      <section class="panel" id="checkpoint-plan">
+        <h2><Icon name="flag" size={20}/>Next checkpoint</h2>
+        <p class="fine">Select your study week to see the next relative target. Campus dates are pending.</p>
+        <label class="interactive"><span class="sr">Study week</span>
+          <select id="week">
+            <option value="">Week not selected</option>
+            {Array.from({length:28},(_,i) => <option value={i+1}>Week {i+1}</option>)}
+          </select>
+        </label>
+        <div aria-live="polite">
+          {checkpointWeeks.map((week,index) => <div class="cp" data-week={week} hidden>
+            <b>CP{String(index+1).padStart(2,'0')} · Week {week}</b><p>{topics[index]}</p>
+            {(index === 2 || index === 3) && <a class="text-link" href={'/projects/ascii-art-web/#CP0'+(index+1)}>Preview P03 practice <Icon name="arrow" size={15}/></a>}
+          </div>)}
+          <p id="late-week" hidden></p>
+        </div>
+        <a class="text-link" id="open-syllabus" href="/checkpoints/">Browse all checkpoints <Icon name="arrow" size={15}/></a>
+        <p class="fine">3 hours · Individual · No AI</p>
+        <a class="text-link" href="/journey/#budget">See study hours <Icon name="arrow" size={15}/></a>
+      </section>
+    </div>
+      <ReviewList/>
+      <section class="panel">
+        <h2><Icon name="brief" size={20}/>Explore beyond the core</h2>
+        <p><a href="/career/">Career profiles</a> · <a href="/projects/?role=Elective">All electives</a> · <a href="/career/options/">Optional planning</a></p>
+      </section>
+      <section id="history" class="interactive">
+        <h2><Icon name="history" size={23}/>My activity</h2>
+        <p class="fine">Your self-reports across both paths. No official status is recorded.</p>
+        <div id="reports"></div>
+        <button class="text-link" data-open="storage">Manage local data <Icon name="settings" size={16}/></button>
+      </section>
+  </div>
+</Frame>

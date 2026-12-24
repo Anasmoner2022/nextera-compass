@@ -1,0 +1,112 @@
+[
+  {
+    "group": "PE-01",
+    "title": "About the repository README file",
+    "publisher": "GitHub Docs",
+    "section": "About READMEs · the checklist for first-time readers",
+    "level": "Review a README for a new reader",
+    "why": "Check whether a new reader can identify the purpose of your project and start using it locally.",
+    "kind": "Reference",
+    "url": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes#about-readmes",
+    "checked": "2026-12-23"
+  },
+  {
+    "group": "PE-02",
+    "title": "What to look for in a code review",
+    "publisher": "Google Engineering Practices",
+    "section": "Design and Functionality",
+    "level": "Discuss interactions and intended behavior",
+    "why": "Compare what each teammate expects where two pieces of code meet. The guide uses CL for a proposed change.",
+    "kind": "Reference",
+    "url": "https://google.github.io/eng-practices/review/reviewer/looking-for.html#design",
+    "checked": "2026-12-23"
+  },
+  {
+    "group": "PE-03",
+    "title": "How to write code review comments",
+    "publisher": "Google Engineering Practices",
+    "section": "Explain Why and Giving Guidance",
+    "level": "Explain a review observation",
+    "why": "Turn an observed mismatch into feedback that explains the concern and leaves the author room to reason about the fix.",
+    "kind": "Reference",
+    "url": "https://google.github.io/eng-practices/review/reviewer/comments.html#why",
+    "checked": "2026-12-23"
+  },
+  {
+    "group": "PE-04",
+    "title": "Audience",
+    "publisher": "Google Technical Writing",
+    "section": "Define your audience · including Sample audience analysis",
+    "level": "Tailor a technical explanation",
+    "why": "Adapt one technical explanation to what a teammate already knows and what the reviewer needs to decide.",
+    "kind": "Reference",
+    "url": "https://developers.google.com/tech-writing/one/audience#define_your_audience",
+    "checked": "2026-12-23"
+  },
+  {
+    "group": "PE-05",
+    "title": "Code Interviews",
+    "publisher": "University of Washington · CSE 374",
+    "section": "Code Interviews · the three illustrative discussion prompts above Evaluation only",
+    "level": "Support individual defense practice at L5",
+    "why": "Rehearse explaining a design decision and a debugging step in your own work. The other course’s procedures and grading do not apply.",
+    "kind": "Reference",
+    "url": "https://courses.cs.washington.edu/courses/cse374/25su/interviews/#code-interviews",
+    "checked": "2026-12-23"
+  },
+  {
+    "group": "PE-06",
+    "title": "PRIMM: encouraging talk in programming lessons",
+    "publisher": "Raspberry Pi Foundation",
+    "section": "What is PRIMM? · the five stages",
+    "level": "Support independent transfer at L5",
+    "why": "Use the progression from prediction to modification to adapt an existing Go exercise to a different problem.",
+    "kind": "Reference",
+    "url": "https://www.raspberrypi.org/blog/primm-talk-in-programming-lessons-research-seminar/",
+    "checked": "2026-12-23"
+  },
+  {
+    "group": "AI-01",
+    "title": "Prompt engineering for GitHub Copilot",
+    "publisher": "GitHub Docs",
+    "section": "Avoid ambiguity",
+    "level": "Clarify a request on paper",
+    "why": "Identify a vague reference and replace it with the exact behavior, constraints and library limits in your own Go exercise. No tool account is needed.",
+    "kind": "Reference",
+    "url": "https://docs.github.com/en/copilot/concepts/prompting-and-context/prompt-engineering#avoid-ambiguity",
+    "checked": "2026-12-23"
+  },
+  {
+    "group": "AI-02",
+    "title": "Prompt engineering for GitHub Copilot",
+    "publisher": "GitHub Docs",
+    "section": "Break complex tasks into simpler tasks",
+    "level": "Separate a task into reviewable parts",
+    "why": "Compare the example’s task boundaries with a plan you can check one step at a time. Use the planning idea without adopting a particular tool.",
+    "kind": "Reference",
+    "url": "https://docs.github.com/en/copilot/concepts/prompting-and-context/prompt-engineering#break-complex-tasks-into-simpler-tasks",
+    "checked": "2026-12-23"
+  },
+  {
+    "group": "AI-08",
+    "title": "Navigating Data Privacy",
+    "publisher": "MIT Sloan Teaching & Learning Technologies",
+    "section": "Treat AI Inputs Carefully",
+    "level": "Recognize sensitive context and reduce disclosure",
+    "why": "Recognize identifying details and unpublished work in a debugging report before preparing a fictional example. Apply the NextEra AI policy.",
+    "kind": "Reference",
+    "url": "https://mitsloanedtech.mit.edu/ai/policy/navigating-data-privacy/",
+    "checked": "2026-12-23"
+  },
+  {
+    "group": "AI-09",
+    "title": "Technical Foundations of Informatics · Chapter 20 Coding with AI",
+    "publisher": "University of Washington",
+    "section": "§20.1 Why learn to code at all? · first three bullets on responsibility, review and modification",
+    "level": "Support independent defense and modification at L5",
+    "why": "Explain why accepting a suggestion requires understanding it well enough to repair or change it independently.",
+    "kind": "Reference",
+    "url": "https://faculty.washington.edu/otoomet/info201-book/ai-coding.html#ai-coding-why",
+    "checked": "2026-12-23"
+  }
+]

@@ -1,0 +1,345 @@
+[
+  {
+    "id": "OPT-07",
+    "prior": "Reuse the P02 banner parser, glyph widths and row renderer. Keep the original single-string command working.",
+    "groups": [
+      "OS-04",
+      "PS-02",
+      "PG-03",
+      "TD-01"
+    ],
+    "minimum": [
+      "Read the terminal width and compare it with the columns occupied by the rendered words.",
+      "Apply left, right, centered and justified alignment consistently across every glyph row.",
+      "Check an exact fit, an odd number of spare columns and a line with no gap between words."
+    ],
+    "recommended": "Compare two ways of distributing a remainder across gaps and explain the visual trade-off.",
+    "exercise": "Draw three word blocks of widths 3, 5 and 4. Try them in 19 columns and then in 14. Predict each starting column before rendering.",
+    "evidence": "Show the same line in two terminal widths with column counts. Explain how a one-word line avoids dividing by zero.",
+    "pitfall": "Counting letters overlooks differences in glyph width. A row with less ink can still occupy the full glyph width.",
+    "exclude": "The public tests use text that fits. Do not assume a prescribed wrapping or clipping policy for wider text.",
+    "worth": "Choose this to practise turning a changing system constraint into measurable layout behavior.",
+    "defer": "Revisit P02 first if your original rows drift or lose spaces between glyphs.",
+    "question": "Can you resize the terminal, predict the spare columns and explain the resulting position of every word?",
+    "subject": {
+      "url": "https://raw.githubusercontent.com/01-edu/public/master/subjects/ascii-art/justify/README.md",
+      "summary": "Use standard Go packages. Respect the exact alignment flag syntax and usage response. Keep compatible existing options and adapt the four alignments to terminal width."
+    },
+    "audit": {
+      "url": "https://raw.githubusercontent.com/01-edu/public/master/subjects/ascii-art/justify/audit/README.md",
+      "summary": "Checks malformed flags, varied banners, mixed characters and alignment after the terminal shrinks."
+    },
+    "compatibility": "Compatible",
+    "reason": "This is a Go terminal exercise. Confirm the available terminal environment and package rules before choosing a width source.",
+    "resources": [
+      {
+        "title": "stty(1)",
+        "publisher": "Debian Manpages",
+        "url": "https://manpages.debian.org/stable/coreutils/stty.1.en.html#size",
+        "section": "Description · size",
+        "why": "Check the rows and columns reported by a terminal before comparing layouts. Use this as an observation tool.",
+        "group": "OS-04",
+        "kind": "Essential",
+        "type": "Manual",
+        "focus": "Interpret a terminal size reading and identify the available columns."
+      },
+      {
+        "title": "strings",
+        "publisher": "Go",
+        "url": "https://pkg.go.dev/strings#Repeat",
+        "section": "Repeat",
+        "why": "Review how a negative count affects padding before testing a narrow display.",
+        "group": "PG-03",
+        "kind": "Reference",
+        "type": "Documentation",
+        "focus": "Explain the valid range for a repeat count."
+      }
+    ]
+  },
+  {
+    "id": "OPT-08",
+    "prior": "Reuse P02 glyph boundaries, exact row content and file reading. The new task starts from an existing rendering.",
+    "groups": [
+      "PG-03",
+      "DS-02",
+      "PS-06",
+      "TD-08"
+    ],
+    "minimum": [
+      "Match groups of rows against the banner and recover the corresponding characters, including spaces and punctuation.",
+      "Check missing rows, unknown patterns and cases where more than one reading might fit. Explain the limits of recovery.",
+      "Preserve the base command and distinguish a malformed reverse flag from a valid request with unreadable data."
+    ],
+    "recommended": "Compare scanning candidate glyphs with a reverse lookup table. Account for patterns shared by several candidates.",
+    "exercise": "Make two tiny glyphs with identical top rows and different lower rows. Join them twice in different orders, then remove a lower row. Explain when a unique reading becomes impossible.",
+    "evidence": "Bring an independent expected string, its banner rendering and the decoded text. Add a damaged example and explain which evidence is missing.",
+    "pitfall": "Trimming trailing spaces or accepting the first matching row can turn different glyphs into the same candidate.",
+    "exclude": "Arbitrary image recognition and reconstructing information lost from a damaged file are outside this exercise.",
+    "worth": "Choose this to practise matching structured data and finding counterexamples to a decoding rule.",
+    "defer": "Return to P02 if repeated rendering of the same input still changes row lengths or spacing.",
+    "question": "Can you decode an unfamiliar valid banner and show what changes when one distinguishing row is removed?",
+    "subject": {
+      "url": "https://raw.githubusercontent.com/01-edu/public/master/subjects/ascii-art/reverse/README.md",
+      "summary": "Read a file through the reverse option and print plain text. Follow the exact flag and usage conventions, retain ordinary rendering and use only standard Go packages."
+    },
+    "audit": {
+      "url": "https://raw.githubusercontent.com/01-edu/public/master/subjects/ascii-art/reverse/audit/README.md",
+      "summary": "Checks flag syntax and compares decoded text from supplied examples and new strings containing letters, numbers, spaces and punctuation."
+    },
+    "compatibility": "Compatible",
+    "reason": "The public work uses standard Go and text files. Confirm which banners apply to the campus examples.",
+    "resources": [
+      {
+        "title": "strings",
+        "publisher": "Go",
+        "url": "https://pkg.go.dev/strings#HasPrefix",
+        "section": "HasPrefix",
+        "why": "A prefix check can narrow the candidates for one row. Compare all the relevant rows before accepting a glyph.",
+        "group": "PG-03",
+        "kind": "Essential",
+        "type": "Documentation",
+        "focus": "Apply an exact prefix comparison and explain its limits."
+      },
+      {
+        "title": "Add a test",
+        "publisher": "Go",
+        "url": "https://go.dev/doc/tutorial/add-a-test",
+        "section": "The TestHelloName and TestHelloEmpty examples",
+        "why": "Use the contrast between a normal case and a rejected input to design independent decoding checks.",
+        "group": "TD-08",
+        "kind": "Recommended",
+        "type": "Tutorial",
+        "focus": "Construct a test with a known result and an error case."
+      }
+    ]
+  },
+  {
+    "id": "OPT-09",
+    "prior": "Reuse the P03 handler, input checks and ASCII renderer. Keep the generated content consistent with the page preview.",
+    "groups": [
+      "BE-01",
+      "NW-04",
+      "PG-08",
+      "TD-03",
+      "TD-05"
+    ],
+    "minimum": [
+      "Generate the selected format on the server, validate the request and make the download easy to find.",
+      "Set Content-Type, Content-Length and Content-Disposition for the actual file. Count bytes and check that the recipient can read and edit it.",
+      "Test an invalid request and a generation failure. Explain what happens to any open resources on each path."
+    ],
+    "recommended": "Try another format only after checking the first file against the preview. Explain how its media type and size change.",
+    "exercise": "Use a short text fixture with trailing spaces and a final newline. Predict the byte count, capture a download response and compare it with the fixture. Repeat with a simulated generation error.",
+    "evidence": "Show the status, three transfer headers and saved file together. Demonstrate an edit to a local copy and a failure case that avoids a misleading success response.",
+    "pitfall": "Writing a success response before validating or generating the file can leave a partial attachment with the wrong status.",
+    "exclude": "The public minimum allows one format. Additional formats and permanent server storage are outside the baseline unless the applicable subject requires them.",
+    "worth": "Choose this to practise HTTP response contracts and evidence that a downloaded artifact matches the original.",
+    "defer": "Fix rendering or error responses in P03 before introducing a second output path.",
+    "question": "Can you prove that an exported file matches the preview and explain the headers and behavior when generation fails?",
+    "subject": {
+      "url": "https://raw.githubusercontent.com/01-edu/public/master/subjects/ascii-art-web/export-file/README.md",
+      "summary": "Add a standard Go download endpoint and a visible link or button. Offer at least one format, address errors, set all three transfer headers and provide an editable file."
+    },
+    "audit": {
+      "url": "https://raw.githubusercontent.com/01-edu/public/master/subjects/ascii-art-web/export-file/audit/README.md",
+      "summary": "Compares the export with the displayed result and checks read and write access, header use, allowed packages and discoverability of the download."
+    },
+    "compatibility": "Compatible",
+    "reason": "A normal HTML download link or form and a Go response can meet the public scope. Check campus format and permission expectations.",
+    "resources": [
+      {
+        "title": "Content-Disposition header",
+        "publisher": "MDN",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Disposition#as_a_response_header_for_the_main_body",
+        "section": "As a response header for the main body",
+        "why": "Compare inline display with an attachment and inspect filename handling in the response.",
+        "group": "NW-04",
+        "kind": "Essential",
+        "type": "Documentation",
+        "focus": "Explain the disposition and filename seen by the client."
+      },
+      {
+        "title": "httptest",
+        "publisher": "Go",
+        "url": "https://pkg.go.dev/net/http/httptest#ResponseRecorder.Result",
+        "section": "ResponseRecorder.Result",
+        "why": "Review how to inspect the response after a handler finishes and how to handle its body.",
+        "group": "TD-03",
+        "kind": "Recommended",
+        "type": "Documentation",
+        "focus": "Check status, headers and file bytes in a handler test."
+      }
+    ]
+  },
+  {
+    "id": "OPT-10",
+    "prior": "Reuse P06 artist identities, dates and concert relationships. The filter should preserve the underlying records.",
+    "groups": [
+      "BE-02",
+      "BE-06",
+      "FE-05",
+      "TD-01"
+    ],
+    "minimum": [
+      "Accept range and checkbox parameters covering creation date, first album date, member count and concert location.",
+      "Combine active conditions and explain how multiple selected values and regional location matches affect the result.",
+      "Test range boundaries, cleared filters, invalid input and no matches. Give users a way to recover from an empty result."
+    ],
+    "recommended": "Compare results from the same filters submitted in a different order. Preserve the selected controls when showing results.",
+    "exercise": "Make a four-artist fixture with two dates on range boundaries and one city inside a selected region. Predict the result after each filter, then clear them in reverse order.",
+    "evidence": "Show the form submission and expected artist IDs for an individual filter, two combined filters and a selection with no matches. Restore the complete set.",
+    "pitfall": "Reading a single value for a repeated field can drop selections. Exact city matching can also miss a concert in the selected region.",
+    "exclude": "Live updates are an extra item in the public audit. Search suggestions and a mapping service are separate work.",
+    "worth": "Choose this to connect form design with precise selection rules and boundary tests.",
+    "defer": "First fix missing P06 relations or inconsistent date parsing. If campus rules require JavaScript, defer until after the JavaScript piscine.",
+    "question": "Can you predict the results of a combined range and checkbox query and demonstrate that clearing it restores every artist?",
+    "subject": {
+      "url": "https://raw.githubusercontent.com/01-edu/public/master/subjects/groupie-tracker/filters/README.md",
+      "summary": "Use a standard Go backend, handle site errors and provide range and checkbox controls for the four stated filters. Account for locations within a larger area."
+    },
+    "audit": {
+      "url": "https://raw.githubusercontent.com/01-edu/public/master/subjects/groupie-tracker/filters/audit/README.md",
+      "summary": "Checks individual and combined selections, geographic matches and restoring all artists. Asynchronous filtering appears as an additional check."
+    },
+    "compatibility": "Compatible",
+    "reason": "Native HTML controls can submit to a Go handler. The public functional checks allow a submit-and-render flow without student JavaScript.",
+    "resources": [
+      {
+        "title": "url",
+        "publisher": "Go",
+        "url": "https://pkg.go.dev/net/url#Values",
+        "section": "Values",
+        "why": "Inspect how one key can carry several query values. Compare repeated selections with an omitted field.",
+        "group": "BE-02",
+        "kind": "Essential",
+        "type": "Documentation",
+        "focus": "Interpret multiple values from one submitted control group."
+      },
+      {
+        "title": "<input type=\"checkbox\"> HTML attribute value",
+        "publisher": "MDN",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/checkbox#handling_multiple_checkboxes",
+        "section": "Handling multiple checkboxes",
+        "why": "Use the HTML example and the submitted name and value pairs to check a multi-select form. Skip the scripting examples.",
+        "group": "FE-05",
+        "kind": "Reference",
+        "type": "Documentation",
+        "focus": "Trace checkbox selections into the request."
+      }
+    ]
+  },
+  {
+    "id": "OPT-11",
+    "prior": "Reuse P06 concert locations, HTTP client handling and JSON decoding. Keep each concert tied to its artist.",
+    "groups": [
+      "BE-04",
+      "BE-05",
+      "NW-05",
+      "TD-05"
+    ],
+    "minimum": [
+      "Convert concert addresses into coordinates through geocoding and explain how to handle a missing or ambiguous result.",
+      "Place markers on a third-party map using the returned coordinates. Check that each marker belongs to the selected artist.",
+      "Handle a failed lookup, invalid coordinates or an unavailable map without fabricating a location."
+    ],
+    "recommended": "Compare repeated location names in two regions and explain which extra address detail resolves the ambiguity.",
+    "exercise": "Use a saved example response for a known venue, an empty result and a timeout. Sketch the expected markers and feedback before checking the handler with those cases.",
+    "evidence": "Trace a venue from the artist record to a coordinate pair and marker. Show a failed lookup alongside a valid result and explain how users can tell them apart.",
+    "pitfall": "Confusing latitude with longitude or assigning zero coordinates to a failed lookup can put a convincing marker in the wrong place.",
+    "exclude": "No specific map provider is mandated by the public subject. Connecting markers in date order appears as an additional audit item.",
+    "worth": "Consider this for third-party API integration once an accepted map display fits the Phase 1 policy.",
+    "defer": "Wait for confirmation of the permitted provider and map display. If the applicable requirement needs JavaScript, defer until after the JavaScript piscine.",
+    "question": "Can you trace one marker back to a concert address and show the behavior when another address cannot be resolved?",
+    "subject": {
+      "url": "https://raw.githubusercontent.com/01-edu/public/master/subjects/groupie-tracker/geolocalization/README.md",
+      "summary": "Geocode concert addresses for a selected artist and place markers on a map. Choose a map API, use a standard Go backend and handle website errors."
+    },
+    "audit": {
+      "url": "https://raw.githubusercontent.com/01-edu/public/master/subjects/groupie-tracker/geolocalization/audit/README.md",
+      "summary": "Checks geocoding and the displayed markers for several artists. Confirm expectations against the applicable dataset and campus revision."
+    },
+    "compatibility": "Check first",
+    "reason": "The public subject links a JavaScript events tutorial but leaves the map API open. Confirm that a map without student JavaScript satisfies the campus requirements. Defer any JavaScript-dependent version until after the JavaScript piscine.",
+    "resources": [
+      {
+        "title": "Geocode an address",
+        "publisher": "Google for Developers",
+        "url": "https://developers.google.com/maps/documentation/geocoding/geocoding#geocode_response",
+        "section": "Geocode response",
+        "why": "Read the sample response to connect an address with its returned position. This is an example contract, with no provider commitment.",
+        "group": "BE-04",
+        "kind": "Essential",
+        "type": "Documentation",
+        "focus": "Identify the results and coordinates for a geocoded place."
+      },
+      {
+        "title": "Get Started · Maps Static API",
+        "publisher": "Google for Developers",
+        "url": "https://developers.google.com/maps/documentation/maps-static/start#MarkerLocations",
+        "section": "Marker locations",
+        "why": "Inspect how a static map service describes a marker using a coordinate pair. Confirm campus acceptance before selecting any provider.",
+        "group": "BE-05",
+        "kind": "Reference",
+        "type": "Documentation",
+        "focus": "Explain the link between a venue, its coordinates and a marker."
+      }
+    ]
+  },
+  {
+    "id": "OPT-12",
+    "prior": "Reuse the P06 artist data and server-rendered pages. Draw on P04 responsive layout and CSS when reviewing the existing experience.",
+    "groups": [
+      "FE-07",
+      "FE-03",
+      "FE-05",
+      "PE-04"
+    ],
+    "minimum": [
+      "Apply Shneiderman’s eight golden rules to the interface. Check consistency, shortcuts, feedback and clear completion of a task.",
+      "Check error recovery, reversible actions, user control and the amount a visitor must remember. Use CSS to keep the experience usable across widths.",
+      "Observe an outside user performing a task. Document one change prompted by the feedback and check the revised flow."
+    ],
+    "recommended": "Compare the same task at narrow and wide widths. Explain which feedback remains visible when less information fits on screen.",
+    "exercise": "Ask someone outside the team to find a concert, return to the artist and recover from a missing page. Observe where they pause without directing their choices. Revise one confusing step and repeat it.",
+    "evidence": "Bring a brief eight-rule review, anonymous observations and before-and-after views of one change. Explain what the follow-up task revealed and what remains uncertain.",
+    "pitfall": "A consistent palette alone says little about recovery. Watch what the visitor does after an error and whether they can return to a familiar state.",
+    "exclude": "Charts, animation and a client framework are outside the stated requirements. This elective never gates Forum.",
+    "worth": "Choose this for evidence of interface design decisions grounded in observations from someone outside the team.",
+    "defer": "Address missing or misleading P06 data first. Allow time for independent feedback and a follow-up check.",
+    "question": "Can you demonstrate a change prompted by an outside user and explain which design rule it supports on a small screen?",
+    "subject": {
+      "url": "https://raw.githubusercontent.com/01-edu/public/master/subjects/groupie-tracker/visualizations/README.md",
+      "summary": "Present the Groupie Tracker data with CSS and follow Shneiderman’s eight golden rules for interaction design."
+    },
+    "audit": {
+      "url": "https://raw.githubusercontent.com/01-edu/public/master/subjects/groupie-tracker/visualizations/audit/README.md",
+      "summary": "Checks visual contrast, consistency, responsiveness, interaction quality and a usable response for a missing page."
+    },
+    "compatibility": "Compatible",
+    "reason": "HTML, CSS and existing server-rendered navigation can support this work without student JavaScript. The outside-user evidence comes from NextEra.",
+    "resources": [
+      {
+        "title": "Shneiderman’s Eight Golden Rules Will Help You Design Better Interfaces",
+        "publisher": "Interaction Design Foundation",
+        "url": "https://ixdf.org/literature/article/shneiderman-s-eight-golden-rules-will-help-you-design-better-interfaces",
+        "section": "8 Golden Rules of Interface Design",
+        "why": "Use the eight rules linked by the public subject to inspect a complete navigation and error-recovery task.",
+        "group": "FE-07",
+        "kind": "Essential",
+        "type": "Article",
+        "focus": "Apply each rule to an observable interface decision."
+      },
+      {
+        "title": "Involving Users in Evaluating Web Accessibility",
+        "publisher": "W3C WAI",
+        "url": "https://www.w3.org/WAI/test-evaluate/involving-users/#basics",
+        "section": "Basics",
+        "why": "Plan a sample task and observe the participant’s interaction. A single session cannot establish accessibility conformance.",
+        "group": "FE-07",
+        "kind": "Recommended",
+        "type": "Guide",
+        "focus": "Collect specific observations to guide a design change."
+      }
+    ]
+  }
+]

@@ -1,0 +1,61 @@
+---
+import Frame from '../../components/Frame.astro';
+import Icon from '../../components/Icon.astro';
+import GroupRow from '../../components/GroupRow.astro';
+import { domains } from '../../lib/requirements';
+import { knowledge } from '../../lib/knowledge';
+import { catalog } from '../../lib/catalog';
+import '../../styles/learning.css';
+const icons=['code','target','layers','path','filter','terminal','link','laptop','library','overview','checklist','map','folder','bolt','users','brief'] as const;
+const tints=['','mint','blue','gold','rose'];
+---
+<Frame page="knowledge" title="Knowledge">
+  <div class="learn">
+    <div class="learn-head">
+      <div class="kicker">Phase 1 <span>Group-level preview</span><span>Draft</span></div>
+      <h1>Knowledge catalog</h1>
+      <p>Find a concept, check its depth and try it on your own. Individual competency records are unavailable.</p>
+    </div>
+    <form id="find" class="knowledge-filters panel interactive" role="search" aria-label="Knowledge catalog">
+      <label class="query">Search knowledge
+        <span><Icon name="search"/><input name="q" id="knowledge-query" type="search" autocomplete="off" placeholder="Try BFS, maps or NW-04"/></span>
+      </label>
+      <label>Domain<select name="domain"><option value="">All domains</option>
+        {domains.map(d=><option value={d.id}>{d.name}</option>)}
+      </select></label>
+      <label>Scope<select name="scope"><option value="">All groups</option>
+        <option value="common">Common core</option>
+        <option value="A">Path A specifics</option>
+        <option value="B">Path B specifics</option>
+        <option value="recommended">Has recommendations</option>
+      </select></label>
+      <label>Project<select name="project"><option value="">All projects</option>
+        {['Core projects','Optional projects'].map((name,i)=><optgroup label={name}>
+          {catalog.filter(p=>(p.role==='Elective')===!!i).map(p=><option value={p.id}>{p.id} · {p.title}</option>)}
+        </optgroup>)}
+      </select></label>
+    </form>
+    <div class="result-bar">
+      <h2 id="found-heading">Browse by domain</h2>
+      <span class="fine" role="status" id="found-count">16 domains · 138 groups</span>
+      <button type="button" class="text-link" id="clear-knowledge" hidden>Clear filters</button>
+    </div>
+    <p class="notice" id="no-groups" hidden>No matching groups. Try a different name or clear the filters.</p>
+    <div class="domain-grid" id="domains">
+      {domains.map((d,i)=>{
+        const examples=knowledge.filter(g=>g.domain.id===d.id).slice(0,2).map(g=>g.title);
+        return <a class="domain-card" href={'/knowledge/domain/'+d.id+'/'}>
+          <span class:list={['tile',tints[i%tints.length]]}><Icon name={icons[i]!} size={23}/></span>
+          <span class="domain-meta">{d.id} · {d.count} groups</span><Icon name="right" size={17}/>
+          <h3>{d.name}</h3>
+          <p>{examples.join(' · ')}</p>
+        </a>;
+      })}
+    </div>
+    <ul class="group-list" id="group-results" hidden>
+      {knowledge.map(group=><GroupRow group={group} filter/>)}
+    </ul>
+    <p class="fine learn-foot">Path-specific filters include mixed groups. Each group separates common work from branch practice. Elective links give optional practice only. Recommended extensions are optional.</p>
+  </div>
+  <script>import '../../scripts/knowledge';</script>
+</Frame>

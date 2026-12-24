@@ -1,0 +1,48 @@
+---
+import Frame from '../../../components/Frame.astro';
+import Icon from '../../../components/Icon.astro';
+import { months } from '../../../lib/checkpoints';
+import { cpURL, monthURL } from '../../../lib/knowledge';
+import GroupLinks from '../../../components/GroupLinks.astro';
+import '../../../styles/learning.css';
+export function getStaticPaths(){
+  return months.map(item=>({params:{month:String(item.month)},props:{item}}));
+}
+interface Props {item: typeof months[number]}
+const {month,start,end,pair}=Astro.props.item;
+---
+<Frame page="checkpoints" title={'Month '+month}>
+  <div class="learn">
+    <a href="/checkpoints/" class="back-link">← All checkpoints</a>
+    <div class="learn-head">
+      <div class="kicker">Weeks {start}–{end}<span>Both paths</span><span>Draft</span></div>
+      <h1>Month {month} syllabus</h1>
+      <p>Review both outlines at the start of week {start}. Each checkpoint is individual. Allow three hours without AI.</p>
+      <p class="fine">Group-level preview · Dates and study times are provisional. Individual records and official assessment results are unavailable.</p>
+    </div>
+    <div class="month-grid month-outlines">
+      {pair.map(cp=><section class="panel">
+        <div class="kicker">{cp.id}<span>Week {cp.week}</span></div>
+        <h2>{cp.title}</h2>
+        <p>{cp.prior}</p>
+        {cp.warning && <p class="timing-alert">{cp.warning}</p>}
+        <a class="text-link" href={cpURL(cp.id)}>Prepare for {cp.id} <Icon name="arrow" size={16}/></a>
+        {cp.topics.map(t=><article class="outline-topic">
+          <h3>{t.title}</h3>
+          <p>{t.depth}</p>
+          <GroupLinks ids={t.groups} short/>
+          <p class="fine"><b>Practice</b> · {t.practice}</p>
+          {t.books.length ? t.books.map(book=><a href={book.url} target="_blank" rel="noopener noreferrer">{book.kind} · {book.publisher} · {book.section} <Icon name="external" size={14}/></a>) :
+            <p class="fine">Use the in-guide activity. External section pending.</p>}
+          <a href={cpURL(cp.id)+'#'+t.anchor}>View evidence and timing <Icon name="arrow" size={14}/></a>
+        </article>)}
+        <p><b>Rehearse</b> · {cp.rehearsal}</p>
+      </section>)}
+    </div>
+    <p class="fine learn-foot">Choose readings for your gaps. A resource’s priority belongs to its original context. Only the common topic target applies here. These activities are independent rehearsal, never official assessment items. Keep preparation and feedback within the <a href="/checkpoints/#planning">existing study budget</a>.</p>
+    <nav class="learn-pager" aria-label="Monthly syllabi">
+      {month>1 && <a href={monthURL(month-1)}>← Month {month-1}</a>}
+      {month<6 && <a href={monthURL(month+1)}>Month {month+1} →</a>}
+    </nav>
+  </div>
+</Frame>

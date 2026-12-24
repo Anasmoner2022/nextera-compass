@@ -1,0 +1,451 @@
+{
+  "projectId": "P08B",
+  "revision": 1,
+  "status": "Draft",
+  "outcomes": [
+    "Trace a pathname from the command line to a filesystem operation and diagnose a failed lookup.",
+    "Explain a long listing using inode metadata, octal permission bits and the behavior of hard and symbolic links.",
+    "Implement a basic sort, apply the required filters and ordering rules and explain recursive directory traversal.",
+    "Compare controlled listings against the reference ls and defend a change outside your assigned team role."
+  ],
+  "prior": {
+    "question": "Can you navigate a Unix directory tree, separate command options from paths and trace a basic sort on three names?",
+    "practice": "Use a disposable directory to reach the same entry from two working directories. Parse a sample invocation on paper and trace one pass of a sort you know. Compare the result with a reference listing. If the order differs, revisit the sorting topic in this guide."
+  },
+  "defense": {
+    "question": "Can you diagnose a mismatched listing outside your own team role and independently change the relevant behavior or test?",
+    "practice": "Exchange fixtures with a teammate. Predict the listing before running either program. Trace one difference from argument parsing to output, change an unfamiliar part and rerun the comparison."
+  },
+  "days": [
+    "Check the applicable package and flag rules. Build a disposable Unix directory tree and trace absolute and relative paths through filesystem wrappers.",
+    "Compare metadata for a regular file and its links. Predict and verify one octal permission change and explain how an ACL could affect access.",
+    "Separate flag effects from path arguments. Check hidden names, long format and combinations against the reference ls in the same environment.",
+    "Implement a basic sort and exercise name, reverse and time ordering. Include equal timestamps and explain the cost of a faster sort.",
+    "Trace recursive descent and return through the tree. Exercise a broken link, an ancestor link and a failing lookup. Check termination and diagnostics.",
+    "Run unit tests and repeat reference comparisons for all required flags. Swap roles and independently investigate a mismatch before peer review."
+  ],
+  "topics": [
+    {
+      "id": "OS-11",
+      "title": "Paths and filesystem calls",
+      "depth": "L2 system calls · L3 wrappers",
+      "summary": "Follow an absolute or relative path from a user program into the filesystem.",
+      "details": [
+        "An absolute path starts from the process’s root. A relative path normally starts at its working directory. Follow each intermediate directory before reasoning about the final entry.",
+        "User programs request filesystem operations through library wrappers. The kernel resolves paths and checks access. A wrapper can involve several system calls, depending on the platform.",
+        "Check which operation failed and on which path. A missing component, a regular file used as a directory and a denied lookup have different causes."
+      ],
+      "evidence": "Use Go filesystem wrappers on a controlled tree. Match two paths to one entry, then record the operation, path and error from an unsuccessful lookup.",
+      "question": "Can you explain why the same relative path can succeed in one terminal and fail in another, and demonstrate the failing operation?",
+      "practice": "Draw the two working directories and walk each path one component at a time. Change one intermediate directory name in the input and inspect the resulting error.",
+      "resources": [
+        "unix-paths",
+        "go-metadata"
+      ],
+      "related": [
+        "OS-01",
+        "OS-05",
+        "PG-07"
+      ]
+    },
+    {
+      "id": "OS-09",
+      "title": "Inodes, metadata and long listings",
+      "depth": "L3",
+      "summary": "Connect the fields of a long listing to the underlying file and its directory entry.",
+      "details": [
+        "A directory associates a name with a file. An inode number identifies an inode within a filesystem. Compare the device and inode together when checking identity across paths.",
+        "Relate type, mode, link count, owner, group, size and modification time to the long listing. Distinguish the time of a data change from the time of a metadata change.",
+        "Two hard links to the same file share its underlying metadata. A symbolic link has its own metadata and stores a path that can point to a missing target."
+      ],
+      "evidence": "Compare a file, a hard link and a symbolic link. Annotate the long listings with the observed identities, link counts, sizes and timestamps.",
+      "question": "Can you use metadata to distinguish two names for one file from a symbolic link and predict what changes after a write?",
+      "practice": "Compare device and inode numbers before and after adding a hard link. Edit the file through one name and check both listings. Then inspect the symbolic link itself.",
+      "resources": [
+        "unix-inode",
+        "link-kinds"
+      ],
+      "related": [
+        "OS-10",
+        "OS-11"
+      ]
+    },
+    {
+      "id": "OS-10",
+      "title": "Permissions, ACLs and links",
+      "depth": "L3 mode bits and links · L2 ACLs",
+      "summary": "Decode permissions, test a mask and distinguish access to a link from access to its target.",
+      "details": [
+        "Use octal digits for the owner, group and other permission triples. Test read, write and execute bits with bitwise masks. On a directory, read allows listing names and execute allows searching for a particular entry.",
+        "An access control list can include named users and groups. With an extended ACL, the group mode bits can reflect a mask that limits several entries. A displayed mode alone may leave access questions unanswered.",
+        "Compare metadata for a link itself with a lookup that follows its target. A dangling symbolic link can remain visible in its directory after the target stops resolving."
+      ],
+      "evidence": "Predict a permission string from an octal mode and check a single bit in Go. Demonstrate a dangling link and explain how an ACL mask can qualify group access.",
+      "question": "Can you show which permission bit changed, explain the limits of that evidence and inspect a link whose target is missing?",
+      "practice": "Give a disposable file two modes that differ only in group read access. Compare the masked bit and the listing. Inspect a symbolic link to an intentionally absent path.",
+      "resources": [
+        "unix-inode",
+        "acl-mask",
+        "go-metadata"
+      ],
+      "related": [
+        "OS-09",
+        "DM-06"
+      ]
+    },
+    {
+      "id": "PS-03",
+      "title": "CLI flags, operands and reference behavior",
+      "depth": "L3",
+      "summary": "Turn each required option into an observable expectation before combining options.",
+      "details": [
+        "Separate flags from path operands. Determine which names appear with -a, what fields -l displays, how -t and -r affect ordering and which directories -R visits.",
+        "Compare individual options and accepted combinations against the applicable reference ls. Keep the fixture, locale, time zone and output destination consistent so an environment difference is visible.",
+        "Check the campus rules for option syntax, packages and output details. Run the reference separately in the terminal, outside the submitted program."
+      ],
+      "evidence": "Keep a comparison for -l, -R, -a, -r and -t, plus combinations that mix selection, order and recursion. Record any unresolved platform difference.",
+      "question": "Can you predict what changes when you add -r to a time-ordered listing and show which names -a makes visible?",
+      "practice": "Use a directory with a hidden file and distinct modification times. Predict one option at a time, then combine two and compare the reference output.",
+      "resources": [
+        "ls-options"
+      ],
+      "related": [
+        "OS-04",
+        "TD-02",
+        "AL-03"
+      ]
+    },
+    {
+      "id": "AL-03",
+      "title": "Sorting directory entries",
+      "depth": "L3 basic sort and ordering · L2 O(n log n)",
+      "summary": "Implement one basic sort and justify the ordering used for the selected flags.",
+      "details": [
+        "Choose a basic sorting algorithm you can implement and trace. Start with an unsorted fixture so an already ordered library result cannot hide a broken sort.",
+        "Decide what to compare for names, modification times and ties by observing the reference. Trace where filtering happens and how reversing the order affects tied entries.",
+        "Explain how repeated halving and linear merging lead to O(n log n) work in merge sort. Implementing an advanced sort is recommended beyond the basic requirement."
+      ],
+      "evidence": "Run your own basic sort on unsorted, reversed and tied fixtures. Compare the results with the required order and explain why a merge-based sort scales differently.",
+      "question": "Can you trace your basic sort on tied timestamps, justify the resulting order and explain O(n log n) sorting?",
+      "practice": "Give three entries deliberately misleading names and timestamps. Record each comparison for name order, then repeat for time order. Verify ties against the reference in the same locale.",
+      "resources": [
+        "entry-sort",
+        "merge-growth"
+      ],
+      "related": [
+        "AL-01",
+        "DM-06"
+      ]
+    },
+    {
+      "id": "AL-11",
+      "title": "Recursive traversal and cycles",
+      "depth": "L2 tree concepts · L3 recursive DFS",
+      "summary": "Trace which directories are entered, when traversal returns and where it must stop.",
+      "details": [
+        "Model a directory hierarchy as a rooted tree. In depth-first search, follow one subtree before moving to its sibling. Distinguish the order of displaying entries from the order of descending into directories.",
+        "Links can refer back to an ancestor or to an absent target. Distinguish showing a name from following it during traversal. Check the subject and reference behavior for each case.",
+        "Test hidden entries and the special directory names “.” and “..” under recursive listing. Explain why each descent makes progress and how traversal returns after an error."
+      ],
+      "evidence": "Draw the visit and return order for a nested fixture. Demonstrate termination with an ancestor link, a broken link and hidden entries under recursive listing.",
+      "question": "Can you trace recursive DFS through two sibling directories and show why an ancestor link cannot lead to unbounded descent?",
+      "practice": "Sketch a root with two children and one grandchild. Add an arrow back to the root. Mark which entries are displayed, which trigger descent and where each call returns.",
+      "resources": [
+        "directory-dfs",
+        "link-kinds"
+      ],
+      "related": [
+        "AL-04",
+        "DS-06",
+        "OS-10",
+        "TD-05"
+      ]
+    },
+    {
+      "id": "TD-01",
+      "title": "Fixture tests and diagnostics",
+      "depth": "L3",
+      "summary": "Isolate a listing discrepancy with repeatable unit tests and a terminal comparison.",
+      "details": [
+        "Test flag handling, permission formatting and comparisons on controlled values. Keep filesystem integration checks separate so the source of a failure is clear.",
+        "Record the exact invocation and fixture. Compare standard output, diagnostic output and exit behavior with the applicable reference. Identify whether a difference starts in lookup, filtering, ordering or formatting.",
+        "Use the working directory, metadata and link target to diagnose an error. Record any case the environment cannot reproduce, such as denied access under elevated privileges."
+      ],
+      "evidence": "Provide unit tests and a repeatable terminal comparison. Reproduce one failed lookup and explain the observed diagnostic from its underlying cause.",
+      "question": "Can you reduce a mismatched recursive listing to a small failing fixture and show that a change preserves the other flags?",
+      "practice": "Start with one visible file and one hidden file. Add a time tie, a subdirectory and a missing target one at a time. Keep the first failing comparison as a regression case.",
+      "resources": [
+        "listing-tests",
+        "syscall-trace"
+      ],
+      "related": [
+        "TD-02",
+        "TD-04",
+        "TD-05"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "id": "unix-paths",
+      "title": "path_resolution(7)",
+      "publisher": "Linux manual pages via man7.org",
+      "section": "DESCRIPTION · Steps 1–3, from the starting directory to the final entry",
+      "url": "https://man7.org/linux/man-pages/man7/path_resolution.7.html#DESCRIPTION",
+      "priority": "Essential",
+      "why": "Locate the starting directory and see how intermediate components and the final name are resolved.",
+      "level": "L2",
+      "format": "Reference",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Trace an absolute and a relative lookup and mark the first failing component."
+    },
+    {
+      "id": "go-metadata",
+      "title": "os",
+      "publisher": "Go",
+      "section": "Lstat and Stat",
+      "url": "https://pkg.go.dev/os#Lstat",
+      "priority": "Essential",
+      "why": "Compare the information returned for a symbolic link and for its target through Go wrappers.",
+      "level": "L3",
+      "format": "Reference",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Capture both results for a valid link and a dangling link."
+    },
+    {
+      "id": "unix-inode",
+      "title": "inode(7)",
+      "publisher": "Linux manual pages via man7.org",
+      "section": "DESCRIPTION · inode fields and The file type and mode",
+      "url": "https://man7.org/linux/man-pages/man7/inode.7.html#DESCRIPTION",
+      "priority": "Essential",
+      "why": "Connect metadata fields with file identity and inspect the octal masks for individual permission bits.",
+      "level": "L3",
+      "format": "Reference",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Annotate a long listing and verify one permission bit from the mode."
+    },
+    {
+      "id": "link-kinds",
+      "title": "symlink(7)",
+      "publisher": "Linux manual pages via man7.org",
+      "section": "DESCRIPTION · opening comparison of hard and symbolic links",
+      "url": "https://man7.org/linux/man-pages/man7/symlink.7.html#DESCRIPTION",
+      "priority": "Essential",
+      "why": "Distinguish a second name for an inode from a link that stores a pathname.",
+      "level": "L3",
+      "format": "Reference",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Predict what remains accessible if a target name changes, then compare the three paths."
+    },
+    {
+      "id": "acl-mask",
+      "title": "acl(5)",
+      "publisher": "Linux manual pages via man7.org",
+      "section": "Correspondence between ACL entries and file permission bits",
+      "url": "https://man7.org/linux/man-pages/man5/acl.5.html#CORRESPONDENCE_BETWEEN_ACL_ENTRIES_AND_FILE_PERMISSION_BITS",
+      "priority": "Essential",
+      "why": "Identify how the presence of a mask changes the meaning of the group permission field.",
+      "level": "L2",
+      "format": "Reference",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Explain why a group mode bit alone can be insufficient to predict a named user’s access."
+    },
+    {
+      "id": "ls-options",
+      "title": "ls(1)",
+      "publisher": "GNU Coreutils via man7.org",
+      "section": "DESCRIPTION · -a, -l, -r, -R and -t",
+      "url": "https://man7.org/linux/man-pages/man1/ls.1.html#DESCRIPTION",
+      "priority": "Essential",
+      "why": "Check GNU ls semantics for the required options and identify differences from the local reference.",
+      "level": "L3",
+      "format": "Reference",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Write and verify a predicted listing for two options together."
+    },
+    {
+      "id": "entry-sort",
+      "title": "Dictionary of Algorithms and Data Structures",
+      "publisher": "NIST",
+      "section": "insertion sort · Definition and Note",
+      "url": "https://xlinux.nist.gov/dads/HTML/insertionSort.html",
+      "priority": "Essential",
+      "why": "Use one example of a basic sort to trace how entries move into order. Other basic sorts can also satisfy the learning requirement.",
+      "level": "L3",
+      "format": "Reference",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Trace an insertion into a partially sorted list and demonstrate your own basic sort."
+    },
+    {
+      "id": "merge-growth",
+      "title": "Dictionary of Algorithms and Data Structures",
+      "publisher": "NIST",
+      "section": "merge sort · Definition and running time",
+      "url": "https://xlinux.nist.gov/dads/HTML/mergesort.html",
+      "priority": "Essential",
+      "why": "Relate the cost of each merge level to the number of levels.",
+      "level": "L2",
+      "format": "Reference",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Sketch the split and merge levels for eight entries and explain the growth rate."
+    },
+    {
+      "id": "directory-dfs",
+      "title": "Dictionary of Algorithms and Data Structures",
+      "publisher": "NIST",
+      "section": "depth-first search · Definition and Note",
+      "url": "https://xlinux.nist.gov/dads/HTML/depthfirst.html",
+      "priority": "Essential",
+      "why": "Separate the descent into a subtree from when a directory is displayed.",
+      "level": "L3",
+      "format": "Reference",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Draw the call and return sequence for two nested directories and a sibling."
+    },
+    {
+      "id": "listing-tests",
+      "title": "testing",
+      "publisher": "Go",
+      "section": "Subtests and Sub-benchmarks · T.Run",
+      "url": "https://pkg.go.dev/testing#hdr-Subtests_and_Sub_benchmarks",
+      "priority": "Essential",
+      "why": "Separate named cases so a failing flag or tie is easy to reproduce.",
+      "level": "L3",
+      "format": "Reference",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Show one isolated failure and the passing neighboring cases after a change."
+    },
+    {
+      "id": "syscall-trace",
+      "title": "strace(1)",
+      "publisher": "strace via man7.org",
+      "section": "DESCRIPTION · system calls, arguments and return values",
+      "url": "https://man7.org/linux/man-pages/man1/strace.1.html#DESCRIPTION",
+      "priority": "Recommended",
+      "why": "On Linux, connect one failed lookup in your own fixture to an observed system call.",
+      "level": "L3 optional",
+      "format": "Reference",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Explain one call, its path and the returned error from a private test run."
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "CP04",
+      "week": 8,
+      "title": "Basic sorting and growth rates",
+      "topics": [
+        "AL-03"
+      ],
+      "summary": "Implement one basic sort and explain how quadratic growth compares with O(n log n). Specialized file ordering is the Path B application.",
+      "practice": "Trace a small reverse-ordered list. Estimate what changes when the input doubles and compare that with a merge-based sort."
+    },
+    {
+      "id": "CP05",
+      "week": 10,
+      "title": "Calls and operating system boundaries",
+      "topics": [
+        "OS-11",
+        "AL-11"
+      ],
+      "summary": "Review user and kernel space, recursion, base cases and the call stack.",
+      "practice": "Trace a nested call that requests file metadata. Mark the system boundary and the order of returns."
+    },
+    {
+      "id": "CP07",
+      "week": 14,
+      "title": "Trees, paths and cycles",
+      "topics": [
+        "AL-11"
+      ],
+      "summary": "Connect common tree concepts to a hierarchy. Consider what changes when an extra edge points back to an ancestor.",
+      "practice": "Draw a rooted tree, label parent and child relationships and identify a cycle after adding a new edge."
+    },
+    {
+      "id": "CP08",
+      "week": 16,
+      "title": "DFS and visited state",
+      "topics": [
+        "AL-11"
+      ],
+      "summary": "Common graph practice covers reachability, visited vertices, cycles and traversal. A directory walk is one application.",
+      "practice": "Trace DFS on a small graph with a cycle. Compare the vertices already visited with the calls still active."
+    }
+  ],
+  "pitfalls": [
+    {
+      "title": "Confusing a filename with file identity",
+      "detail": "Compare two hard links and a symbolic link on the same filesystem. Check which metadata belongs to the link itself."
+    },
+    {
+      "title": "Trusting a pre-sorted fixture",
+      "detail": "Feed the sorting logic a deliberately shuffled sequence with tied times and confirm both forward and reverse order."
+    },
+    {
+      "title": "Descending into every displayed name",
+      "detail": "Combine hidden and recursive listing in a disposable tree. Mark each reason to display a name separately from the reason to visit it."
+    },
+    {
+      "title": "Blaming the comparator for a locale difference",
+      "detail": "Repeat both commands with matching locale and output destination. Record the reference platform before judging the result."
+    }
+  ],
+  "ai": [
+    "Give the tool fictional filenames, mode bits and flag combinations. Ask it to predict a listing, then check each field with the applicable reference ls.",
+    "Reject suggestions that invoke the reference command inside the submission or depend on unconfirmed packages. Check the current subject and audit restrictions yourself.",
+    "Challenge a generated traversal with an ancestor link, an unreadable entry and equal timestamps. Keep a failing fixture and explain the correction independently."
+  ],
+  "recommended": [
+    "Use strace on Linux to relate a failing lookup in your own fixture to a kernel return value.",
+    "After implementing a basic sort, try a faster sorting algorithm and compare the number of comparisons on the same entry sets."
+  ],
+  "exclusions": [
+    "Implementing a full ACL engine or reproducing every unrelated ls option",
+    "A mandatory advanced sort or tracing tool",
+    "JavaScript and the alternative Net-cat project"
+  ],
+  "lab": {
+    "title": "Three names, one changing directory",
+    "intro": "Work in a disposable Unix directory you own. Keep the reference ls separate from the submitted program.",
+    "steps": [
+      "Create a small file, a second hard link and a relative symbolic link to the original name. Record inode numbers, link counts and modes before and after one permission change.",
+      "Rename the original file inside the fixture. Predict which names still resolve and compare metadata for the symbolic link with a lookup of its target.",
+      "Add two subdirectories, a hidden entry and a symbolic link back to an ancestor. Predict the listing and traversal for the required options. Compare both programs under the same conditions, with a stop limit for the cycle test."
+    ],
+    "evidence": "Keep a fixture sketch, before-and-after metadata, a termination trace and a minimal regression test for one discrepancy or risky edge case."
+  }
+}

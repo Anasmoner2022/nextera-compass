@@ -1,0 +1,435 @@
+{
+  "projectId": "P09",
+  "revision": 1,
+  "status": "Draft",
+  "outcomes": [
+    "Turn rooms and links into a graph and identify invalid or unreachable cases.",
+    "Demonstrate both breadth-first and depth-first search. Reconstruct a route and explain its cost.",
+    "Select multiple paths, distribute ants and show that every turn respects the movement rules.",
+    "Compare schedules using small known optima, counterexamples and performance measurements."
+  ],
+  "prior": {
+    "question": "Can you meet the common gate on either path by modeling constraints, using slices and maps, implementing a stack and queue, tracing recursion and testing failures?",
+    "practice": "Trace a short stack and queue by hand. Implement both, explain their operation costs and check an empty input. Trace a recursive base case and return. Use the common bridge for gaps. Graph search is part of this project’s learning."
+  },
+  "defense": {
+    "question": "Can you defend each part of your team’s routing algorithm, show a counterexample to a weaker approach and independently adapt the schedule to a changed constraint?",
+    "practice": "Have a teammate change one connection on a tiny map. Predict how reachability, occupancy and the best finish time might change. Adapt an unfamiliar part yourself and compare your prediction with a trace and a test."
+  },
+  "days": [
+    "Read the movement and input rules. Parse a tiny map and identify invalid cases.",
+    "Model the graph. Compare adjacency lists, a matrix and an edge list on the same map.",
+    "Implement BFS and trace discovery, distances and queue contents on a cycle.",
+    "Implement DFS. Compare its traversal order, memory use and reachability with BFS.",
+    "Reconstruct paths. Test a disconnected target and a choice between equal-length routes.",
+    "Compare route sets. Identify shared rooms, capacity limits and a counterexample to a greedy choice.",
+    "Distribute different workloads. Trace occupancy over turns and justify when the simulation stops.",
+    "Check legality independently. Compare schedules against small known optima and a case with a bottleneck.",
+    "Measure time and memory on growing inputs. Compare observed costs with your analysis of all stages.",
+    "Run integrated tests. Document the reasoning and rehearse an independent change to an unfamiliar rule."
+  ],
+  "topics": [
+    {
+      "id": "DM-03",
+      "title": "From map to graph",
+      "depth": "L2 concepts · L3 modeling",
+      "summary": "Represent rooms as a set of vertices and links as a relation between them. Then check what the input actually permits.",
+      "details": [
+        "Distinguish a vertex, edge, walk, path, cycle and connected component. Explain which rooms are reachable from the start.",
+        "For an undirected graph, the sum of vertex degrees is twice the edge count. Use that relationship to catch inconsistent representations.",
+        "Separate malformed input, violations of the subject’s constraints and a well-formed map with no route. Decide the expected behavior from the applicable subject."
+      ],
+      "evidence": "Draw the graph from a small input and reconcile its degrees with its links. Show an invalid input and an unreachable target.",
+      "question": "Can you model the rooms and links, check degree counts and explain why an apparently valid map may still have no route?",
+      "practice": "Draw two disconnected triangles and join them with one edge. Predict which degrees and reachable sets change. Compare your prediction with the parsed map.",
+      "resources": [
+        "graph-terms"
+      ],
+      "related": [
+        "PS-02",
+        "PS-03",
+        "DM-01",
+        "DM-02"
+      ]
+    },
+    {
+      "id": "DS-05",
+      "title": "Choosing a representation",
+      "depth": "L3 adjacency list · L2 matrix and edge list",
+      "summary": "The cost of finding neighbors depends on how you store the links.",
+      "details": [
+        "Build and use an adjacency list. Explain how room names, isolated vertices and undirected links are represented.",
+        "Compare a matrix and an edge list conceptually. Consider space, finding all neighbors, checking a specific connection and scanning every edge.",
+        "Use V for the vertex count and E for the edge count. Identify which choices become expensive as a sparse map grows."
+      ],
+      "evidence": "Show your adjacency list and explain the time and space trade-offs for two different graph shapes.",
+      "question": "Can you list a room’s neighbors in your implementation and compare that operation with a matrix and an edge list?",
+      "practice": "Compare a long chain with a graph where every pair of rooms is linked. Count how many entries each representation stores or examines.",
+      "resources": [
+        "graph-storage"
+      ],
+      "related": [
+        "DS-09",
+        "PS-04",
+        "AL-01"
+      ]
+    },
+    {
+      "id": "AL-05",
+      "title": "Breadth-first search",
+      "depth": "L3 apply · L4 analyze",
+      "summary": "BFS explores an unweighted graph in layers. Compare the number of links from the start with the order in which you discover rooms.",
+      "details": [
+        "Demonstrate a queue, visit tracking and safe handling of cycles. Explain what prevents repeated work when two rooms share a neighbor.",
+        "Justify why the earliest layer reaching a room gives the fewest links when each link has equal cost. Distinguish that distance from the finish time of the entire workload.",
+        "Account for O(V + E) traversal time with an adjacency list and suitable queue and visited operations. Explain extra space and the cost of your actual operations."
+      ],
+      "evidence": "Run BFS on a small cyclic graph, annotate the queue and distances, and justify the cost. A separate exercise can supply this evidence.",
+      "question": "Can you implement BFS, trace an equal-length tie and justify both the distances and the traversal cost?",
+      "practice": "Use a four-stop loop with two ways to reach the opposite stop. Change neighbor order and check which observations stay the same.",
+      "resources": [
+        "bfs-layers"
+      ],
+      "related": [
+        "DS-04",
+        "DS-05",
+        "AL-01"
+      ]
+    },
+    {
+      "id": "AL-06",
+      "title": "Depth-first search",
+      "depth": "L3 apply · L4 analyze",
+      "summary": "DFS follows one branch before returning to explore alternatives. It can establish reachability even when its first route is long.",
+      "details": [
+        "Implement DFS with an explicit stack or recursion. Explain how the search returns from a dead end and avoids cycling.",
+        "Compare the visiting order with BFS. Construct an example where the two searches find different first paths to the same room.",
+        "Trace the deepest active branch and explain the time and space costs for your implementation. Recursion needs understanding at entry and practical evidence by graduation."
+      ],
+      "evidence": "Demonstrate DFS on a graph with a cycle and a dead end. Analyze its stack use and compare reachable sets with BFS. Both searches need practical evidence, even if the final router uses only one or neither.",
+      "question": "Can you implement DFS and explain why its first path may use extra links even when it visits every reachable room?",
+      "practice": "Draw two routes of different lengths to one exit. Reverse the starting order, trace the stack and explain what changed.",
+      "resources": [
+        "dfs-stack"
+      ],
+      "related": [
+        "DS-03",
+        "DS-05",
+        "AL-04",
+        "AL-01"
+      ]
+    },
+    {
+      "id": "AL-07",
+      "title": "Reconstructing a path",
+      "depth": "L3",
+      "summary": "Discovering the target leaves another question. Which sequence of legal links got you there?",
+      "details": [
+        "Trace the predecessor information retained during discovery. Explain what represents the start and what an unreachable target looks like.",
+        "Check endpoints, consecutive links and path length. Compare the reconstructed route with the search distance where a shortest-path guarantee applies.",
+        "Several routes can have the same length. Explain why a test that insists on one arbitrary tie order may reject a valid answer."
+      ],
+      "evidence": "Show a parent trace, a valid reconstructed path and a no-route case. Compare the path length with a tiny hand-calculated example.",
+      "question": "Can you reconstruct and validate a route even when two parents could lead to the same destination?",
+      "practice": "Sketch a delivery network with a fork, a merge and an isolated depot. Reconstruct a trip to the merge and explain what happens for the isolated depot.",
+      "resources": [
+        "path-parents"
+      ],
+      "related": [
+        "AL-05",
+        "DS-09",
+        "TD-08"
+      ]
+    },
+    {
+      "id": "AL-09",
+      "title": "Capacity, conflicts and scheduling",
+      "depth": "L3 apply · L4 compare",
+      "summary": "A short route for one ant can be a bottleneck for a group. Evaluate the finish time of the whole schedule.",
+      "details": [
+        "Identify capacity, throughput and conservation of flow. Under the public rules a tunnel carries at most one ant per turn, even between start and end. Check the room, endpoint and movement rules separately. Check for conflicts where routes overlap.",
+        "Compare several path selections and ways to distribute the same workload. Apply a simple greedy choice and look for a case where a locally attractive decision delays the final arrival.",
+        "Trace state transitions, occupancy and progress toward termination. Explain why every move is legal and why the chosen workload eventually arrives. Turn-based simulation can be sequential."
+      ],
+      "evidence": "Present two competing schedules on one map. Show a turn with contention and explain how occupancy, route length and workload affect the final turn.",
+      "question": "Can you identify a capacity conflict, distribute work across routes and justify the legality and termination of your schedule?",
+      "practice": "Give two delivery routes one shared loading bay and add a longer bypass. Trace a small and a larger workload. Compare each last arrival and check that the bay never exceeds capacity.",
+      "resources": [
+        "flow-basics",
+        "flow-extensions"
+      ],
+      "related": [
+        "PS-02",
+        "PS-04",
+        "PS-05",
+        "PS-06",
+        "AL-08",
+        "DM-05"
+      ]
+    },
+    {
+      "id": "PS-06",
+      "title": "Correctness and performance",
+      "depth": "L3 test · L4 analyze",
+      "summary": "Evaluate legality, solution quality and program cost separately. A fast computation can still produce a poor schedule.",
+      "details": [
+        "Choose invariants such as accounting for every ant and respecting occupancy. Run unit checks and replay integrated output against the movement rules, including invalid graphs and constraints.",
+        "Find small known optima by reasoning about distance and capacity bounds. Keep counterexamples as regressions. State what your evidence establishes and where optimality remains uncertain.",
+        "Analyze actual time and space across parsing, searches, route selection, simulation and output. Measure changing graph sizes and workloads, including repeated work and allocations."
+      ],
+      "evidence": "Show unit and integration tests, a known optimum, a failed prediction and a benchmark comparison. Explain the gap between a traversal bound and the cost of the entire run.",
+      "question": "Can you expose a legal but inefficient route, justify the optimum on a small case and measure where your program spends time?",
+      "practice": "Choose one tiny network whose best finish time you can justify. Add a detour, compare two schedulers, then grow the workload while holding the network fixed. Separate turns from elapsed runtime.",
+      "resources": [
+        "route-bench",
+        "route-tests"
+      ],
+      "related": [
+        "PS-05",
+        "AL-01",
+        "DM-05",
+        "TD-01",
+        "TD-02",
+        "TD-06",
+        "TD-08"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "id": "graph-terms",
+      "title": "Discrete Mathematics · An Open Introduction, 3rd edition",
+      "publisher": "Oscar Levin",
+      "section": "§4.1 Definitions · Graph Definition, Handshake Lemma 4.1.5 and Graph Theory Definitions",
+      "url": "https://discrete.openmathbooks.org/dmoi3/sec_gt-intro.html",
+      "priority": "Essential",
+      "why": "Use degrees and connectivity to cross-check a map independently of the parser.",
+      "level": "L2 terms · L3 model",
+      "format": "Book",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Explain the degree sum and identify a cycle and an unreachable vertex."
+    },
+    {
+      "id": "graph-storage",
+      "title": "Algorithms, 4th edition · Undirected Graphs",
+      "publisher": "Princeton University",
+      "section": "§4.1 Graph representation",
+      "url": "https://algs4.cs.princeton.edu/41graph/",
+      "priority": "Essential",
+      "why": "Connect storage cost to the operations a traversal performs repeatedly.",
+      "level": "L3 list · L2 alternatives",
+      "format": "Book",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Sketch three representations of one graph. Implement the adjacency list and justify its use."
+    },
+    {
+      "id": "bfs-layers",
+      "title": "Open Data Structures · Graph Traversal",
+      "publisher": "Pat Morin",
+      "section": "§12.3.1 Breadth-First Search · queue, layers and running time",
+      "url": "https://opendatastructures.org/ods-cpp/12_3_Graph_Traversal.html#SECTION001631000000000000000",
+      "priority": "Essential",
+      "why": "Explain why queued vertices appear in distance order on an unweighted graph.",
+      "level": "L3–L4",
+      "format": "Book",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Implement a search in Go and justify its work on a graph with a cycle."
+    },
+    {
+      "id": "dfs-stack",
+      "title": "Open Data Structures · Graph Traversal",
+      "publisher": "Pat Morin",
+      "section": "§12.3.2 Depth-First Search · stack, recursion and running time",
+      "url": "https://opendatastructures.org/ods-cpp/12_3_Graph_Traversal.html#SECTION001632000000000000000",
+      "priority": "Essential",
+      "why": "Compare exploration and return behavior with the breadth-first traversal.",
+      "level": "L3–L4",
+      "format": "Book",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Trace one active branch in your own DFS and account for the deepest stack."
+    },
+    {
+      "id": "path-parents",
+      "title": "Breadth-first search",
+      "publisher": "CP-Algorithms",
+      "section": "Description of the algorithm · the distance and parent arrays",
+      "url": "https://cp-algorithms.com/graph/breadth-first-search.html#description-of-the-algorithm",
+      "priority": "Essential",
+      "why": "Distinguish tracking whether a vertex was reached from keeping enough information to recover a path.",
+      "level": "L3",
+      "format": "Article",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Recover a route from a hand trace and check each consecutive pair against the graph."
+    },
+    {
+      "id": "flow-basics",
+      "title": "Lecture 6 · Network Flows",
+      "publisher": "MIT 6.854",
+      "section": "The Maximum Flow Problem · capacity and flow conservation definitions only",
+      "url": "https://courses.csail.mit.edu/6.854/19/Scribe/s6-maxflow/s6-maxflow.html#the-maximum-flow-problem",
+      "priority": "Essential",
+      "why": "Use a static network to reason about a bottleneck. Room occupancy over time needs a separate check.",
+      "level": "Explain capacity and apply it to a turn",
+      "format": "Lecture notes",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Label one capacity limit and explain which turn-by-turn constraints this static model leaves out."
+    },
+    {
+      "id": "flow-extensions",
+      "title": "Maximum flow · Ford-Fulkerson and Edmonds-Karp",
+      "publisher": "CP-Algorithms",
+      "section": "Ford-Fulkerson method · residual capacity and augmenting paths",
+      "url": "https://cp-algorithms.com/graph/edmonds_karp.html#ford-fulkerson-method",
+      "priority": "Recommended",
+      "why": "Explore how a previous flow decision could be revised on a small example.",
+      "level": "Optional · explain an improvement",
+      "format": "Article",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Draw a residual graph and explain a potential improvement without changing your final router."
+    },
+    {
+      "id": "route-bench",
+      "title": "testing",
+      "publisher": "Go",
+      "section": "Benchmarks",
+      "url": "https://pkg.go.dev/testing#hdr-Benchmarks",
+      "priority": "Essential",
+      "why": "Use repeated measurements to compare input sizes while separating test setup from the work being timed.",
+      "level": "L3 measure · L4 analyze",
+      "format": "Reference",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Record the graph size, workload, runtime and allocation results for two runs. Explain one trend."
+    },
+    {
+      "id": "route-tests",
+      "title": "testing",
+      "publisher": "Go",
+      "section": "Subtests and Sub-benchmarks",
+      "url": "https://pkg.go.dev/testing#hdr-Subtests_and_Sub_benchmarks",
+      "priority": "Recommended",
+      "why": "Keep counterexamples and known answers identifiable when a test fails.",
+      "level": "L3",
+      "format": "Reference",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Run a named small optimum and an invalid-map case independently."
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "CP07",
+      "week": 14,
+      "title": "Graph concepts and representation",
+      "topics": [
+        "DM-03",
+        "DS-05"
+      ],
+      "summary": "Use the common graph material before P09 if the checkpoint comes first. Graph algorithms are outside the entry gate.",
+      "practice": "Draw a cycle with a disconnected vertex. Count degrees and compare storage choices."
+    },
+    {
+      "id": "CP08",
+      "week": 16,
+      "title": "Traversal and reachability",
+      "topics": [
+        "AL-05",
+        "AL-06",
+        "DS-05"
+      ],
+      "summary": "Connect queues, stacks and visited sets to traversal cost. Practice independently of your chosen project path.",
+      "practice": "Run both searches on a small graph with a cycle. Explain why their orders can differ."
+    },
+    {
+      "id": "CP09",
+      "week": 18,
+      "title": "Paths and constraints",
+      "topics": [
+        "AL-05",
+        "AL-07",
+        "AL-09"
+      ],
+      "summary": "Reconstruct an unweighted path and consider conflicting uses of capacity. The timing can precede P09 on Path B.",
+      "practice": "Trace two travelers to one shared stop. Identify when the two shortest journeys conflict."
+    },
+    {
+      "id": "CP10",
+      "week": 20,
+      "title": "Greedy decisions and bounds",
+      "topics": [
+        "AL-09",
+        "PS-06"
+      ],
+      "summary": "Use an invariant and a counterexample to evaluate a local decision against a global goal.",
+      "practice": "Vary the workload on two paths. Find when your first rule delays the last arrival and justify a lower bound."
+    }
+  ],
+  "pitfalls": [
+    {
+      "title": "Using DFS order as a shortest-path guarantee",
+      "detail": "A first route depends on traversal order. Test a short and a long branch that both reach the target."
+    },
+    {
+      "title": "Choosing routes in isolation",
+      "detail": "Legal individual paths may contend for the same room on the same turn. Replay the combined schedule."
+    },
+    {
+      "title": "Equating a good result with an optimum",
+      "detail": "A feasible schedule gives an upper bound on the best finish time. Compare it with a justified lower bound before claiming optimality."
+    },
+    {
+      "title": "Quoting a single traversal cost",
+      "detail": "Include repeated searches, candidate comparisons, simulation and output when explaining total runtime."
+    }
+  ],
+  "ai": [
+    "State the precise constraints, objective and input sizes before asking for an algorithm comparison. Separate a proposed heuristic from an optimality claim.",
+    "Challenge a suggested bound by counting repeated searches and copied paths. Reproduce any proposed counterexample by hand and check the expected result independently.",
+    "Keep an example that invalidates a weak approach. Modify the algorithm without assistance, run the regression and defend the resulting legality, quality and cost."
+  ],
+  "recommended": [
+    "Explore maximum flow, residual graphs and augmenting paths. Explain how a static flow differs from a timed schedule.",
+    "Try a small visualizer to inspect movements if useful. Keep Phase 1 work free of JavaScript.",
+    "Explore induction or contradiction for a correctness argument."
+  ],
+  "exclusions": [
+    "Requiring both BFS and DFS inside the final routing algorithm",
+    "A prescribed advanced network-flow algorithm, formal proofs or a mandatory visualizer",
+    "Concurrency as a requirement for turn-based simulation"
+  ],
+  "lab": {
+    "title": "Dispatching parcels through a depot",
+    "intro": "Each parcel can travel one link per turn. An intermediate bay takes one parcel at a time. The dispatch and collection points have unlimited room.",
+    "steps": [
+      "Sketch two short routes sharing a bay and a longer independent route. Label links, capacities and a small workload. State when a vacated bay can be reused in your exercise.",
+      "Compare a short-route-first rule with another distribution. Record occupancy after every turn and check that no parcel is lost or duplicated.",
+      "Increase the workload or close one link. Predict the new bottleneck, replay the schedule and find a bound on the last arrival."
+    ],
+    "evidence": "Present two labeled traces, a capacity check and a counterexample or a justified limitation of the comparison. Explain how to adapt your reasoning to an unfamiliar map."
+  }
+}

@@ -1,0 +1,121 @@
+---
+import ProjectReport from './ProjectReport.astro';
+import Frame from './Frame.astro';
+import ProjectFacts from './ProjectFacts.astro';
+import Study from './Study.astro';
+import Prompt from './Prompt.astro';
+import Icon from './Icon.astro';
+import { catalog, type CatalogItem } from '../lib/catalog';
+import { paths } from '../lib/inventory';
+import { guides } from '../lib/guide';
+interface Props { item: CatalogItem }
+const { item: p } = Astro.props;
+const guide = guides[p.id]!;
+const { outcomes, prior, defense } = guide;
+const web = p.id === 'P03';
+const routes = (['A','B'] as const).filter(key=>paths[key].includes(p.id));
+const successors = new Set(routes.map(key=>paths[key][paths[key].indexOf(p.id)+1]));
+const next = catalog.filter(item=>successors.has(item.id));
+const priorLinks: Record<string, [string,string]> = {
+  P01:['#PG-02','Practice decomposition'],
+  P02:['/projects/go-reloaded/#PG-03','Revisit bytes and runes'],
+  P03:['#BE-01','See how to connect the renderer'],
+  P04:['/projects/ascii-art-web/#TD-03','Revisit HTTP testing'],
+  P05:['/projects/ascii-art-web-stylize/#FE-07','Revisit form feedback'],
+  P06:['/projects/ascii-art-web-dockerize/#SD-06','Review a clean run'],
+  P07A:['/projects/ascii-art-web/#NW-02','Trace a TCP connection'],
+  P07B:['/journey/#check-recursion','Trace recursion and return order'],
+  P08B:['#AL-03','Practice sorting'],
+  P09:['/journey/#gate','Review the common gate'],
+  P10:['/journey/#forum','Check shared-state safety'],
+};
+const [priorTarget, priorLabel] = priorLinks[p.id]!;
+const gate = ['P07A','P08B'].includes(p.id);
+const followUp = p.id === 'P06' ? 'Compare the two paths' : gate ? 'Review the common gate before Lem-in'
+  : p.id === 'P09' ? 'Review shared state before Forum' : next.length ? 'Review the '+next[0]!.id+' prerequisites' : 'Review your foundation evidence';
+---
+<Frame page="guide" title={p.title} project={p.id}>
+  <div id="overview" data-section tabindex="-1">
+    <div class="hero">
+      <div class="intro">
+        <div class="hero-label"><strong>{p.id}</strong><span>Project guide</span><span class="draft">{guide.status}</span></div>
+        <h1>{p.title}</h1>
+        <p>{web ? 'Turn your ASCII art renderer into a web app with Go, HTTP and server-rendered HTML.' : p.summary}</p>
+        <div class="actions">
+          <a class="button primary" href="#before" tabindex="0">Start learning <Icon name="arrow" size={18}/></a>
+          <a class="button secondary" href="#self-check" tabindex="0"><Icon name="checklist" size={17}/>Self-check</a>
+        </div>
+      </div>
+      <img src={web ? '/ascii-terminal.svg' : '/'+p.id+'.svg'} width="460" height="265" alt={web ? 'A pixel computer displaying a cat drawn with ASCII characters' : ''} fetchpriority="high" />
+    </div>
+  </div>
+  <div class="columns">
+    <div class="guide-body">
+      <section class="outcomes">
+        <h2><Icon name="target" size={25}/>What you’ll learn</h2>
+        <ul>{outcomes.map(o => <li><span><Icon name="check" size={15}/></span>{o}</li>)}</ul>
+      </section>
+    </div>
+    <ProjectFacts project={p}/>
+    <div class="guide-body">
+      <section id="before">
+        {routes.length===1 && <p class="notice" data-branch-note={routes[0]} hidden></p>}
+        <h2><Icon name="layers" size={24}/>Before you start</h2>
+        <div id="prerequisites">
+          <p>{p.prerequisite}</p>
+          {p.id === 'P09' && <a class="text-link" href="/journey/#gate">Common gate before Lem-in <Icon name="arrow" size={16}/></a>}
+          {p.id === 'P10' && <a class="text-link" href="/journey/#forum">Shared-state check for Forum <Icon name="arrow" size={16}/></a>}
+        </div>
+        <Prompt id={web ? 'renderer' : 'prior'} topic={web ? 'P02 renderer' : 'Prerequisites'} {...prior} target={priorTarget} link={priorLabel} />
+        <p class="fine" data-storage-note></p>
+      </section>
+      <Study guide={guide} auditDays={p.auditDays!}/>
+      <section id="self-check" data-section>
+        <h2><Icon name="checklist" size={24}/>Audit self-check</h2>
+        <p>Use evidence you can show on your own. These are private self-reports. They cannot verify mastery, pass an audit or unlock projects.</p>
+        <p class="fine" data-storage-note></p>
+        <div class="check-summary interactive">
+          <span data-count></span>
+          <button class="text-link" data-open="storage">Manage data <Icon name="settings" size={15}/></button>
+        </div>
+        <a class="prereq-link interactive" href="#before">{web ? 'P02 prerequisite' : 'Prerequisites'} · <span id="prior-state">Not assessed</span><Icon name="arrow" size={15}/></a>
+        {guide.topics.map(t => <Prompt id={t.id} topic={t.title} question={t.question} practice={t.practice} target={t.resources[0]!} link={'Study '+t.title} />)}
+        <h3>Individual defense · L5</h3>
+        <p class="fine">PE-05 · PE-06 · Explain the whole project, including work outside your role. Independently respond to an unfamiliar change and justify the result.</p>
+        <Prompt id="defense" topic="Individual defense" {...defense} target="practice" link="Try the independent lab" />
+        <a href="#next-step" class="button primary interactive">Review next step <Icon name="arrow" size={17}/></a>
+        <span class="sr" role="status" id="answer-update"></span>
+      </section>
+      <section id="next-step" data-section>
+        <h2><Icon name="next" size={24}/>Next step</h2>
+        <div class="advice interactive" aria-live="polite">
+          <h3 id="advice-title" data-follow-up={followUp}>Review the requirements</h3>
+          <p id="advice-copy"></p>
+          <div id="advice-actions"></div>
+        </div>
+        {p.id === 'P06' && <article class="next-card">
+          <small>Choose one branch</small><h3>Which path fits your goals?</h3>
+          <p>Take Net-cat on A or Tetris Optimizer followed by My LS 1 on B. Both routes meet before Lem-in.</p>
+          <a class="text-link" href="/journey/#compare">Compare the paths <Icon name="arrow" size={16}/></a>
+        </article>}
+        {next.map(n=><article class="next-card" data-next={n.id}>
+          <small>{n.role.startsWith('Path') ? n.role : 'Coming up on both paths'}{p.id==='P06' && <span data-selected-branch={n.role.slice(-1)} hidden> · Your selection</span>}</small>
+          <h3>{n.id} · {n.title}</h3>
+          <p><b>01Edu {n.official}</b> · {n.role.startsWith('Progression') ? 'Required for NextEra progression' : n.role}</p>
+          <p>{n.prerequisite} {n.summary}</p>
+          {gate && <a class="text-link" href="/journey/#gate">Check common readiness first <Icon name="arrow" size={16}/></a>}
+          {n.id === 'P10' && <a class="text-link" href="/journey/#forum">Check shared-state gaps first <Icon name="arrow" size={16}/></a>}
+          <a class="text-link" href={'/projects/'+n.slug+'/'}>View {n.id} draft guide <Icon name="arrow" size={16}/></a>
+        </article>)}
+        {p.id === 'P10' && <article class="next-card">
+          <small>Final evidence review</small><h3>Review your chosen route</h3>
+          <p>Check all core work and audits on your path, common and path-specific evidence, and remediation of checkpoint gaps. Bring existing work and an unfamiliar change for individual transfer and defense. No extra capstone is required.</p>
+          <a class="text-link" href="/journey/#buffer">Review the final buffer <Icon name="arrow" size={16}/></a>
+        </article>}
+        <ProjectReport project={p} />
+        <p class="fine"><a href={'/career/#upgrade-'+p.id}>Explore an optional portfolio idea</a> · <a href="/career/options/">Compare extra work and available time</a></p>
+        <a href="#overview" class="text-link">Back to overview ↑</a>
+      </section>
+    </div>
+  </div>
+</Frame>

@@ -1,0 +1,104 @@
+---
+import Frame from '../../components/Frame.astro';
+import Icon from '../../components/Icon.astro';
+import Reading from '../../components/Reading.astro';
+import GroupLinks from '../../components/GroupLinks.astro';
+import { knowledge,cpURL, type Group } from '../../lib/knowledge';
+import { electives } from '../../lib/electives';
+import { projectById,projectURL,extensions,careerURL } from '../../lib/career';
+import { checkpoints } from '../../lib/checkpoints';
+import '../../styles/learning.css';
+export function getStaticPaths() {
+  return knowledge.map(group=>({params:{id:group.id},props:{group}}));
+}
+interface Props {group:Group}
+const { group:g }=Astro.props;
+const assessment=checkpoints.filter(cp=>cp.groups.includes(g.id));
+const optional=[...electives.filter(e=>e.groups.includes(g.id)).map(e=>({name:e.id+' · '+projectById[e.id]!.title,href:projectURL(e.id)})),
+  ...extensions.filter(e=>e.groups.includes(g.id)).map(e=>({name:e.id+' · '+e.title,href:careerURL(e.id)}))];
+const order=['Essential','Alternative','Reference','Recommended'];
+const readings=[...g.readings].sort((a,b)=>order.indexOf(a.kind)-order.indexOf(b.kind));
+const primary=g.opportunities.filter(p=>p.owner);
+const additional=g.opportunities.filter(p=>!p.owner);
+---
+<Frame page="knowledge" title={g.id}>
+  <div class="learn">
+    <a class="back-link" href={'/knowledge/domain/'+g.domain.id+'/'}>← {g.domain.name}</a>
+    <div class="learn-head">
+      <div class="kicker">{g.id}<span>{g.scope}</span><span>Draft</span></div>
+      <h1>{g.title}</h1>
+      <p>{g.purpose}</p>
+    </div>
+    <div class="learn-grid">
+      <div class="learn-main">
+        <section class="depth-panel" id="depth">
+          <h2><Icon name="layers" size={22}/>What to learn</h2>
+          <h3>{g.branch?'Path '+g.branch+' minimum':'Common minimum'}</h3>
+          <p>{g.minimum}</p>
+          {g.extra && <><h3>Additional work on Path {g.extra.path}</h3><p>{g.extra.target}</p></>}
+          {g.extension && <><h3>Recommended · Optional</h3><p>{g.extension}</p></>}
+          <details class="learn-more">
+            <summary>How to read these depths <Icon name="down" size={16}/></summary>
+            <p>L1 awareness · L2 understanding · L3 application · L4 analysis · L5 transfer and defense.</p>
+            <p>Follow the named activity for each skill. A project target applies in that project. Where the specification gives no separate graduation level, that level remains unspecified.</p>
+          </details>
+        </section>
+        <section id="practice">
+          <h2><Icon name="terminal" size={23}/>Independent practice</h2>
+          <p>{g.practice}</p>
+          <div class="evidence"><b>Evidence to bring</b><p>{g.evidence}</p></div>
+          {g.id.startsWith('AI-') && <p class="fine">Verify and defend AI-assisted project, lab and peer-audit work. No AI during checkpoints.</p>}
+        </section>
+        <section id="readings">
+          <h2><Icon name="library" size={22}/>Resources</h2>
+          {readings.length ? <>
+            <p class="fine">Choose sections for your gap. Project labels and reading levels apply in their original setting. Follow your own target above. Alternatives cover the same goal. References are for lookup and recommended work is optional.</p>
+            {readings.map(item=><Reading item={item}/>)}
+          </> : <p>No dedicated external section has been selected. Use the <a href="#practice">independent exercise</a> and project evidence while reading selection is pending.</p>}
+        </section>
+        <section id="projects">
+          <h2><Icon name="folder" size={22}/>Learning opportunities</h2>
+          <p class="fine">Planned settings · {g.owner}</p>
+          {g.extra && <p class="fine">Use the common target on both paths. Projects from the other branch are available for browsing.</p>}
+          {primary.length===0 && <p>Use the independent activity for this target. No primary project is specified.</p>}
+          {[primary,additional].map((links,i)=>links.length>0 && <>
+            <h3>{i?'Other guide connections':links.length>1?'Primary project settings':'Primary project'}</h3>
+            {links.map(p=><div class="connection">
+              <a href={p.href}><span>{p.id} · {p.title}</span><Icon name="arrow" size={16}/></a>
+              <small>{p.role}{p.depth?' · Project topic · '+p.depth:p.topic?' · Related topic · '+p.topic:' · Practice context'}</small>
+              {p.evidence && <p>{p.evidence}</p>}
+            </div>)}
+          </>)}
+        </section>
+        {optional.length>0&&<section id="optional">
+          <h2><Icon name="brief" size={21}/>Optional connections</h2>
+          <p class="fine">Explore how this idea applies elsewhere. These activities are outside the core budget. Career extensions come after Forum and foundation evidence.</p>
+          {optional.map(o=><div class="connection"><a href={o.href}>{o.name}<Icon name="arrow" size={15}/></a></div>)}
+        </section>}
+      </div>
+      <aside class="learn-side" aria-label="Study connections">
+        <section class="panel">
+          <h2><Icon name="link" size={21}/>Study connections</h2>
+          <h3>Review first</h3>
+          {g.prior.length?<><p class="fine">Suggested refreshers</p><GroupLinks ids={g.prior}/></>:<p class="fine">No specific prerequisite group is listed.</p>}
+          <h3>Related groups</h3>
+          <GroupLinks ids={g.related}/>
+          {!g.related.length && <p class="fine">Related groups pending review.</p>}
+        </section>
+        <section class="panel">
+          <h2><Icon name="flag" size={21}/>Checkpoints</h2>
+          {assessment.length ? assessment.map(cp=>{
+            const topic=cp.topics.find(t=>t.groups.includes(g.id))!;
+            return <div class="connection">
+              <a href={cpURL(cp.id)+'#'+topic.anchor}>{cp.id} · Week {cp.week}<Icon name="arrow" size={15}/></a>
+              <p>{cp.title}</p>
+              <small>Common scope only</small>
+            </div>;
+          }):<p class="fine">No direct reference in the common syllabus. Project and lab evidence still matters.</p>}
+        </section>
+        <p class="fine">Group-level preview · Individual competency records are unavailable. Reading and practice do not certify mastery.</p>
+      </aside>
+    </div>
+    <a class="text-link" href="/knowledge/">Browse all groups <Icon name="arrow" size={16}/></a>
+  </div>
+</Frame>

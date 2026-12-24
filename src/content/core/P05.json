@@ -1,0 +1,475 @@
+{
+  "projectId": "P05",
+  "revision": 1,
+  "status": "Draft",
+  "outcomes": [
+    "Explain which kernel a container uses and how Linux isolates and accounts for its processes.",
+    "Build and run the server from a Dockerfile, then predict how a change affects the build cache.",
+    "Trace a request from a host port to the server and diagnose a configuration failure.",
+    "Compare a named volume with a bind mount in a separate experiment.",
+    "Give a peer enough documentation to run the project from a clean environment."
+  ],
+  "prior": {
+    "question": "Can you launch the P03 server with the P04 interface and demonstrate a working page, a valid result and an invalid submission?",
+    "practice": "Run the app locally from the README. Record the listening address, port and files needed at runtime. Use the browser to check that styles, templates and banner data all load before adding a container."
+  },
+  "defense": {
+    "question": "Can you explain the full build and run on a clean machine, then independently diagnose a change to the image, environment or network that a teammate originally handled?",
+    "practice": "Ask a teammate to choose a harmless configuration change in a disposable run. Predict its effect, trace the first failing stage and restore a working local request. Explain what a new user would need in the README."
+  },
+  "days": [
+    "Observe a running server process. Sketch the user and kernel boundary, compare a container with a VM and explain namespaces and control groups.",
+    "Identify the build context and Dockerfile instructions. Build an image and compare the layers or build logs before and after a small edit.",
+    "Start a container with documented configuration. Trace host and container ports, test a local request and diagnose a deliberate configuration or binding failure.",
+    "Run a separate disposable storage experiment. Compare a writable layer, a named volume and a bind mount when replacing a container.",
+    "Ask someone else to run the project from the documentation in a clean environment. Reproduce any failure, revise the instructions and check the complete run again."
+  ],
+  "topics": [
+    {
+      "id": "OS-01",
+      "title": "Processes and the kernel",
+      "depth": "L2",
+      "summary": "Locate the server process and explain which work belongs to the operating system.",
+      "details": [
+        "A running process has a virtual address space. Its threads share that process’s memory. The operating system schedules threads, and the Go runtime schedules goroutines onto threads.",
+        "A user-space program asks the kernel to perform privileged work such as file or network I/O. A process’s working memory and its persistent files have different lifetimes.",
+        "Observe a local process while it serves a request. Explain how several tasks can make progress concurrently, even when they cannot execute in parallel on separate cores."
+      ],
+      "evidence": "Point out a running process, trace one request across the kernel boundary and explain what happens to its memory at exit.",
+      "question": "Can you distinguish a process, thread and goroutine and name a server operation that requires kernel help?",
+      "practice": "Observe a local server in a process viewer. Load a page, stop your test server and compare the process list with the files that remain. Sketch where a file read crosses into the kernel.",
+      "resources": [
+        "os-runtime",
+        "go-routines"
+      ],
+      "related": [
+        "OS-02",
+        "OS-03"
+      ]
+    },
+    {
+      "id": "OS-12",
+      "title": "Compare containers and virtual machines",
+      "depth": "L2",
+      "summary": "Identify the boundary a container creates around a process.",
+      "details": [
+        "A VM runs its own guest kernel. Linux containers on one Linux host share that host’s kernel. On a desktop system the Linux host may itself be a VM.",
+        "Namespaces give processes separate views of resources such as process IDs and network interfaces. Control groups (cgroups) account for and can limit resources such as CPU and memory.",
+        "Isolation depends on configuration. Explain which kernel handles a request and what changes when a limit is applied. Avoid treating isolation as a guarantee of complete separation."
+      ],
+      "evidence": "Draw a VM and two Linux containers. Label the kernels, processes, an isolated resource view and a resource limit.",
+      "question": "Can you explain why a separate process list and a memory limit rely on different mechanisms?",
+      "practice": "On paper, move a local service from a VM into a container. Redraw the kernel boundary. Mark which mechanism changes the process view and which can restrict memory use.",
+      "resources": [
+        "docker-vm",
+        "docker-kernel"
+      ],
+      "related": [
+        "OS-01",
+        "OS-02",
+        "OS-03"
+      ]
+    },
+    {
+      "id": "SD-01",
+      "title": "Images, layers and container lifetime",
+      "depth": "L2 concepts · L3 run",
+      "summary": "Distinguish the built image from each container created from it.",
+      "details": [
+        "An image contains read-only filesystem layers and metadata. Each container gets its own writable layer and a process to run.",
+        "A stopped container can keep its writable layer. Removing that container discards the layer. Rebuilding an image does not rewrite an existing container.",
+        "Use the local runtime to identify which image and command a container uses. Follow its state from creation to startup and exit."
+      ],
+      "evidence": "Show two disposable containers created from the same image and explain which changes they share. Distinguish restarting one from replacing it.",
+      "question": "Can you identify the image and running process and predict what survives stopping, restarting and replacing a container?",
+      "practice": "Use a disposable container and a harmless marker file. Compare the marker after restarting the same container and starting a fresh one from the image.",
+      "resources": [
+        "docker-image",
+        "docker-layers"
+      ],
+      "related": [
+        "OS-12",
+        "SD-05"
+      ]
+    },
+    {
+      "id": "SD-02",
+      "title": "Build context, Dockerfile and cache",
+      "depth": "L3 build · L2 cache",
+      "summary": "Explain the inputs to a build and predict when work can be reused.",
+      "details": [
+        "The build context determines which local files the builder can access. Check for required source, module information and runtime assets. Keep secrets and unrelated files out of the context.",
+        "Explain what each Dockerfile instruction contributes. Check the base image and toolchain against the Go version and runtime dependencies the project needs.",
+        "Compare two builds with unchanged inputs. Then change one input and find the first affected step. Trace subsequent steps that depend on it."
+      ],
+      "evidence": "Show a working local build, annotate its Dockerfile and compare logs from unchanged and edited builds. Explain one cache miss.",
+      "question": "Can you justify which files the build needs and predict which step will have to run again when one changes?",
+      "practice": "Choose one source file and one unrelated file outside the context. Predict each edit’s effect in a disposable copy. Compare your prediction with the build output.",
+      "resources": [
+        "docker-file",
+        "docker-context",
+        "docker-layers",
+        "docker-multistage"
+      ],
+      "related": [
+        "SD-01",
+        "PG-06"
+      ]
+    },
+    {
+      "id": "NW-09",
+      "title": "Reach the server from the host",
+      "depth": "L3 binding and publishing · L2 bridge and DNS",
+      "summary": "Trace a connection through the host address, published port and listener inside the container.",
+      "details": [
+        "The server binds to an address and port inside its network namespace. A listener confined to the container’s loopback address may be unreachable from the bridge.",
+        "Port publishing maps a host address and port to a container port. Use a host loopback address for local practice. Image port metadata alone does not publish a port.",
+        "A bridge network lets connected containers communicate. A user-defined Docker bridge supports name resolution between attached containers. The default bridge has different DNS behavior."
+      ],
+      "evidence": "Draw the route of a local request and demonstrate a successful response. Reproduce and diagnose a wrong port or address. Explain where another container would resolve a name.",
+      "question": "Can you point to both ends of a published port, explain both bindings and diagnose why a running server may be unreachable?",
+      "practice": "Use an unused local host port distinct from the container port. Compare a request to the published port with a request to a deliberately unused one. Record which requests reached the server.",
+      "resources": [
+        "docker-ports",
+        "docker-bridge"
+      ],
+      "related": [
+        "SD-04",
+        "NW-01",
+        "NW-10"
+      ]
+    },
+    {
+      "id": "SD-05",
+      "title": "Test volumes and bind mounts separately",
+      "depth": "L2 concepts · practical experiment",
+      "summary": "Explain where data lives by observing it across container replacement.",
+      "details": [
+        "A named volume is storage managed by Docker. A bind mount connects a specific host path to a path inside the container. A mount can hide files already at its destination.",
+        "Use disposable data and a dedicated temporary directory. Track which path each process sees and whether a change appears on the host.",
+        "Compare the result after replacing the container with and without the original mount. This independent experiment leaves the ASCII application free of any extra storage requirement."
+      ],
+      "evidence": "Record a marker’s location and visibility before and after replacement for a writable layer, a named volume and a bind mount.",
+      "question": "Can you show the difference between a named volume and a bind mount and explain why a new container might appear to lose a file?",
+      "practice": "Repeat the independent storage lab with a different marker in each location. Check the host directory and reattach the original volume before drawing conclusions.",
+      "resources": [
+        "docker-storage"
+      ],
+      "related": [
+        "SD-01",
+        "OS-05"
+      ]
+    },
+    {
+      "id": "SD-06",
+      "title": "Document and diagnose a clean run",
+      "depth": "L3",
+      "summary": "Give another person enough information to start, check and stop the app independently.",
+      "details": [
+        "Document prerequisites, working directory, build and run steps, environment configuration, expected addresses, a test request and how to stop the local run. Use dummy values for examples.",
+        "Check whether a failure is in the build, startup command, configuration, binding or request. Use the exit status, logs and observed ports to narrow it down.",
+        "Ask another person to use only the documented inputs in a clean environment. Identify any missing files, local paths or inherited settings and revise the instructions."
+      ],
+      "evidence": "Show a peer’s clean run from the README, an observed failure and its diagnosis. Change one runtime setting independently and repeat a local request.",
+      "question": "Can someone else reproduce the run without your shell settings, and can you distinguish a startup failure from a port or configuration problem?",
+      "practice": "Have a peer start with a fresh copy and no inherited project settings. Change one harmless variable or use an occupied test port. Compare the expected behavior with the exit status and logs.",
+      "resources": [
+        "docker-env",
+        "docker-exit"
+      ],
+      "related": [
+        "SD-03",
+        "SD-04",
+        "PE-01",
+        "TD-04"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "id": "os-runtime",
+      "title": "Introduction to Operating Systems",
+      "publisher": "Operating Systems: Three Easy Pieces",
+      "section": "§§2.1–2.2 · CPU and memory virtualization, then page 13 on user and kernel mode",
+      "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/intro.pdf",
+      "priority": "Essential",
+      "why": "Place a running process, address space and system call on a diagram. Read the explanations only.",
+      "level": "L2",
+      "format": "Book chapter",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Trace a file read across the user and kernel boundary."
+    },
+    {
+      "id": "go-routines",
+      "title": "Effective Go",
+      "publisher": "Go",
+      "section": "Concurrency · Goroutines, opening paragraphs",
+      "url": "https://go.dev/doc/effective_go#goroutines",
+      "priority": "Essential",
+      "why": "Relate Go’s scheduled work to OS threads.",
+      "level": "L2",
+      "format": "Reference",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Explain how multiple tasks can progress on one core."
+    },
+    {
+      "id": "docker-vm",
+      "title": "What is a container?",
+      "publisher": "Docker",
+      "section": "Containers versus virtual machines",
+      "url": "https://docs.docker.com/learn/content/what-is-a-container/#containers-versus-virtual-machines",
+      "priority": "Essential",
+      "why": "Compare the kernel boundary for a VM and for a Linux container.",
+      "level": "L2",
+      "format": "Documentation",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Draw and count the kernels in both cases."
+    },
+    {
+      "id": "docker-kernel",
+      "title": "Docker Engine security",
+      "publisher": "Docker",
+      "section": "Kernel namespaces and Control groups only",
+      "url": "https://docs.docker.com/engine/security/#kernel-namespaces",
+      "priority": "Essential",
+      "why": "Distinguish a resource view from a resource limit.",
+      "level": "L2",
+      "format": "Documentation",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Explain a restricted process view and a CPU limit."
+    },
+    {
+      "id": "docker-image",
+      "title": "What is a container?",
+      "publisher": "Docker",
+      "section": "What a container is and What an image is",
+      "url": "https://docs.docker.com/learn/content/what-is-a-container/#what-a-container-is",
+      "priority": "Essential",
+      "why": "Distinguish a reusable image from a running instance.",
+      "level": "L2 and local run",
+      "format": "Documentation",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Identify the image and two separate containers using it."
+    },
+    {
+      "id": "docker-layers",
+      "title": "How image layers and the build cache work",
+      "publisher": "Docker",
+      "section": "Steps 2 and 3 · inspect layers and observe cache behavior",
+      "url": "https://docs.docker.com/learn/content/how-image-layers-and-the-build-cache-work/#step-2-look-at-the-layers",
+      "priority": "Essential",
+      "why": "Interpret a layer and a reused build step using your own Go build.",
+      "level": "L2 and build observation",
+      "format": "Documentation",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Compare unchanged and changed build output and identify the first step affected."
+    },
+    {
+      "id": "docker-file",
+      "title": "Dockerfile overview",
+      "publisher": "Docker",
+      "section": "Dockerfile · instructions and syntax",
+      "url": "https://docs.docker.com/build/concepts/dockerfile/#dockerfile",
+      "priority": "Essential",
+      "why": "Separate decisions made while building from those used when starting a container.",
+      "level": "L3",
+      "format": "Documentation",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Explain the purpose of each instruction in your own file."
+    },
+    {
+      "id": "docker-context",
+      "title": "Build context",
+      "publisher": "Docker",
+      "section": "What is a build context? and .dockerignore files",
+      "url": "https://docs.docker.com/build/concepts/context/#what-is-a-build-context",
+      "priority": "Essential",
+      "why": "Identify which local inputs are available to the builder.",
+      "level": "L3",
+      "format": "Documentation",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Explain an absent runtime asset or an intentionally excluded path."
+    },
+    {
+      "id": "docker-multistage",
+      "title": "Multi-stage builds",
+      "publisher": "Docker",
+      "section": "Use multi-stage builds",
+      "url": "https://docs.docker.com/build/building/multi-stage/#use-multi-stage-builds",
+      "priority": "Recommended",
+      "why": "Explore the difference between build dependencies and runtime files.",
+      "level": "Optional · explain stage boundaries",
+      "format": "Documentation",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Explain which artifacts would need to cross a stage boundary."
+    },
+    {
+      "id": "docker-ports",
+      "title": "Port publishing and mapping",
+      "publisher": "Docker",
+      "section": "Publishing ports · host addresses and local-only publication",
+      "url": "https://docs.docker.com/engine/network/port-publishing/#publishing-ports",
+      "priority": "Essential",
+      "why": "Distinguish a local binding from a port reachable on external interfaces.",
+      "level": "L3",
+      "format": "Documentation",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Label the host and container addresses on a successful local request."
+    },
+    {
+      "id": "docker-bridge",
+      "title": "Bridge network driver",
+      "publisher": "Docker",
+      "section": "Differences between user-defined bridges and the default bridge",
+      "url": "https://docs.docker.com/engine/network/drivers/bridge/#differences-between-user-defined-bridges-and-the-default-bridge",
+      "priority": "Essential",
+      "why": "Understand where automatic container name resolution applies.",
+      "level": "L2",
+      "format": "Documentation",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Describe how two containers on a user-defined bridge locate each other."
+    },
+    {
+      "id": "docker-storage",
+      "title": "Keep data with volumes and bind mounts",
+      "publisher": "Docker",
+      "section": "Steps 1–3 and 5 · writable layer, volume, bind mount and choice",
+      "url": "https://docs.docker.com/learn/content/keep-data-with-volumes-and-bind-mounts/#step-1-watch-the-data-disappear",
+      "priority": "Essential",
+      "why": "Compare persistence and host access with disposable files.",
+      "level": "L2 and practical experiment",
+      "format": "Documentation",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Record what survives replacement and which storage must be reattached."
+    },
+    {
+      "id": "docker-env",
+      "title": "Running containers",
+      "publisher": "Docker",
+      "section": "Overriding image defaults · Environment variables",
+      "url": "https://docs.docker.com/engine/containers/run/#environment-variables",
+      "priority": "Essential",
+      "why": "Check which values a new container receives at startup.",
+      "level": "L3",
+      "format": "Documentation",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Predict and verify an override with a harmless example value."
+    },
+    {
+      "id": "docker-exit",
+      "title": "Running containers",
+      "publisher": "Docker",
+      "section": "Exit status",
+      "url": "https://docs.docker.com/engine/containers/run/#exit-status",
+      "priority": "Essential",
+      "why": "Separate runtime startup problems from failures of the launched command.",
+      "level": "L3",
+      "format": "Documentation",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Interpret one failed local startup using its status and diagnostic output."
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "CP05",
+      "week": 10,
+      "title": "Processes and isolation",
+      "topics": [
+        "OS-01"
+      ],
+      "summary": "Revisit the process, thread and goroutine distinction, kernel and user modes, memory isolation and concurrency versus parallelism.",
+      "practice": "Sketch a single-core server handling two tasks. Mark which scheduler is responsible for each kind of work."
+    },
+    {
+      "id": "CP06",
+      "week": 12,
+      "title": "Containers, VMs and resources",
+      "topics": [
+        "OS-12",
+        "SD-01"
+      ],
+      "summary": "Relate the VM comparison, namespaces, cgroups and resource lifetimes to an observed local run.",
+      "practice": "Draw two containers on one Linux host. Explain which kernel they share and which resources belong to each process."
+    }
+  ],
+  "pitfalls": [
+    {
+      "title": "The build relies on local leftovers",
+      "detail": "Compare the documented context with a fresh copy. Check which dependencies and assets actually reach the image."
+    },
+    {
+      "title": "The container is running but the page is unreachable",
+      "detail": "Check the process listener, container port and published host address separately. A running process alone does not establish a reachable route."
+    },
+    {
+      "title": "A restart appears to prove persistence",
+      "detail": "Compare restarting an existing container with replacing it. Check the exact mount source and target before interpreting the result."
+    }
+  ],
+  "ai": [
+    "Ask AI to list assumptions about versions, build inputs, port mappings or runtime files. Check each against your actual project and Docker documentation.",
+    "Use redacted logs and dummy settings. Reject commands that expose the app publicly, grant unnecessary privileges, mount private paths or remove unrelated data.",
+    "Predict which layer or runtime behavior should change before trying a suggestion. Reproduce it locally, explain why it worked and independently diagnose a second failure."
+  ],
+  "recommended": [
+    "Explore multi-stage builds and compare the files needed to build and run the server.",
+    "Read about Compose and deeper container security after demonstrating the single-service run."
+  ],
+  "exclusions": [
+    "A compulsory volume in the ASCII application",
+    "Kubernetes, orchestration platforms and advanced kernel internals",
+    "Mandatory cloud deployment or public exposure"
+  ],
+  "lab": {
+    "title": "Which notebook survives a replacement?",
+    "intro": "Use disposable containers, a new named volume and a dedicated temporary host directory. Keep the experiment independent of the ASCII app.",
+    "steps": [
+      "Place a harmless marker in a container’s writable layer. Compare restarting that container with creating another from the same image.",
+      "Repeat with a named volume, first starting the replacement without the volume and then attaching the original volume. Record what is visible.",
+      "Repeat with a bind mount to the temporary directory. Compare the host and container views. Check your notes before cleaning up only the experiment’s resources."
+    ],
+    "evidence": "Show predictions and observations for all three locations. Explain where each marker lives and what a replacement would need in order to see it."
+  }
+}

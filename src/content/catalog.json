@@ -1,0 +1,252 @@
+[
+  {
+    "id": "P01",
+    "family": "Foundations",
+    "summary": "Turn a text file into corrected output with a Go command-line tool. Test how transformation rules interact.",
+    "prerequisite": "Piscine Go control flow, functions, strings, slices and terminal use.",
+    "domains": ["Programming & Go", "Problem Solving", "Data Structures", "Operating Systems & Unix", "Software Architecture", "Testing & Debugging"],
+    "keywords": ["CLI", "file I/O", "parsing", "tokenization", "UTF-8", "runes", "Unicode", "base conversion", "memory", "errors"]
+  },
+  {
+    "id": "P02",
+    "family": "ASCII Art",
+    "summary": "Read banner files, map characters to glyphs and render multiple lines with reusable Go code.",
+    "prerequisite": "P01 evidence, file I/O and handling strings, bytes and runes.",
+    "domains": ["Programming & Go", "Data Structures", "Software Architecture", "Testing & Debugging"],
+    "keywords": ["maps", "hashing", "collisions", "whitespace", "newlines", "validation"]
+  },
+  {
+    "id": "P03",
+    "family": "ASCII Art",
+    "summary": "Connect the renderer to a Go HTTP server. Validate form input, render HTML safely and test handlers.",
+    "prerequisite": "Reusable rendering logic from P02, basic Go and testing.",
+    "domains": ["Computer Networking", "Backend Engineering", "Frontend Engineering", "Web Security", "Software Architecture", "Testing & Debugging"],
+    "keywords": ["IP", "ports", "DNS", "TCP", "sockets", "networking", "HTTP/1.1", "GET", "POST", "forms", "routing", "templates", "escaping", "DevTools", "browser", "SSR", "request isolation"]
+  },
+  {
+    "id": "P04",
+    "family": "ASCII Art",
+    "summary": "Use semantic HTML, CSS and Flexbox to make the web app responsive. Test it with someone outside your team.",
+    "prerequisite": "P03 ASCII Art Web.",
+    "domains": ["Frontend Engineering"],
+    "keywords": ["selectors", "cascade", "specificity", "box model", "media queries", "DOM", "CSSOM", "paint", "usability", "UX", "UI"]
+  },
+  {
+    "id": "P05",
+    "family": "ASCII Art",
+    "summary": "Package the web app with Docker and verify a clean run. Explore isolation, networks and storage.",
+    "prerequisite": "P04 Stylize and the underlying P03 web app.",
+    "domains": ["Operating Systems & Unix", "Computer Networking", "Software Delivery"],
+    "keywords": ["container", "Dockerfile", "images", "layers", "build cache", "volumes", "bind mounts", "ports", "DNS", "namespaces", "cgroups"]
+  },
+  {
+    "id": "P06",
+    "family": "Groupie Tracker",
+    "summary": "Fetch and connect related JSON data from an external API. Present it in server-rendered pages and handle slow or failed requests.",
+    "prerequisite": "Web and delivery foundations from P03, P04 and P05.",
+    "domains": ["Programming & Go", "Problem Solving", "Data Structures", "Discrete Mathematics", "Computer Networking", "Backend Engineering", "Software Architecture", "Software Delivery", "Testing & Debugging"],
+    "keywords": ["HTTP client", "timeouts", "serialization", "interfaces", "relations", "indexing", "Reader", "Writer", "SSR", "HTML", "CSS", "integration tests"]
+  },
+  {
+    "id": "P07A",
+    "family": "Systems",
+    "summary": "Build a TCP chat server for multiple clients. Handle message boundaries, shared state and disconnects.",
+    "prerequisite": "TCP/IP fundamentals, Go, I/O and basic data structures.",
+    "domains": ["Computer Networking", "Operating Systems & Unix", "Algorithms", "Testing & Debugging"],
+    "keywords": ["netcat", "sockets", "streams", "buffers", "concurrency", "goroutines", "mutexes", "channels", "queues", "FIFO", "broadcast", "race detector"]
+  },
+  {
+    "id": "P07B",
+    "family": "Algorithms",
+    "summary": "Fit validated pieces into a compact grid using backtracking. Explain pruning, state restoration and optimality.",
+    "prerequisite": "Parsing, arrays, slices and basic stack and recursion knowledge. Use bridge practice for gaps.",
+    "domains": ["Programming & Go", "Problem Solving", "Data Structures", "Algorithms", "Testing & Debugging", "AI Engineering"],
+    "keywords": ["optimization", "constraints", "LIFO", "call stack", "recursion", "search tree", "aliasing", "branching", "performance", "bounds"]
+  },
+  {
+    "id": "P08B",
+    "family": "Systems",
+    "summary": "Recreate Unix file listings with flags, sorting and recursive traversal. Check permissions, metadata and link behavior.",
+    "prerequisite": "Unix command-line use, parsing, basic sorting and operating system concepts.",
+    "domains": ["Operating Systems & Unix", "Data Structures", "Algorithms", "Testing & Debugging"],
+    "keywords": ["filesystem", "file system", "CLI", "inodes", "octal", "ACL", "system calls", "hard links", "symlinks", "DFS", "tree", "recursion"]
+  },
+  {
+    "id": "P09",
+    "family": "Algorithms",
+    "summary": "Model a graph, compare routes and simulate movement under capacity constraints. Explain the cost and correctness of the solution.",
+    "prerequisite": "The common readiness gate on either path. Learn graph algorithms during Lem-in.",
+    "domains": ["Problem Solving", "Data Structures", "Algorithms", "Discrete Mathematics", "Testing & Debugging", "AI Engineering"],
+    "keywords": ["lemin", "graph theory", "adjacency list", "BFS", "DFS", "path reconstruction", "conflicts", "complexity", "scheduling", "simulation", "optimization", "counterexamples"]
+  },
+  {
+    "id": "P10",
+    "family": "Forum",
+    "summary": "Build a Go forum with SQLite, server-rendered pages, authentication, secure sessions and persistent data.",
+    "prerequisite": "Prior core work on your path, Go, HTTP and server-side rendering. Address shared-state gaps before concurrency-dependent work.",
+    "domains": ["Backend Engineering", "Databases", "Frontend Engineering", "Web Security", "Operating Systems & Unix", "Software Architecture", "Software Delivery", "Testing & Debugging", "AI Engineering"],
+    "keywords": ["SQL", "ERD", "JOIN", "transactions", "rollback", "indexing", "queries", "authorization", "password hashing", "cookies", "XSS", "CSRF", "validation", "SSR", "Docker", "concurrency", "race testing", "HTTP"]
+  },
+  {
+    "id": "OPT-01",
+    "family": "Foundations",
+    "summary": "Practice Git history, branching and remote collaboration. Merge changes and resolve conflicts.",
+    "prerequisite": "P01. If time allows, place this before or after your first team project.",
+    "domains": ["Professional Engineering", "Software Delivery"],
+    "keywords": ["version control", "commits", "branches", "merges", "workflow"],
+    "extraHours": [12, 20]
+  },
+  {
+    "id": "OPT-02",
+    "family": "Algorithms",
+    "summary": "Sort with constrained stack operations and build an independent checker. Compare move counts and complexity.",
+    "prerequisite": "Stack and sorting skills at the CP05 level.",
+    "domains": ["Data Structures", "Algorithms", "Problem Solving"],
+    "keywords": ["stacks", "sorting", "LIFO", "trade-offs", "checker", "Big-O"],
+    "extraHours": [30, 45]
+  },
+  {
+    "id": "OPT-03",
+    "family": "Systems",
+    "summary": "Extend an existing C application. Test a feature and explain memory and process lifecycles.",
+    "prerequisite": "Go basics, Unix and memory concepts. Preferably after My LS 1 or Forum.",
+    "domains": ["Operating Systems & Unix", "Programming & Go", "Software Architecture"],
+    "keywords": ["Makefile", "pipes", "child processes", "resource lifecycle"],
+    "extraHours": [24, 40]
+  },
+  {
+    "id": "OPT-04",
+    "family": "ASCII Art",
+    "summary": "Apply ANSI terminal colors to selected text and check that styles reset correctly.",
+    "prerequisite": "P02 ASCII Art.",
+    "domains": ["Programming & Go", "Operating Systems & Unix"],
+    "keywords": ["styling", "colour", "escape sequences"],
+    "extraHours": [8, 16]
+  },
+  {
+    "id": "OPT-05",
+    "family": "ASCII Art",
+    "summary": "Save the rendered output to a file. Handle command-line options and file errors.",
+    "prerequisite": "P02 ASCII Art.",
+    "domains": ["Programming & Go", "Operating Systems & Unix"],
+    "keywords": ["CLI", "file I/O", "write", "flags"],
+    "extraHours": [8, 12]
+  },
+  {
+    "id": "OPT-06",
+    "family": "ASCII Art",
+    "summary": "Make the banner style or file configurable and handle malformed input.",
+    "prerequisite": "P02 ASCII Art.",
+    "domains": ["Programming & Go", "Operating Systems & Unix"],
+    "keywords": ["filesystem", "file selection", "validation"],
+    "extraHours": [8, 16]
+  },
+  {
+    "id": "OPT-07",
+    "family": "ASCII Art",
+    "summary": "Align rendered text to the terminal width and test layout boundaries.",
+    "prerequisite": "P02 ASCII Art.",
+    "domains": ["Problem Solving", "Operating Systems & Unix"],
+    "keywords": ["alignment", "spacing", "layout constraints"],
+    "extraHours": [12, 20]
+  },
+  {
+    "id": "OPT-08",
+    "family": "ASCII Art",
+    "summary": "Match rendered patterns back to text. Handle malformed or ambiguous input and explain the limits.",
+    "prerequisite": "P02 ASCII Art.",
+    "domains": ["Algorithms", "Problem Solving"],
+    "keywords": ["pattern matching", "validation", "decoding"],
+    "extraHours": [16, 24]
+  },
+  {
+    "id": "OPT-09",
+    "family": "ASCII Art",
+    "summary": "Generate a downloadable file on the server. Check response headers and handle resource failures.",
+    "prerequisite": "P03 ASCII Art Web.",
+    "domains": ["Backend Engineering", "Computer Networking", "Testing & Debugging"],
+    "keywords": ["HTTP", "Content-Type", "Content-Disposition", "file generation", "download"],
+    "extraHours": [12, 24]
+  },
+  {
+    "id": "OPT-10",
+    "family": "Groupie Tracker",
+    "summary": "Combine range and category filters. Test boundary values and empty results.",
+    "prerequisite": "P06 Groupie Tracker.",
+    "domains": ["Backend Engineering", "Frontend Engineering"],
+    "keywords": ["parameters", "predicates", "UX", "filtering"],
+    "extraHours": [12, 20]
+  },
+  {
+    "id": "OPT-11",
+    "family": "Groupie Tracker",
+    "summary": "Work with geocoding, coordinates and third-party maps. Handle unknown locations and failures.",
+    "prerequisite": "P06 Groupie Tracker.",
+    "domains": ["Backend Engineering", "Frontend Engineering"],
+    "keywords": ["geolocation", "API", "integration", "locations"],
+    "extraHours": [16, 28]
+  },
+  {
+    "id": "OPT-12",
+    "family": "Groupie Tracker",
+    "summary": "Apply Shneiderman’s eight golden rules, gather feedback and document a usability change tested by an outside user.",
+    "prerequisite": "P06 Groupie Tracker. This elective is never a Forum prerequisite.",
+    "domains": ["Frontend Engineering"],
+    "keywords": ["visualisations", "usability", "user experience", "UX", "UI", "user feedback"],
+    "extraHours": [12, 20]
+  },
+  {
+    "id": "OPT-13",
+    "family": "Groupie Tracker",
+    "summary": "Match searches across multiple attributes and compare indexing strategies. Handle empty results.",
+    "prerequisite": "P06 Groupie Tracker.",
+    "domains": ["Data Structures", "Backend Engineering", "Frontend Engineering"],
+    "keywords": ["normalization", "index", "lookup", "UX", "integration"],
+    "extraHours": [12, 24]
+  },
+  {
+    "id": "OPT-14",
+    "family": "Forum",
+    "summary": "Connect an external identity provider. Distinguish OAuth from OIDC and test account linking and callbacks.",
+    "prerequisite": "P10 Forum. Core local authentication remains required.",
+    "domains": ["Backend Engineering", "Web Security"],
+    "keywords": ["OpenID Connect", "security", "integration", "login"],
+    "extraHours": [20, 32]
+  },
+  {
+    "id": "OPT-15",
+    "family": "Forum",
+    "summary": "Handle multipart image uploads. Validate file size and type and test storage failures.",
+    "prerequisite": "P10 Forum.",
+    "domains": ["Backend Engineering", "Web Security", "Testing & Debugging"],
+    "keywords": ["file formats", "validation", "storage errors"],
+    "extraHours": [16, 24]
+  },
+  {
+    "id": "OPT-16",
+    "family": "Forum",
+    "summary": "Extend Forum security with HTTPS, rate limiting and persistent session state. Review and test the changes.",
+    "prerequisite": "P10 Forum. Core web security remains required.",
+    "domains": ["Web Security", "Backend Engineering", "Testing & Debugging"],
+    "keywords": ["TLS", "sessions", "security testing"],
+    "extraHours": [20, 32]
+  },
+  {
+    "id": "OPT-17",
+    "family": "Forum",
+    "summary": "Model roles, permissions and approval states. Test that unauthorized actions are rejected.",
+    "prerequisite": "P10 Forum.",
+    "domains": ["Backend Engineering", "Web Security", "Testing & Debugging"],
+    "keywords": ["authorization", "access control", "workflow"],
+    "extraHours": [16, 28]
+  },
+  {
+    "id": "OPT-18",
+    "family": "Forum",
+    "summary": "Add notifications, activity history and editing or deletion. Test consistency across more complex SQL operations.",
+    "prerequisite": "P10 Forum.",
+    "domains": ["Backend Engineering", "Databases", "Testing & Debugging"],
+    "keywords": ["queries", "updates", "deletion", "consistency"],
+    "extraHours": [24, 40]
+  }
+]

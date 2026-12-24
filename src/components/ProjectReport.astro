@@ -1,0 +1,18 @@
+---
+import type { Project } from '../lib/inventory';
+import Icon from './Icon.astro';
+interface Props {project:Project}
+const { project } = Astro.props;
+---
+<section id="report" class="panel report interactive" aria-label="Private project report">
+  <h2><Icon name="checklist" size={22}/>My project notes</h2>
+  <p>These editable reports are private. They cannot certify learning or an official audit.</p>
+  <div class="report-fields">
+    <label>Project work<select id="work"><option value="">Not reported</option><option value="working">In progress</option><option value="done">Work finished</option></select></label>
+    <label>Peer audit<select id="audit"><option value="">Not reported</option><option value="pending">Follow-up needed</option><option value="done">Audit finished</option></select></label>
+  </div>
+  <p class="fine" data-storage-note></p>
+  <p role="status" class="fine" id="report-note"></p>
+  <a class="text-link" href="/#history">View my activity <Icon name="arrow" size={16}/></a>
+  {project.id === 'P03' && <button class="text-link" data-pin={project.id}>Set as current project</button>}
+</section>

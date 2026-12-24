@@ -1,0 +1,493 @@
+[
+  {
+    "id": "CP01",
+    "rows": [
+      {
+        "topic": "Types, functions and control flow",
+        "days": {
+          "P01": null
+        },
+        "caution": "Control flow is prior Piscine material. Verify it independently at entry."
+      },
+      {
+        "topic": "Requirements and decomposition",
+        "days": {
+          "P01": 1
+        },
+        "caution": null
+      },
+      {
+        "topic": "Text boundaries and validation",
+        "days": {
+          "P01": 3
+        },
+        "caution": null
+      },
+      {
+        "topic": "Truth tables and De Morgan’s laws",
+        "days": {},
+        "caution": null
+      },
+      {
+        "topic": "Tracing and edge cases",
+        "days": {
+          "P01": 5
+        },
+        "caution": null
+      }
+    ]
+  },
+  {
+    "id": "CP02",
+    "rows": [
+      {
+        "topic": "Arrays, slices and storage",
+        "days": {
+          "P01": null,
+          "P02": null
+        },
+        "caution": "Representation examples need a separate length and capacity trace."
+      },
+      {
+        "topic": "Values, pointers and aliasing",
+        "days": {
+          "P01": null,
+          "P02": null
+        },
+        "caution": "Practise pointer and value copies in isolation. The rendering tasks alone do not establish this distinction."
+      },
+      {
+        "topic": "Unicode, bytes and runes",
+        "days": {
+          "P01": 3,
+          "P02": null
+        },
+        "caution": null
+      },
+      {
+        "topic": "Linear work",
+        "days": {
+          "P01": 5
+        },
+        "caution": "A scan is an example. Explain its growth on different input sizes."
+      },
+      {
+        "topic": "Sets and membership",
+        "days": {},
+        "caution": null
+      }
+    ]
+  },
+  {
+    "id": "CP03",
+    "rows": [
+      {
+        "topic": "Frequency counts and ID indexes",
+        "days": {
+          "P02": 3,
+          "P06": 5
+        },
+        "caution": "P02 covers lookups. Add a frequency tally before later ID indexing."
+      },
+      {
+        "topic": "Hashing, collisions and load factor",
+        "days": {
+          "P02": 3
+        },
+        "caution": "A map exercise needs a separate explanation of collisions and load factor."
+      },
+      {
+        "topic": "Selecting a structure",
+        "days": {
+          "P02": 3,
+          "P06": 5
+        },
+        "caution": null
+      },
+      {
+        "topic": "Sets, relations and functions",
+        "days": {
+          "P06": 5
+        },
+        "caution": "Start with an independent relation table before the API work."
+      },
+      {
+        "topic": "IP addresses, ports and DNS",
+        "days": {
+          "P03": 1
+        },
+        "caution": null
+      }
+    ]
+  },
+  {
+    "id": "CP04",
+    "rows": [
+      {
+        "topic": "Linear and binary search",
+        "days": {},
+        "caution": null
+      },
+      {
+        "topic": "One basic sorting algorithm",
+        "days": {
+          "P08B": 4
+        },
+        "caution": null
+      },
+      {
+        "topic": "Growth rates and comparison costs",
+        "days": {
+          "P08B": null
+        },
+        "caution": "File ordering on B cannot substitute for a common growth comparison."
+      },
+      {
+        "topic": "Raw HTTP/1.1 requests and responses",
+        "days": {
+          "P03": 2
+        },
+        "caution": null
+      },
+      {
+        "topic": "Methods, status and request data",
+        "days": {
+          "P03": 3,
+          "P04": 5
+        },
+        "caution": null
+      }
+    ]
+  },
+  {
+    "id": "CP05",
+    "rows": [
+      {
+        "topic": "Stack operations and LIFO",
+        "days": {
+          "P07B": 3
+        },
+        "caution": null
+      },
+      {
+        "topic": "Queue operations and FIFO",
+        "days": {
+          "P07A": null
+        },
+        "caution": "Rehearse a complete queue independently of broadcast ordering."
+      },
+      {
+        "topic": "Recursion and the call stack",
+        "days": {
+          "P07B": 3
+        },
+        "caution": null
+      },
+      {
+        "topic": "Processes, threads and goroutines",
+        "days": {
+          "P05": 1,
+          "P07A": null
+        },
+        "caution": "Process observation alone does not cover thread and goroutine distinctions."
+      },
+      {
+        "topic": "Kernel, user space and isolation",
+        "days": {
+          "P05": 1
+        },
+        "caution": "Include isolation in the process sketch."
+      },
+      {
+        "topic": "Concurrent and parallel work",
+        "days": {
+          "P05": null,
+          "P07A": 4
+        },
+        "caution": "Trace a lost update by interleaving two reads and writes. Separate scheduling from parallel execution."
+      }
+    ]
+  },
+  {
+    "id": "CP06",
+    "rows": [
+      {
+        "topic": "Bounds and actual cost",
+        "days": {
+          "P01": 5,
+          "P07B": 6
+        },
+        "caution": "P01 illustrates scan costs only. Introduce the formal bounds independently."
+      },
+      {
+        "topic": "Amortized work",
+        "days": {},
+        "caution": null
+      },
+      {
+        "topic": "Counting and growth families",
+        "days": {
+          "P07B": 6
+        },
+        "caution": "Separate counting and growth models from the later search experiment on B."
+      },
+      {
+        "topic": "File descriptors, waiting and cleanup",
+        "days": {
+          "P01": 2,
+          "P06": 9,
+          "P07A": 7
+        },
+        "caution": "File ownership is only context. Model open, wait, read, EOF or error, and close separately."
+      },
+      {
+        "topic": "Containers and virtual machines",
+        "days": {
+          "P05": 1
+        },
+        "caution": null
+      },
+      {
+        "topic": "HTTP client failures and timeouts",
+        "days": {
+          "P06": 8
+        },
+        "caution": null
+      }
+    ]
+  },
+  {
+    "id": "CP07",
+    "rows": [
+      {
+        "topic": "Edges, degree and the Handshaking Lemma",
+        "days": {
+          "P09": 2
+        },
+        "caution": "Model degree and connectivity independently before project routing."
+      },
+      {
+        "topic": "Paths, cycles and connectivity",
+        "days": {
+          "P09": 2
+        },
+        "caution": null
+      },
+      {
+        "topic": "Adjacency and storage choices",
+        "days": {
+          "P09": 2
+        },
+        "caution": null
+      },
+      {
+        "topic": "Trees and linked lists",
+        "days": {},
+        "caution": null
+      },
+      {
+        "topic": "Shared state and synchronization",
+        "days": {
+          "P07A": 5,
+          "P10": 18
+        },
+        "caution": "Use a shared counter trace. Neither the Path A chat experiments nor Forum can supply timely common instruction."
+      }
+    ]
+  },
+  {
+    "id": "CP08",
+    "rows": [
+      {
+        "topic": "Reachability and visited state",
+        "days": {
+          "P09": 3
+        },
+        "caution": null
+      },
+      {
+        "topic": "Breadth-first search",
+        "days": {
+          "P09": 3
+        },
+        "caution": null
+      },
+      {
+        "topic": "Depth-first search",
+        "days": {
+          "P09": 4
+        },
+        "caution": null
+      },
+      {
+        "topic": "Traversal time and extra space",
+        "days": {
+          "P09": 9
+        },
+        "caution": "Analyse a single traversal separately from end-to-end routing costs."
+      }
+    ]
+  },
+  {
+    "id": "CP09",
+    "rows": [
+      {
+        "topic": "Shortest paths and parent tracking",
+        "days": {
+          "P09": 5
+        },
+        "caution": "Demonstrate unweighted distance and parent tracking on a small graph before the reconstruction task."
+      },
+      {
+        "topic": "State, constraints and capacity",
+        "days": {
+          "P09": 6
+        },
+        "caution": null
+      },
+      {
+        "topic": "Feasibility and scheduling",
+        "days": {
+          "P09": 7
+        },
+        "caution": null
+      },
+      {
+        "topic": "Choosing a structure for routing",
+        "days": {
+          "P09": 5
+        },
+        "caution": "Compare a parent ID map with a parent slice independently."
+      }
+    ]
+  },
+  {
+    "id": "CP10",
+    "rows": [
+      {
+        "topic": "Greedy choices and global outcomes",
+        "days": {
+          "P09": 6
+        },
+        "caution": null
+      },
+      {
+        "topic": "Bounds and workload distribution",
+        "days": {
+          "P09": 7
+        },
+        "caution": null
+      },
+      {
+        "topic": "Invariants and termination",
+        "days": {
+          "P09": 7
+        },
+        "caution": "Explain what remains true after every move. No formal proof is required."
+      },
+      {
+        "topic": "Counterexamples and claims",
+        "days": {
+          "P09": 8
+        },
+        "caution": null
+      }
+    ]
+  },
+  {
+    "id": "CP11",
+    "rows": [
+      {
+        "topic": "Tables, relationships and an ERD",
+        "days": {
+          "P10": 2
+        },
+        "caution": null
+      },
+      {
+        "topic": "Keys, junctions and integrity",
+        "days": {
+          "P10": 3
+        },
+        "caution": null
+      },
+      {
+        "topic": "Create, read, update and delete",
+        "days": {
+          "P10": 4
+        },
+        "caution": null
+      },
+      {
+        "topic": "Joins, grouping and aggregation",
+        "days": {
+          "P10": 5
+        },
+        "caution": null
+      },
+      {
+        "topic": "Normal forms and dependencies",
+        "days": {
+          "P10": 2
+        },
+        "caution": "The ERD day applies 1NF. Include an independent explanation of 2NF and 3NF."
+      }
+    ]
+  },
+  {
+    "id": "CP12",
+    "rows": [
+      {
+        "topic": "Constraints and validation",
+        "days": {
+          "P10": 3
+        },
+        "caution": "Separate constraint failures from request-level validation in a disposable fixture."
+      },
+      {
+        "topic": "Transactions, ACID and rollback",
+        "days": {
+          "P10": 7
+        },
+        "caution": null
+      },
+      {
+        "topic": "Index concepts",
+        "days": {
+          "P10": 8
+        },
+        "caution": null
+      },
+      {
+        "topic": "Request flow and security boundaries",
+        "days": {
+          "P03": 5,
+          "P10": 16
+        },
+        "caution": "P03 covers validation and escaping. Include binding and CSRF reasoning before the later Forum test."
+      },
+      {
+        "topic": "Authentication and authorization",
+        "days": {
+          "P10": 11
+        },
+        "caution": null
+      },
+      {
+        "topic": "Session and cookie lifecycle",
+        "days": {
+          "P10": 10
+        },
+        "caution": null
+      },
+      {
+        "topic": "Failure scenarios and tests",
+        "days": {
+          "P06": 10,
+          "P10": 19
+        },
+        "caution": "P06 supplies general HTTP failure practice. Rehearse security and persistent-state failures independently."
+      }
+    ]
+  }
+]

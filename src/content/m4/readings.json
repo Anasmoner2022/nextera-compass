@@ -1,0 +1,145 @@
+[
+  {
+    "group": "DM-01",
+    "title": "Discrete Mathematics · An Open Introduction",
+    "publisher": "Oscar Levin",
+    "section": "§0.3 · Operations On Sets",
+    "level": "Apply set operations",
+    "why": "Compare members of two sets to explain union, intersection and difference.",
+    "kind": "Essential",
+    "url": "https://discrete.openmathbooks.org/dmoi3/sec_intro-sets.html",
+    "checked": "2026-12-23"
+  },
+  {
+    "group": "DM-02",
+    "title": "Discrete Mathematics · An Open Introduction",
+    "publisher": "Oscar Levin",
+    "section": "§0.4 · Describing Functions",
+    "level": "Understand and apply mappings",
+    "why": "Check when assigning values to IDs defines a function.",
+    "kind": "Essential",
+    "url": "https://discrete.openmathbooks.org/dmoi3/sec_intro-functions.html",
+    "checked": "2026-12-23"
+  },
+  {
+    "group": "DM-04",
+    "title": "Discrete Mathematics · An Open Introduction",
+    "publisher": "Oscar Levin",
+    "section": "§3.1 · Truth Tables and Logical Equivalence",
+    "level": "Trace and compare logical expressions",
+    "why": "Check a negated condition one truth-table row at a time.",
+    "kind": "Essential",
+    "url": "https://discrete.openmathbooks.org/dmoi3/sec_propositional.html",
+    "checked": "2026-12-23"
+  },
+  {
+    "group": "DM-07",
+    "title": "Discrete Mathematics · An Open Introduction",
+    "publisher": "Oscar Levin",
+    "section": "§1.1 · Opening additive and multiplicative principles",
+    "level": "Explain counting fundamentals",
+    "why": "Distinguish separate cases from a sequence of choices.",
+    "kind": "Essential",
+    "url": "https://discrete.openmathbooks.org/dmoi3/sec_counting-addmult.html",
+    "checked": "2026-12-23"
+  },
+  {
+    "group": "AL-02",
+    "title": "Dictionary of Algorithms and Data Structures",
+    "publisher": "NIST",
+    "section": "Linear search · Definition",
+    "level": "Apply",
+    "why": "Trace comparisons when the target is absent.",
+    "kind": "Essential",
+    "url": "https://xlinux.nist.gov/dads/HTML/linearSearch.html",
+    "checked": "2026-12-23"
+  },
+  {
+    "group": "AL-02",
+    "title": "Dictionary of Algorithms and Data Structures",
+    "publisher": "NIST",
+    "section": "Binary search · Definition",
+    "level": "Apply",
+    "why": "Explain why the remaining candidate interval shrinks on sorted input.",
+    "kind": "Essential",
+    "url": "https://xlinux.nist.gov/dads/HTML/binarySearch.html",
+    "checked": "2026-12-23"
+  },
+  {
+    "group": "AL-08",
+    "title": "Dictionary of Algorithms and Data Structures",
+    "publisher": "NIST",
+    "section": "Greedy algorithm · Definition",
+    "level": "Apply and explain limitations",
+    "why": "Identify the local choice and challenge it against a global objective.",
+    "kind": "Essential",
+    "url": "https://xlinux.nist.gov/dads/HTML/greedyalgo.html",
+    "checked": "2026-12-23"
+  },
+  {
+    "group": "DS-08",
+    "title": "Dictionary of Algorithms and Data Structures",
+    "publisher": "NIST",
+    "section": "Linked list · Definition",
+    "level": "Understand",
+    "why": "Trace how references connect items and how traversal ends.",
+    "kind": "Essential",
+    "url": "https://xlinux.nist.gov/dads/HTML/linkedList.html",
+    "checked": "2026-12-23"
+  },
+  {
+    "group": "DS-06",
+    "title": "Dictionary of Algorithms and Data Structures",
+    "publisher": "NIST",
+    "section": "Tree · Definition 1",
+    "level": "L2 · Understand",
+    "why": "Sketch a hierarchy and label its root, subtrees and leaves.",
+    "kind": "Essential",
+    "url": "https://xlinux.nist.gov/dads/HTML/tree.html",
+    "checked": "2026-12-23"
+  },
+  {
+    "group": "PG-01",
+    "title": "A Tour of Go",
+    "publisher": "Go",
+    "section": "For · first example",
+    "level": "Review Piscine control flow",
+    "why": "Follow the initialization, condition and update in a Go loop.",
+    "kind": "Reference",
+    "url": "https://go.dev/tour/flowcontrol/1",
+    "checked": "2026-12-23"
+  },
+  {
+    "group": "PG-01",
+    "title": "The Go Programming Language Specification",
+    "publisher": "Go",
+    "section": "For statements",
+    "level": "Review loop semantics",
+    "why": "Use the language specification instead of the guided example when tracing a loop.",
+    "kind": "Alternative",
+    "url": "https://go.dev/ref/spec#For_statements",
+    "checked": "2026-12-23"
+  },
+  {
+    "group": "DS-02",
+    "title": "The Go Programming Language Specification",
+    "publisher": "Go",
+    "section": "Map types",
+    "level": "Apply Go maps",
+    "why": "Use this language reference as an alternative to the Go maps article for key and value types.",
+    "kind": "Alternative",
+    "url": "https://go.dev/ref/spec#Map_types",
+    "checked": "2026-12-23"
+  },
+  {
+    "group": "DS-01",
+    "title": "The Go Programming Language Specification",
+    "publisher": "Go",
+    "section": "Slice types",
+    "level": "Understand representation",
+    "why": "Review the difference between length and capacity and identify shared storage.",
+    "kind": "Reference",
+    "url": "https://go.dev/ref/spec#Slice_types",
+    "checked": "2026-12-23"
+  }
+]

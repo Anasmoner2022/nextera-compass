@@ -1,0 +1,350 @@
+[
+  {
+    "id": "OPT-01",
+    "prior": "Reuse the terminal, file edits and repeatable command-line checks from P01.",
+    "groups": [
+      "PE-02",
+      "PE-01",
+      "PE-03",
+      "SD-06"
+    ],
+    "minimum": [
+      "Make focused commits and use history and diffs to explain a change.",
+      "Trace two branches through a merge. Resolve a conflict and check that the result preserves both intended changes.",
+      "Exchange commits through a remote and show a collaborator how to reproduce the result."
+    ],
+    "recommended": "Ask a peer to reconstruct the reason for a change from its commit message and diff, then compare their interpretation with yours.",
+    "exercise": "In two local copies of a practice repository, edit the same line of a usage example in different ways. Predict the conflict, reconcile the intended edits and check the command from a fresh copy.",
+    "evidence": "Keep a short history graph, the conflicting changes, your resolution and the result of the fresh-copy check.",
+    "pitfall": "Choosing one side of a conflict can silently discard a teammate’s correction even when the merge completes.",
+    "exclude": "Advanced Git is outside the core requirements. CE-01 overlaps this elective and stays optional after Forum.",
+    "worth": "Choose Git to practise integrating changes before or after your first team project.",
+    "defer": "Defer if you already have evidence of resolving and reviewing changes with a peer, or if the core project needs that time.",
+    "question": "Can you trace both edits through the history and demonstrate that your resolution keeps the intended behavior?",
+    "subject": {
+      "url": "https://raw.githubusercontent.com/01-edu/public/master/subjects/git/README.md",
+      "summary": "The shell exercises cover commits, tags, history, Git objects, branches, rebasing, conflict resolution, remotes and bare repositories."
+    },
+    "audit": {
+      "url": "https://raw.githubusercontent.com/01-edu/public/master/subjects/git/audit/README.md",
+      "summary": "Prepare a record of your task solutions, repository history and a branch diagram. The public audit asks to inspect history on GitHub. Confirm the campus submission channel."
+    },
+    "compatibility": "Compatible",
+    "reason": "The public exercises use Git and shell scripts. No student JavaScript is required.",
+    "resources": [
+      {
+        "title": "Pro Git",
+        "publisher": "Git",
+        "url": "https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging",
+        "section": "3.2 · Basic Branching and Merging, especially Basic Merge Conflicts",
+        "why": "Use the branch diagrams to predict a merge and inspect the conflicting lines.",
+        "group": "PE-02",
+        "kind": "Essential",
+        "type": "Book",
+        "focus": "Resolve and explain a conflict."
+      },
+      {
+        "title": "Pro Git",
+        "publisher": "Git",
+        "url": "https://git-scm.com/book/en/v2/Git-Basics-Working-with-Remotes",
+        "section": "2.5 · Fetching and Pulling from Your Remotes and Pushing to Your Remotes",
+        "why": "Check which commits a collaborator can retrieve before testing a clean copy.",
+        "group": "SD-06",
+        "kind": "Reference",
+        "type": "Book",
+        "focus": "Explain a remote exchange and reproduce the change."
+      }
+    ]
+  },
+  {
+    "id": "OPT-02",
+    "prior": "Reuse CP05-level stack operations, basic sorting and the habit of tracing state by hand.",
+    "groups": [
+      "DS-03",
+      "AL-01",
+      "AL-03",
+      "PS-04",
+      "PS-05",
+      "PS-06"
+    ],
+    "minimum": [
+      "Model the two stacks and the permitted moves. Generate a short valid instruction stream that sorts the first stack and leaves the second empty.",
+      "Build an independent checker that replays instructions and distinguishes invalid input from an unsuccessful sort.",
+      "Compare two approaches on identical inputs. Account separately for move count, running time and extra memory."
+    ],
+    "recommended": "Explore an input family where the strategy that usually produces fewer moves loses its advantage.",
+    "exercise": "Invent a five-value permutation and trace both stacks after each move. Test the checker with a valid sequence, an interrupted sequence and an unknown instruction. Repeat with another ordering.",
+    "evidence": "Show the trace, a checker run independent of the generator and a comparison of move counts. Explain how the moves preserve the set of values.",
+    "pitfall": "A sorted first stack can hide a missing value still in the second stack. Counting emitted moves also misses work done while choosing them.",
+    "exclude": "Respect the subject’s minimization goal and applicable move limits. NextEra adds no separate proof of global optimality.",
+    "worth": "Choose this for practice with algorithms under constraints and independent validation.",
+    "defer": "Revisit the stack and sorting exercises first if you cannot trace a short sequence or explain a basic sort.",
+    "question": "Can you independently replay an unfamiliar move sequence and explain why its final state passes or fails the checker?",
+    "subject": {
+      "url": "https://raw.githubusercontent.com/01-edu/public/master/subjects/push-swap/README.md",
+      "summary": "Use standard Go packages to produce push-swap and checker. The public text describes non-comparative sorting. Follow the permitted moves, stream formats, error handling and minimum-move objective."
+    },
+    "audit": {
+      "url": "https://raw.githubusercontent.com/01-edu/public/master/subjects/push-swap/audit/README.md",
+      "summary": "Review no-input behavior, sorted data, duplicates, invalid values, checker output and the move limits on the listed cases. Check the larger random cases separately."
+    },
+    "compatibility": "Compatible",
+    "reason": "The public subject requires Go and standard packages. The Open classification does not remove those restrictions.",
+    "resources": [
+      {
+        "title": "Dictionary of Algorithms and Data Structures",
+        "publisher": "NIST",
+        "url": "https://xlinux.nist.gov/dads/HTML/stack.html",
+        "section": "Stack · Definition and Formal Definition",
+        "why": "Check which end of the stack each operation can inspect, then trace a permitted move.",
+        "group": "DS-03",
+        "kind": "Essential",
+        "type": "Reference guide",
+        "focus": "Apply the last-in, first-out rule."
+      },
+      {
+        "title": "Algorithms, 4th Edition",
+        "publisher": "Princeton University",
+        "url": "https://algs4.cs.princeton.edu/14analysis/",
+        "section": "1.4 · Mathematical models and Memory usage",
+        "why": "Identify the operation being counted before comparing the costs of two strategies.",
+        "group": "AL-01",
+        "kind": "Essential",
+        "type": "Book",
+        "focus": "Analyze running time and extra storage separately."
+      }
+    ]
+  },
+  {
+    "id": "OPT-03",
+    "prior": "Transfer basic Go control flow, pointer reasoning, Unix commands and file handling to the supplied C application.",
+    "groups": [
+      "PG-04",
+      "PG-08",
+      "OS-02",
+      "OS-04",
+      "OS-07",
+      "SA-04",
+      "TD-05"
+    ],
+    "minimum": [
+      "Trace an existing account operation through the C code and its stored data. Extend a feature and test both acceptance and rejection.",
+      "Explain the Makefile build steps, allocation ownership, memory release and file cleanup on success and failure.",
+      "Use a small pipe and child-process example to explain communication, descriptor closure and child completion."
+    ],
+    "recommended": "If the campus subject permits SQLite, compare one stored record with the file-based version and explain what changes in the data access code.",
+    "exercise": "Use fictional accounts in a disposable data copy. Change a permitted field, restart the program and check the saved result. Try an unknown account and confirm other records remain intact.",
+    "evidence": "Bring the build steps, before-and-after records, a failed update test and a sketch of who releases each allocation and closes each pipe end.",
+    "pitfall": "A changed value on screen may disappear after restart. An unused pipe writer left open can also leave a reader waiting for more data.",
+    "exclude": "A custom Makefile, transfer alerts and SQLite are bonuses in the public material. Practise the build and process concepts separately if appropriate. Use fictional data only.",
+    "worth": "Choose this to practise maintaining unfamiliar C code and reasoning about Unix resources, preferably after My LS 1 or Forum.",
+    "defer": "Defer while pointer ownership, Unix file handling or basic memory management still need guided practice.",
+    "question": "Can you trace a rejected account change through the C code and show how it leaves the data intact and releases resources?",
+    "subject": {
+      "url": "https://raw.githubusercontent.com/01-edu/public/master/subjects/atm-management-system/README.md",
+      "summary": "Extend the provided C application with registration, account updates, details, transactions, removal and ownership transfers. Check the specified account rules."
+    },
+    "audit": {
+      "url": "https://raw.githubusercontent.com/01-edu/public/master/subjects/atm-management-system/audit/README.md",
+      "summary": "Review stored state after changes, duplicate registration, rejected operations and ownership transfers. The public audit separates optional additions from functional checks."
+    },
+    "compatibility": "Compatible",
+    "reason": "C is the approved language exception for this Open elective. Confirm the supplied starter version and permitted storage with your campus.",
+    "resources": [
+      {
+        "title": "pipe(2)",
+        "publisher": "Linux man-pages",
+        "url": "https://man7.org/linux/man-pages/man2/pipe.2.html#EXAMPLES",
+        "section": "Examples · parent and child communication",
+        "why": "Trace the two processes and mark which pipe ends each one closes.",
+        "group": "OS-07",
+        "kind": "Essential",
+        "type": "Manual",
+        "focus": "Explain communication and cleanup in an independent example."
+      },
+      {
+        "title": "malloc(3)",
+        "publisher": "Linux man-pages",
+        "url": "https://man7.org/linux/man-pages/man3/malloc.3.html#DESCRIPTION",
+        "section": "Description · malloc() and free()",
+        "why": "Follow the lifetime of one allocated record through an early return.",
+        "group": "PG-04",
+        "kind": "Essential",
+        "type": "Manual",
+        "focus": "Explain ownership and correct release of allocated memory."
+      }
+    ]
+  },
+  {
+    "id": "OPT-04",
+    "prior": "Reuse P02’s glyph lookup, row assembly and multiline rendering.",
+    "groups": [
+      "PG-03",
+      "OS-04",
+      "PS-03",
+      "TD-01"
+    ],
+    "minimum": [
+      "Parse the color option and distinguish a selected substring from whole-text coloring. Preserve the original single-string mode.",
+      "Apply ANSI styling across the selected glyphs and reset it at the boundary. Keep the original layout intact.",
+      "Test absent and repeated matches, punctuation, line breaks and incorrectly formatted flags."
+    ],
+    "recommended": "Inspect the raw escape sequences alongside the visible rendering to isolate terminal-specific behavior.",
+    "exercise": "Choose two adjacent words with a repeated letter. Color one substring, then try a missing substring and a whole line. Compare the plain glyphs and the first unstyled character after each selection.",
+    "evidence": "Show a plain rendering, its colored counterpart and a trace of the style and reset boundaries on each affected row.",
+    "pitfall": "Escape sequences occupy bytes in the output. Counting those bytes as visible columns can shift the artwork or leak color into later text.",
+    "exclude": "A graphical color picker and support for every color notation are outside the stated objective.",
+    "worth": "Choose this to practise precise text selection and terminal output control.",
+    "defer": "Fix inconsistent P02 glyph spacing or newline handling before adding terminal styles.",
+    "question": "Can you show where the color starts and resets across a selected glyph and prove that neighboring output stays unchanged?",
+    "subject": {
+      "url": "https://raw.githubusercontent.com/01-edu/public/master/subjects/ascii-art/color/README.md",
+      "summary": "Use Go standard packages, the specified --color=<color> flag and optional substring. Preserve plain rendering and support other installed ASCII options as directed."
+    },
+    "audit": {
+      "url": "https://raw.githubusercontent.com/01-edu/public/master/subjects/ascii-art/color/audit/README.md",
+      "summary": "Review malformed flag syntax, whole-string output, selected letters and longer substrings. Test the behavior on punctuation and mixed input."
+    },
+    "compatibility": "Compatible",
+    "reason": "The public subject allows a choice of color notation. NextEra focuses on ANSI terminal styling within the Go implementation.",
+    "resources": [
+      {
+        "title": "Console Virtual Terminal Sequences",
+        "publisher": "Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/windows/console/console-virtual-terminal-sequences#text-formatting",
+        "section": "Text Formatting · Set Graphics Rendition, foreground colors and default style",
+        "why": "Find the style and reset controls. Check the result in the terminal you use.",
+        "group": "OS-04",
+        "kind": "Essential",
+        "type": "Documentation",
+        "focus": "Apply and reset terminal styling."
+      },
+      {
+        "title": "strings package",
+        "publisher": "Go",
+        "url": "https://pkg.go.dev/strings#Index",
+        "section": "Index · first occurrence and missing substring",
+        "why": "Use the byte position and absent-match result to reason about where a selection starts.",
+        "group": "PG-03",
+        "kind": "Reference",
+        "type": "Documentation",
+        "focus": "Trace matching boundaries before rendering."
+      }
+    ]
+  },
+  {
+    "id": "OPT-05",
+    "prior": "Reuse P02’s renderer, including its exact spacing, line breaks and banner input.",
+    "groups": [
+      "PS-03",
+      "PG-08",
+      "PG-07",
+      "TD-05"
+    ],
+    "minimum": [
+      "Read the required output option, distinguish malformed syntax and preserve plain command-line rendering.",
+      "Write the selected rendering to the requested file with the expected bytes and line endings.",
+      "Handle file creation and write errors and account for cleanup when using an open file."
+    ],
+    "recommended": "Compare a whole-file write with a streamed write and explain when each approach is easier to test.",
+    "exercise": "In a temporary directory, render two lines to a fresh file. Compare the bytes with plain output, then repeat with a missing parent directory and observe how failure is reported.",
+    "evidence": "Show the file comparison, an unchanged plain invocation, a malformed option and a failed write that reports a useful error.",
+    "pitfall": "A correct file name does not prove a complete write. An error can leave a partial file, and a trailing newline can change the expected result.",
+    "exclude": "Cloud storage, a graphical file chooser and implementing unrelated ASCII options are beyond this elective.",
+    "worth": "Choose this to practise command-line contracts and reliable file output.",
+    "defer": "Defer until you can explain the exact bytes produced by the original renderer.",
+    "question": "Can you demonstrate byte-for-byte output for a multiline case and explain what a failed write leaves behind?",
+    "subject": {
+      "url": "https://raw.githubusercontent.com/01-edu/public/master/subjects/ascii-art/output/README.md",
+      "summary": "Use standard Go packages and the specified --output=<fileName.txt> syntax. Keep the original one-string mode and compatibility with other implemented options."
+    },
+    "audit": {
+      "url": "https://raw.githubusercontent.com/01-edu/public/master/subjects/ascii-art/output/audit/README.md",
+      "summary": "Check malformed options, saved contents, banner choices, line breaks and punctuation. Repeat with unfamiliar file names and input."
+    },
+    "compatibility": "Compatible",
+    "reason": "The public Go exercise uses local file output and permits standard packages.",
+    "resources": [
+      {
+        "title": "os package",
+        "publisher": "Go",
+        "url": "https://pkg.go.dev/os#WriteFile",
+        "section": "WriteFile · creation, truncation and partial writes",
+        "why": "Read the behavior for existing destinations and errors before interpreting a saved file.",
+        "group": "PG-08",
+        "kind": "Essential",
+        "type": "Documentation",
+        "focus": "Explain how output changes on write failure."
+      },
+      {
+        "title": "strings package",
+        "publisher": "Go",
+        "url": "https://pkg.go.dev/strings#Cut",
+        "section": "Cut · split around the first separator",
+        "why": "Compare a missing separator with a present separator followed by an empty file name.",
+        "group": "PS-03",
+        "kind": "Reference",
+        "type": "Documentation",
+        "focus": "Distinguish malformed command-line input."
+      }
+    ]
+  },
+  {
+    "id": "OPT-06",
+    "prior": "Reuse P02’s banner parsing, glyph lookup and default rendering behavior.",
+    "groups": [
+      "PG-08",
+      "PG-07",
+      "PG-03",
+      "PS-03",
+      "TD-05"
+    ],
+    "minimum": [
+      "Accept the banner name as the second argument and keep the default single-string invocation.",
+      "Resolve the selected template to its supplied banner file and render from that data without changing the input files.",
+      "Distinguish bad command syntax, an unavailable template and malformed glyph data. Test each failure independently."
+    ],
+    "recommended": "Compare the same sample across all supported styles and record which layout properties stay constant.",
+    "exercise": "Render a short line with two supplied banners and compare the same glyph in each. In a separate test fixture, remove a glyph row and observe how the loader handles incomplete data.",
+    "evidence": "Keep the two renderings, a default-mode comparison, a bad-argument example and a malformed fixture with its observed error.",
+    "pitfall": "A successful file read can still yield an incomplete glyph. A silent fallback to the default style can conceal a broken selection.",
+    "exclude": "Building a font editor, altering the supplied banners or supporting arbitrary system fonts is outside the objective.",
+    "worth": "Choose this to separate configuration, file loading and rendering in an existing program.",
+    "defer": "Revisit P02 first if a single known banner still gives inconsistent rows or spacing.",
+    "question": "Can you demonstrate that the selected banner controls the output and explain the failure when its data is incomplete?",
+    "subject": {
+      "url": "https://raw.githubusercontent.com/01-edu/public/master/subjects/ascii-art/fs/README.md",
+      "summary": "Use standard Go packages, accept text followed by a template name and follow the usage rules. Preserve one-string input and compatibility with other implemented options."
+    },
+    "audit": {
+      "url": "https://raw.githubusercontent.com/01-edu/public/master/subjects/ascii-art/fs/audit/README.md",
+      "summary": "Review argument count and exact output across standard, shadow and thinkertoy. Check punctuation, spaces and line endings in the rendered rows."
+    },
+    "compatibility": "Compatible",
+    "reason": "The public subject uses Go and supplied banner files with no browser scripting.",
+    "resources": [
+      {
+        "title": "os package",
+        "publisher": "Go",
+        "url": "https://pkg.go.dev/os#ReadFile",
+        "section": "ReadFile · returned bytes and read errors",
+        "why": "Distinguish a failed read from successfully loaded but malformed banner data.",
+        "group": "PG-08",
+        "kind": "Essential",
+        "type": "Documentation",
+        "focus": "Handle file access before validating glyphs."
+      },
+      {
+        "title": "strings package",
+        "publisher": "Go",
+        "url": "https://pkg.go.dev/strings#Split",
+        "section": "Split · separator behavior and examples",
+        "why": "Inspect how row separators affect the resulting slice, including an empty final element.",
+        "group": "PG-03",
+        "kind": "Reference",
+        "type": "Documentation",
+        "focus": "Trace banner boundaries and detect missing rows."
+      }
+    ]
+  }
+]

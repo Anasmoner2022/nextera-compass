@@ -1,0 +1,44 @@
+---
+import Frame from '../../components/Frame.astro';
+import Icon from '../../components/Icon.astro';
+import ReviewList from '../../components/ReviewList.astro';
+import { cpURL, monthURL } from '../../lib/knowledge';
+import { months } from '../../lib/checkpoints';
+import '../../styles/learning.css';
+---
+<Frame page="checkpoints" title="Checkpoints">
+  <div class="learn">
+    <div class="learn-head">
+      <div class="kicker">Phase 1 <span>Both paths</span><span>Draft</span></div>
+      <h1>Checkpoint preparation</h1>
+      <p>Start each month with both syllabi. Choose a checkpoint to review the concepts, practise independently and revisit gaps.</p>
+    </div>
+    <div class="cp-rules">
+      <span><Icon name="calendar"/>Two per month</span><span><Icon name="clock"/>3 hours each</span><span><Icon name="users"/>Individual</span><span><Icon name="flag"/>No AI</span>
+    </div>
+    <ReviewList/>
+    <div class="result-bar">
+      <h2>Monthly syllabi</h2>
+      <a class="text-link" href="#planning">Study budget <Icon name="down" size={15}/></a>
+    </div>
+    <div class="month-grid">
+      {months.map(({month,start,end,pair})=><section class="panel month-card">
+        <header>
+          <div><h3>Month {month}</h3><small>Weeks {start}–{end}</small></div>
+          <a href={monthURL(month)} class="text-link">View syllabus<span class="sr"> for month {month}</span><Icon name="arrow" size={16}/></a>
+        </header>
+        {pair.map(cp=><a class="cp-entry" href={cpURL(cp.id)}>
+          <span class="group-code">{cp.id}</span><span><small>Week {cp.week}</small><b>{cp.title}</b></span><Icon name="right" size={16}/>
+        </a>)}
+      </section>)}
+    </div>
+    <section id="planning" class="depth-panel">
+      <h2><Icon name="clock" size={22}/>Plan within your study hours</h2>
+      <p>Both paths reserve 24 hours for targeted preparation, 36 for the twelve checkpoints and 12 for feedback and remediation. These 72 hours are already in the programme budget.</p>
+      <p>Use net project and lab study for new learning. A checkpoint can come before the related project. Check the proposed independent activities in each syllabus.</p>
+      <p class="timing-alert">The CP08 target on Path A and the CP09 target on Path B fall in full audit weeks. Exact arrangements need owner review. Keep peer audit time protected.</p>
+      <a class="text-link" href="/journey/#budget">See both path budgets <Icon name="arrow" size={16}/></a>
+    </section>
+    <p class="fine learn-foot">Relative targets only. Cohort dates, permitted tools, thresholds and reassessment arrangements are pending. Practice is ungraded. Individual competency records are unavailable.</p>
+  </div>
+</Frame>

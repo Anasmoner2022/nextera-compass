@@ -1,0 +1,401 @@
+{
+  "projectId": "P07A",
+  "revision": 1,
+  "status": "Draft",
+  "outcomes": [
+    "Trace a TCP chat session from connection to cleanup, including what another client sees when a participant joins, writes and leaves.",
+    "Show how a stream becomes complete messages even when reads split a line or combine several lines.",
+    "Compare independent mutex and channel experiments, justify your team’s coordination choice and account for the cost of a broadcast.",
+    "Use terminal observations, failure tests and the race detector to diagnose a session that stalls or disappears."
+  ],
+  "prior": {
+    "question": "Can you identify the two endpoints of a TCP connection, handle a partial Go read and use a map to look up a client ID?",
+    "practice": "Sketch a local client and server with their ports. Reuse a small Go reader to consume a short text in chunks. Record the bytes and errors separately and find the sender in a sample map."
+  },
+  "defense": {
+    "question": "Can you trace a disconnect through a teammate’s code, predict its effect on the remaining clients and independently change a failure test?",
+    "practice": "Swap roles with a teammate. Pick a point where a write can fail, predict how ownership and cleanup change, then reproduce the case in a fresh local session. Explain the result without relying on the original author."
+  },
+  "days": [
+    "Check the applicable subject, package rules and connection limit. Observe a loopback listener, a connection and a close in a terminal.",
+    "Try a line split across reads and two lines arriving together. Write down the contract for a complete frame, an empty line and a partial final frame.",
+    "Follow one client through naming and its first timestamped message. Compare the transcript against the subject.",
+    "Add a second participant to the trace. Mark the owners of membership and history and identify where a read or write could block.",
+    "Run the mutex and channel experiments separately. Use the results to justify a coordination strategy for your team.",
+    "Exercise joining, history and leaving with overlapping clients. Trace recipient selection and count the work for one broadcast.",
+    "Interrupt clients at different stages. Check socket cleanup, repeat the multi-client tests with the race detector and investigate each discrepancy.",
+    "Repeat a failure from a teammate’s area. Collect before-and-after diagnostics and rehearse an independent explanation and modification."
+  ],
+  "topics": [
+    {
+      "id": "NW-06",
+      "title": "TCP sockets and client sessions",
+      "depth": "L3",
+      "summary": "Follow each client from a listening address to an independent connection and a clean departure.",
+      "details": [
+        "A listener accepts new connections. Each accepted connection has its own peer endpoint and lifetime. One client can leave while the listener and other sessions continue.",
+        "Track when a name becomes active, which history a newcomer sees, how a message is timestamped and who receives join and leave notices. Check those decisions against the applicable subject.",
+        "Keep connection limits and allowed packages tied to the subject revision. Mark any campus differences for review before treating them as requirements."
+      ],
+      "evidence": "Capture a transcript with two overlapping clients, a late arrival and a departure. Label the peer endpoints and compare each view with the subject.",
+      "question": "Can you trace a new arrival’s history and show why another client can still send after a disconnect?",
+      "practice": "Draw separate timelines for the listener and two connections. Close only one client, send from the other and mark each observable session transition.",
+      "resources": [
+        "tcp-listener"
+      ],
+      "related": [
+        "NW-02",
+        "NW-08",
+        "PG-08",
+        "PS-03"
+      ]
+    },
+    {
+      "id": "NW-07",
+      "title": "Buffers and message boundaries",
+      "depth": "L3",
+      "summary": "Recover complete messages from an ordered stream of bytes.",
+      "details": [
+        "TCP preserves byte order. A single read may return a fragment, several messages or a mixture. A delimiter marks a frame boundary in the application protocol.",
+        "A buffered reader can return bytes and an error together. Distinguish an empty complete line, malformed input and an unfinished line at end of stream. Explain your handling of each using the subject."
+      ],
+      "evidence": "Feed equivalent text in different chunk sizes and compare the resulting messages. Add one malformed input and an interrupted final frame.",
+      "question": "Can you predict which messages are complete after each read and explain the fate of any remaining bytes?",
+      "practice": "Write two short lines on cards, cut the first in half and group its second half with the next line. Trace the unread bytes after each delivery. Repeat without the last delimiter.",
+      "resources": [
+        "line-framing"
+      ],
+      "related": [
+        "PG-09",
+        "TD-05"
+      ]
+    },
+    {
+      "id": "OS-02",
+      "title": "Processes, threads and goroutines",
+      "depth": "L2 scheduling · L3 observation",
+      "summary": "Explain how one server process can make progress on multiple sessions.",
+      "details": [
+        "The operating system schedules threads within a process. The Go runtime schedules goroutines onto threads. A count of connected clients alone tells you neither the thread count nor the goroutine count.",
+        "Concurrent operations can overlap while taking turns on one processor. Parallel execution means work runs at the same instant. A goroutine waiting for input can be blocked while others progress."
+      ],
+      "evidence": "Match the server to a running process. Show a silent connected client alongside an active one and explain what the observation tells you about scheduling.",
+      "question": "Can you explain how two clients can make progress on one CPU and identify which operation is waiting?",
+      "practice": "Sketch a one-CPU timeline. Pause the first client before its delimiter, send a complete line from the second and compare your prediction with the trace.",
+      "resources": [
+        "go-scheduling"
+      ],
+      "related": [
+        "OS-07",
+        "NW-08"
+      ]
+    },
+    {
+      "id": "OS-08",
+      "title": "Shared state, mutexes and channels",
+      "depth": "L3",
+      "summary": "Practise both coordination mechanisms independently before defending your project design.",
+      "details": [
+        "A mutex protects a critical section when every relevant access follows the same locking rule. Identify the state that must change together and what could wait while a lock is held.",
+        "A channel coordinates sends and receives. Explain who owns mutable data after a handoff, when either side can block and how participants finish.",
+        "NextEra requires practical experience with both mechanisms on Path A. Choose a coordination strategy for the project within the applicable subject and justify its trade-offs."
+      ],
+      "evidence": "Keep two small runnable experiments with the same expected result. Explain how each prevents lost updates and how all workers stop.",
+      "question": "Can you demonstrate both experiments and explain which operations protect membership and history in your team’s design?",
+      "practice": "Use the independent lab below. If either version stalls, draw arrows from waiting workers to the operation that would let them continue.",
+      "resources": [
+        "go-mutex",
+        "go-channels"
+      ],
+      "related": [
+        "OS-06",
+        "SA-05"
+      ]
+    },
+    {
+      "id": "AL-12",
+      "title": "Client indexing and broadcast cost",
+      "depth": "L3 ID lookup and FIFO · L4 broadcast cost",
+      "summary": "Account for the work and storage needed to deliver a message.",
+      "details": [
+        "Looking up one ID in a map and reaching every intended recipient are different operations. Identify the recipients your design visits for one message and the bytes it attempts to send.",
+        "Implement a simple first-in, first-out queue in isolation. Trace what happens to pending items when arrivals outpace consumption. A queue is a practice exercise here, with no prescribed server architecture.",
+        "Separate the work of visiting recipients from the time spent waiting on a slow reader. Account for retained history and any pending copies in your own implementation."
+      ],
+      "evidence": "Demonstrate FIFO order and an ID lookup, then compare attempted writes, bytes and waiting points for two different audience sizes.",
+      "question": "Can you justify how the cost of one broadcast changes as recipients increase and show what can accumulate behind a slow client?",
+      "practice": "Give four sample clients distinct IDs. Queue three messages, remove one and add a fourth. Trace the next delivery, then repeat with half as many recipients.",
+      "resources": [
+        "client-map",
+        "fifo-queue"
+      ],
+      "related": [
+        "DS-02",
+        "DS-04",
+        "AL-01",
+        "OS-07"
+      ]
+    },
+    {
+      "id": "NW-10",
+      "title": "Socket diagnostics and cleanup",
+      "depth": "L2 descriptors and blocking · L3 diagnostics",
+      "summary": "Connect terminal evidence to the server resources that should survive a disconnect.",
+      "details": [
+        "On Unix a process uses file descriptors to access resources such as sockets. Locate the process, bound port and listening socket, then identify the connections that appear as clients join.",
+        "Trace who closes each connection, removes its client entry and lets waiting work finish after a read or write fails. A TCP state can outlive an application’s open descriptor."
+      ],
+      "evidence": "Record process, port, socket states and open descriptors before, during and after repeated local connections. Reconcile the observations with the session list.",
+      "question": "Can you distinguish a surviving listener from a leaked connection and show where a blocked operation can finish?",
+      "practice": "On Linux, compare ss output for listening and established sockets. Inspect your own server’s descriptors under /proc/<pid>/fd where available. Repeat after a client leaves.",
+      "resources": [
+        "socket-states"
+      ],
+      "related": [
+        "OS-07",
+        "OS-04",
+        "NW-08",
+        "PG-08"
+      ]
+    },
+    {
+      "id": "TD-07",
+      "title": "Concurrent failures and race testing",
+      "depth": "L3",
+      "summary": "Test what each participant observes under overlapping events and early exits.",
+      "details": [
+        "A data race involves conflicting, unsynchronized memory access. A logical error such as a duplicate leave notice can occur even when every shared access is synchronized.",
+        "Run the Go race detector on multi-client tests that exercise overlapping sends, joins and disconnects. A clean run covers only the executions observed. Check transcripts and cleanup separately."
+      ],
+      "evidence": "Save a repeatable concurrent test, its race-detector result and the expected versus observed behavior for a client that drops mid-message.",
+      "question": "Can you reproduce an overlapping send and disconnect, interpret the detector result and independently check the remaining client’s transcript?",
+      "practice": "Arrange for one local client to leave as a second sends. Run the test repeatedly with go test -race on a supported environment. Check for lost messages, duplicate notices and stuck work.",
+      "resources": [
+        "go-race"
+      ],
+      "related": [
+        "TD-02",
+        "TD-05",
+        "OS-06"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "id": "tcp-listener",
+      "title": "net",
+      "publisher": "Go",
+      "section": "Listener · Accept, Close and Addr",
+      "url": "https://pkg.go.dev/net#Listener",
+      "priority": "Essential",
+      "why": "Identify the lifetime of a listener and the separate connection returned by Accept.",
+      "level": "L3",
+      "format": "Reference",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Label the listener and accepted connections in a two-client trace."
+    },
+    {
+      "id": "line-framing",
+      "title": "bufio",
+      "publisher": "Go",
+      "section": "Reader.ReadString · delimiter and error behavior",
+      "url": "https://pkg.go.dev/bufio#Reader.ReadString",
+      "priority": "Essential",
+      "why": "Use this reader as an example of the contract between returned bytes, delimiters and errors.",
+      "level": "L3",
+      "format": "Reference",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Predict the data and error for a complete line and a line cut short by EOF."
+    },
+    {
+      "id": "go-scheduling",
+      "title": "Frequently Asked Questions",
+      "publisher": "Go",
+      "section": "Why goroutines instead of threads?",
+      "url": "https://go.dev/doc/faq#goroutines",
+      "priority": "Essential",
+      "why": "Relate Go’s concurrency model to the operating system threads visible in a process.",
+      "level": "L2",
+      "format": "Guide",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Explain why observing a thread count cannot establish how many sessions are active."
+    },
+    {
+      "id": "go-mutex",
+      "title": "sync",
+      "publisher": "Go",
+      "section": "Mutex · Lock and Unlock",
+      "url": "https://pkg.go.dev/sync#Mutex",
+      "priority": "Essential",
+      "why": "Determine what a lock protects and where a competing worker can wait.",
+      "level": "L3",
+      "format": "Reference",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Mark the critical section and explain the final result of the mutex experiment."
+    },
+    {
+      "id": "go-channels",
+      "title": "Effective Go",
+      "publisher": "Go",
+      "section": "Concurrency · Channels",
+      "url": "https://go.dev/doc/effective_go#channels",
+      "priority": "Essential",
+      "why": "Compare blocking behavior for buffered and unbuffered communication.",
+      "level": "L3",
+      "format": "Guide",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Draw the sends and receives in the channel experiment and identify a possible wait."
+    },
+    {
+      "id": "client-map",
+      "title": "Go maps in action",
+      "publisher": "Go",
+      "section": "Working with maps and Concurrency",
+      "url": "https://go.dev/blog/maps#working-with-maps",
+      "priority": "Essential",
+      "why": "Review presence checks, deletion and the precautions needed when updates overlap reads.",
+      "level": "L3",
+      "format": "Guide",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Show a lookup before and after removal and explain who can safely update the index."
+    },
+    {
+      "id": "fifo-queue",
+      "title": "Dictionary of Algorithms and Data Structures",
+      "publisher": "NIST",
+      "section": "queue · Definition and Formal Definition",
+      "url": "https://xlinux.nist.gov/dads/HTML/queue.html",
+      "priority": "Essential",
+      "why": "Distinguish the insertion end from the removal end in a FIFO queue.",
+      "level": "L3",
+      "format": "Reference",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Trace the front element through interleaved additions and removals."
+    },
+    {
+      "id": "socket-states",
+      "title": "ss(8)",
+      "publisher": "iproute2 via man7.org",
+      "section": "OPTIONS · listening, all, numeric, processes and TCP",
+      "url": "https://man7.org/linux/man-pages/man8/ss.8.html#OPTIONS",
+      "priority": "Essential",
+      "why": "Use Linux socket observations to distinguish the listening port from active peer connections.",
+      "level": "L3",
+      "format": "Reference",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Compare a local socket listing before and after a client leaves. Identify the server process where permissions allow."
+    },
+    {
+      "id": "go-race",
+      "title": "Data Race Detector",
+      "publisher": "Go",
+      "section": "Usage, Report Format and How To Use",
+      "url": "https://go.dev/doc/articles/race_detector#Usage",
+      "priority": "Essential",
+      "why": "Read conflicting access traces and understand why the workload determines which races can surface.",
+      "level": "L3",
+      "format": "Guide",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Record the command, exercised workload and result. Name a logical error that needs a separate assertion."
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "CP05",
+      "week": 10,
+      "title": "FIFO and concurrent execution",
+      "topics": [
+        "AL-12",
+        "OS-02"
+      ],
+      "summary": "The common syllabus includes simple queue and stack implementation, processes, threads, goroutines and concurrency versus parallelism.",
+      "practice": "Trace the same arrival sequence through a queue and a stack. Explain how two workers could take turns on one processor."
+    },
+    {
+      "id": "CP06",
+      "week": 12,
+      "title": "Resource lifetime and waiting",
+      "topics": [
+        "NW-10",
+        "AL-12"
+      ],
+      "summary": "Review descriptors, blocking I/O, cleanup and the actual time and space used by an operation.",
+      "practice": "On a short file-reading trace, mark the acquired resource, each possible wait and the exit paths that release it."
+    },
+    {
+      "id": "CP07",
+      "week": 14,
+      "title": "Shared-state reasoning",
+      "topics": [
+        "OS-08",
+        "TD-07"
+      ],
+      "summary": "Explain shared access and synchronization. Hands-on practice with both mechanisms belongs to Path A.",
+      "practice": "Trace two updates of the same counter. Identify where interleaving could lose an update and explain how coordination changes the trace."
+    }
+  ],
+  "pitfalls": [
+    {
+      "title": "Using read count as message count",
+      "detail": "Send identical text with different chunk boundaries. Compare completed messages and any bytes still buffered."
+    },
+    {
+      "title": "Waiting on a client while holding shared state",
+      "detail": "Pause a reader during a broadcast. Trace which other sessions need the same resource before they can progress."
+    },
+    {
+      "title": "Treating a clean race report as a behavior test",
+      "detail": "Check that every expected event appears exactly as required, including when a connection ends unexpectedly."
+    }
+  ],
+  "ai": [
+    "Describe a synthetic sequence of joins, writes and exits. Ask for competing explanations for a stall and identify what terminal observation would distinguish them.",
+    "Challenge any suggested lock or channel change with a slow reader and a simultaneous departure. Verify who owns the data and who can unblock each wait.",
+    "Check package restrictions, reproduce the race test and inspect actual client transcripts. Explain and modify any adopted change independently."
+  ],
+  "recommended": [
+    "After both experiments work, compare an advanced coordination pattern with your current design under a slow reader. Document the added complexity and the failure it addresses."
+  ],
+  "exclusions": [
+    "A prescribed coordination architecture or a requirement to use both mechanisms in the submitted server unless the applicable subject specifies it",
+    "Path B optimization and Unix listing projects",
+    "JavaScript, browser chat interfaces and deployment"
+  ],
+  "lab": {
+    "title": "One tally, two coordination experiments",
+    "intro": "Use a local counter outside the chat project. Give each worker a fixed number of tickets and predict the total before running either version.",
+    "steps": [
+      "Run an independent mutex experiment. Mark which reads and writes share the lock and how you know every worker has finished.",
+      "Repeat with channels in a separate experiment. Explain where updates arrive, who owns the tally and how completion is signaled.",
+      "Vary the worker count and pause a participant. Compare the totals, waiting behavior and race-detector output for both runs."
+    ],
+    "evidence": "Keep both small experiments, the expected and observed totals, and a diagram of one possible wait in each. Justify the choice you would carry into a chat session."
+  }
+}

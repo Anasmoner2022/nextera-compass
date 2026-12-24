@@ -1,0 +1,390 @@
+{
+  "projectId": "P02",
+  "revision": 1,
+  "status": "Draft",
+  "outcomes": [
+    "Explain how one character maps to several rows of a glyph.",
+    "Choose an index, defend the trade-offs and explain a hash collision.",
+    "Render multiple lines with exact spacing and diagnose malformed data.",
+    "Reuse the renderer without a terminal and independently change a teammate’s part of the pipeline."
+  ],
+  "prior": {
+    "question": "Can you show P01 evidence of reading a file, distinguishing bytes from runes and testing a text transformation that can fail?",
+    "practice": "Reopen a P01 test. Compare a missing file with an empty file and trace the byte offsets of a mixed string. Revisit the relevant P01 topic if the results surprise you."
+  },
+  "defense": {
+    "question": "Can you trace the entire journey from banner data to output, change a part you did not originally own and prove the rendering boundary still works?",
+    "practice": "Swap responsibilities with a teammate. Ask them to provide an unseen fixture, predict its result and make an independent change to validation or rendering. Run a test that never touches the terminal."
+  },
+  "days": [
+    "Inspect the assigned banner and subject. Label the separators, glyph boundaries and meaningful spaces in a tiny sample.",
+    "Represent a glyph and check its shape. Explain how a damaged banner should be distinguished from an unsupported input character.",
+    "Use a Go map and compare it with an indexed structure. Trace lookups for a present key, an absent key and a valid blank glyph.",
+    "Predict exact rows for a short example. Check repeated spaces, empty lines, trailing newlines and other boundary cases from the subject.",
+    "Separate loading, rendering and output. Test the same rendering operation from a second caller without the command line.",
+    "Compare regression results with hand-drawn expectations. Exchange roles and independently change a part of the pipeline before peer review."
+  ],
+  "topics": [
+    {
+      "id": "PG-03",
+      "title": "Read a banner without losing spaces",
+      "depth": "L3",
+      "summary": "Identify what each byte or line means before choosing how to split the file.",
+      "details": [
+        "A glyph is the visual pattern for a character. Mark which lines separate glyphs and which spaces belong to the pattern. Check the actual banner for its row conventions.",
+        "Trace how the accepted input characters correspond to the glyphs in this file. Distinguish text encoding, the accepted alphabet and the file’s physical layout.",
+        "A missing row can shift every following glyph. Detect malformed structure before using row positions. Keep banner faults distinct from invalid input."
+      ],
+      "evidence": "Annotate one glyph in a small valid fixture. Remove a row in a disposable copy and show where the damaged structure is detected.",
+      "question": "Can you identify a structural separator and a meaningful blank row, then demonstrate that parsing preserves the difference?",
+      "practice": "Sketch two tiny pictures on lined paper. Put a blank line between them and spaces inside one picture. Predict the result of splitting by lines and compare it with splitting into words.",
+      "resources": [
+        "go-split",
+        "go-fields"
+      ],
+      "related": [
+        "DS-01",
+        "PG-07",
+        "PG-08"
+      ]
+    },
+    {
+      "id": "PG-05",
+      "title": "Model a glyph and its behavior",
+      "depth": "L3 structs and methods · L2 interfaces",
+      "summary": "Represent related values together and use a method to express an operation on that data.",
+      "details": [
+        "Choose what belongs together in a struct and explain what a method on that type needs to know. Check which data a method can change.",
+        "A library interface describes a set of methods. Identify a type you use through a library contract, such as an error returned by a file operation. Explain which behavior the caller can rely on."
+      ],
+      "evidence": "Show a struct and method in use on a small fixture, then trace a value through an existing library interface.",
+      "question": "Can you justify which data belongs on a type and explain the method a caller can use through an existing interface?",
+      "practice": "Model a two-line shelf label with a method that reports its height. Compare a complete and incomplete label. Inspect how a failed file read communicates an error to its caller.",
+      "resources": [
+        "go-methods",
+        "go-contract"
+      ],
+      "related": [
+        "PG-04",
+        "SA-02"
+      ]
+    },
+    {
+      "id": "DS-02",
+      "title": "Look up glyphs and explain hashing",
+      "depth": "L3 maps · L2 hashing",
+      "summary": "Use a Go map and compare its behavior with an array or slice indexed by position.",
+      "details": [
+        "A missing Go map key returns the value type’s zero value. Check presence when an empty value could also be valid. Input order and map iteration order are separate concerns.",
+        "In a simple bucket model a hash helps choose a bucket. Distinct keys can collide and still need separate values. The load factor compares the number of stored entries with the number of buckets. This model illustrates hashing without assuming Go’s internal layout.",
+        "Compare compact, contiguous keys with sparse keys. Explain the space taken by unused positions, bounds checks, missing keys and lookup work for each choice."
+      ],
+      "evidence": "Demonstrate a present key, a missing key and a present empty value. Draw two colliding keys, compute a sample load factor and justify your choice of index.",
+      "question": "Can you demonstrate a Go map lookup, explain why two colliding keys remain distinct and identify when a slice might be simpler?",
+      "practice": "Assign seat labels to four imaginary buckets. Put six labels into the buckets, including a collision. Explain how a lookup can still identify one seat. Compare with numbering every seat consecutively.",
+      "resources": [
+        "go-map",
+        "hash-model"
+      ],
+      "related": [
+        "DS-01",
+        "DS-09",
+        "DM-02"
+      ]
+    },
+    {
+      "id": "SA-01",
+      "title": "Preserve rows across multiple lines",
+      "depth": "L3",
+      "summary": "Keep input order, glyph rows and output line boundaries visible as separate decisions.",
+      "details": [
+        "Draw expected output before coding. Follow one input character across all of its output rows. Distinguish an empty input line from a line containing spaces.",
+        "Check how the current subject denotes a line break. A literal backslash followed by a letter and an actual newline are different sequences of bytes.",
+        "Track where separators enter the result and where output is written. Inspect leading and trailing whitespace using a representation that makes it visible."
+      ],
+      "evidence": "Compare a hand-drawn result with the complete rendered text, including a repeated character, a space and successive line breaks.",
+      "question": "Can you locate the first differing row or byte when a render looks correct on screen but fails an exact comparison?",
+      "practice": "Use a tiny two-row pattern on paper. Add a repeated symbol, then an empty line. Mark spaces with dots on the drawing only. Compare the predicted rows to a quoted text fixture.",
+      "resources": [
+        "go-join",
+        "go-rows"
+      ],
+      "related": [
+        "PG-03",
+        "DS-01",
+        "TD-04"
+      ]
+    },
+    {
+      "id": "SA-02",
+      "title": "Separate loading, rendering and output",
+      "depth": "L3",
+      "summary": "Give the renderer a boundary that another caller can reuse without taking over the process.",
+      "details": [
+        "List the information each stage receives, produces and can fail to produce. Decide which stage should know about files, command-line arguments and terminal output.",
+        "A future caller may need a result and a failure reason to decide how to respond. Check what happens if a helper prints directly, exits the program or depends on a previous run.",
+        "Test the renderer twice with different inputs. Check that both calls can use the same valid banner data without affecting each other."
+      ],
+      "evidence": "Show the same rendering operation used by the CLI and a test with in-memory data. Demonstrate that the caller can handle a failure.",
+      "question": "Can a second caller use your renderer without reading a file, capturing terminal output or handling a forced exit?",
+      "practice": "Sketch a score formatter for a terminal and a printed report. Mark which decisions both callers share, then test what each caller can do with invalid data.",
+      "resources": [
+        "go-results"
+      ],
+      "related": [
+        "SA-01",
+        "PG-02",
+        "PG-07"
+      ]
+    },
+    {
+      "id": "TD-01",
+      "title": "Test the entire rendering pipeline",
+      "depth": "L3",
+      "summary": "Give each stage a small counterexample and include at least one complete run.",
+      "details": [
+        "Use independent expected strings for known glyphs. Include empty input, whitespace, mixed lines and a character outside the supported set. Check the current subject for expected behavior.",
+        "Damage a test copy of the banner and isolate the stage that notices. Compare this result to the failure when a file cannot be read.",
+        "Swap responsibilities. Reproduce a defect in a teammate’s area and use the smallest failing example to explain and check your change."
+      ],
+      "evidence": "Show a passing fixture, an intentionally malformed one and a regression test that catches a whitespace change. Explain the complete run independently.",
+      "question": "Can you distinguish a malformed banner, an unsupported character and an output formatting defect by running separate tests?",
+      "practice": "Change one space in a disposable expected string and remove one row in a separate test banner. Predict which tests should fail and why. Restore both fixtures and rerun.",
+      "resources": [
+        "go-test"
+      ],
+      "related": [
+        "TD-04",
+        "PE-02",
+        "PE-04"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "id": "go-split",
+      "title": "strings",
+      "publisher": "Go",
+      "section": "Split · separators and empty strings",
+      "url": "https://pkg.go.dev/strings#Split",
+      "priority": "Essential",
+      "why": "Identify the information a separator-based split preserves.",
+      "level": "L3",
+      "format": "Reference",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Predict how many pieces a trailing separator adds."
+    },
+    {
+      "id": "go-fields",
+      "title": "strings",
+      "publisher": "Go",
+      "section": "Fields · behavior on runs of whitespace",
+      "url": "https://pkg.go.dev/strings#Fields",
+      "priority": "Recommended",
+      "why": "Check a tempting choice against the spacing a glyph needs.",
+      "level": "L3",
+      "format": "Reference",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Show two distinct patterns that collapse to the same fields."
+    },
+    {
+      "id": "go-methods",
+      "title": "Effective Go",
+      "publisher": "Go",
+      "section": "Methods · opening example and Pointers vs. Values",
+      "url": "https://go.dev/doc/effective_go#methods",
+      "priority": "Essential",
+      "why": "Relate the receiver of a method to the data the operation uses.",
+      "level": "L3",
+      "format": "Reference",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Show a method call and explain whether the receiver’s data changes."
+    },
+    {
+      "id": "go-contract",
+      "title": "Effective Go",
+      "publisher": "Go",
+      "section": "Interfaces and other types · Interfaces",
+      "url": "https://go.dev/doc/effective_go#interfaces",
+      "priority": "Essential",
+      "why": "Recognize behavior shared through a small existing interface.",
+      "level": "L2 and library use",
+      "format": "Reference",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Name one library interface you used and describe what a caller knows about its methods."
+    },
+    {
+      "id": "go-map",
+      "title": "Go maps in action",
+      "publisher": "Go",
+      "section": "Working with maps and Iteration order",
+      "url": "https://go.dev/blog/maps#working-with-maps",
+      "priority": "Essential",
+      "why": "Separate key presence from the zero value and identify what iteration guarantees.",
+      "level": "L3",
+      "format": "Article",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Test a missing key and a stored zero value. Explain why input order matters."
+    },
+    {
+      "id": "hash-model",
+      "title": "Open Data Structures",
+      "publisher": "Pat Morin",
+      "section": "§5.1 ChainedHashTable: Hashing with Chaining · opening model and Figure 5.1 only",
+      "url": "https://opendatastructures.org/ods-java/5_1_ChainedHashTable_Hashin.html",
+      "priority": "Essential",
+      "why": "Use a small visual model to reason about collisions and entries per bucket. Skip the implementation.",
+      "level": "L2",
+      "format": "Book chapter",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Point out a collision in the figure and calculate the load factor from the entries and buckets."
+    },
+    {
+      "id": "go-join",
+      "title": "strings",
+      "publisher": "Go",
+      "section": "Join · separator placement and example",
+      "url": "https://pkg.go.dev/strings#Join",
+      "priority": "Essential",
+      "why": "Check how separators between elements differ from a final trailing separator.",
+      "level": "L3",
+      "format": "Reference",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Compare joining one empty string, two empty strings and two visible strings."
+    },
+    {
+      "id": "go-rows",
+      "title": "Effective Go",
+      "publisher": "Go",
+      "section": "Data · Two-dimensional slices",
+      "url": "https://go.dev/doc/effective_go#two_dimensional_slices",
+      "priority": "Recommended",
+      "why": "Compare ways of representing rows and their lengths.",
+      "level": "L3 · represent rows",
+      "format": "Reference",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Draw which elements form a row and show how a short row could cause a bad index."
+    },
+    {
+      "id": "go-results",
+      "title": "Effective Go",
+      "publisher": "Go",
+      "section": "Functions · Multiple return values",
+      "url": "https://go.dev/doc/effective_go#multiple-returns",
+      "priority": "Essential",
+      "why": "Design a reusable operation whose caller can handle a failure.",
+      "level": "L3",
+      "format": "Reference",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Show how a second caller can distinguish a valid empty result from a failure."
+    },
+    {
+      "id": "go-test",
+      "title": "Add a test",
+      "publisher": "Go",
+      "section": "Both test functions and the failing test run",
+      "url": "https://go.dev/doc/tutorial/add-a-test",
+      "priority": "Essential",
+      "why": "Use focused tests to distinguish a valid result from an input error.",
+      "level": "L3",
+      "format": "Tutorial",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Show a test that detects a single missing space and one that checks malformed input."
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "CP02",
+      "week": 4,
+      "title": "Representation and copies",
+      "topics": [
+        "PG-03",
+        "PG-05"
+      ],
+      "summary": "Connect row storage and character lookup to slice boundaries, shared storage and byte versus rune positions.",
+      "practice": "Predict the effect of editing one row through another slice. Repeat after copying the row independently."
+    },
+    {
+      "id": "CP03",
+      "week": 6,
+      "title": "Maps, hashing and indexing",
+      "topics": [
+        "DS-02"
+      ],
+      "summary": "Revisit key lookup, collisions, load factor and structure selection with a different kind of data.",
+      "practice": "Count visits by station ID and explain how sparse IDs affect the choice between a map and an indexed slice."
+    }
+  ],
+  "pitfalls": [
+    {
+      "title": "Treating blank rows as missing data",
+      "detail": "Compare what the banner specifies for a blank character with what the parser returns for an absent key."
+    },
+    {
+      "title": "Drawing in map iteration order",
+      "detail": "Trace a repeated input symbol. Identify where the input sequence should determine order and repetition."
+    },
+    {
+      "title": "Checking a screenshot alone",
+      "detail": "Compare quoted text and lengths. A terminal can make a trailing space or final blank line hard to see."
+    },
+    {
+      "title": "A helper that exits on failure",
+      "detail": "Test invalid input through a second caller and check whether it gets a chance to decide what to do."
+    }
+  ],
+  "ai": [
+    "Give AI only a tiny invented banner and your expected rows. Ask it to challenge one assumption about spaces or boundaries.",
+    "Verify any suggested map behavior against Go documentation. Reject assumptions about iteration order or a particular hash table layout.",
+    "Trace one mismatch by hand, then change a part outside your original role and defend your test without relying on generated explanations."
+  ],
+  "recommended": [
+    "Explore a small hash table implementation only after you can explain lookup, collisions and load factor.",
+    "Compare two row representations on the same malformed fixture."
+  ],
+  "exclusions": [
+    "Required hash table implementation or a custom interface",
+    "A prescribed package structure or elaborate abstraction hierarchy",
+    "Elective ASCII Art extensions and web server implementation"
+  ],
+  "lab": {
+    "title": "Draw a rhythm from percussion cards",
+    "intro": "Invent two percussion sounds, each with a two-row pattern, and a silent beat represented by spaces. Keep the exercise independent of the assigned banner.",
+    "steps": [
+      "Sketch two short measures with a repeated sound and a silent beat. Mark the expected row boundaries by hand.",
+      "Use a Go map for the sound cards. Compare a silent beat with an unknown sound and a card missing its second row.",
+      "Pass the result to two different callers. Swap one card’s pattern and show that the input sequence still controls the order."
+    ],
+    "evidence": "Show the sketch, the exact text comparison and two distinct failures. Defend the map choice and change one card independently."
+  }
+}

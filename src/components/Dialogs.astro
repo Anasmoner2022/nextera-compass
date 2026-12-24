@@ -1,0 +1,88 @@
+---
+import Icon from './Icon.astro';
+import { guides } from '../lib/guide';
+import { sections } from '../lib/sections';
+import { projects, paths } from '../lib/inventory';
+
+import { catalog } from '../lib/catalog';
+import { knowledge, groupURL, cpURL } from '../lib/knowledge';
+import { checkpoints } from '../lib/checkpoints';
+import { roles,extensions,careerURL } from '../lib/career';
+interface Props { career:boolean; guideId?: string; learning: boolean }
+const { guideId, learning, career } = Astro.props;
+const guide = guideId && guides[guideId];
+const reading = !!guide;
+const item = catalog.find(p=>p.id===guideId);
+const entries = career ? [
+  ...roles.map(r=>({id:careerURL(r.slug),title:r.title,category:r.kind,keywords:r.pitch+' '+r.gap})),
+  ...extensions.map(e=>({id:careerURL(e.id),title:e.title,category:e.id+' · Optional',keywords:e.outcome})),
+  {id:'/career/options/',title:'Compare optional work',category:'Private planning',keywords:'electives spare time decline'},
+  {id:'/career/#portfolio',title:'Portfolio evidence',category:'Checklist',keywords:'case study interview'},
+] : learning ? [
+  ...checkpoints.map(cp=>({id:cpURL(cp.id),title:cp.title,category:cp.id+' · Week '+cp.week,keywords:cp.scope})),
+  ...knowledge.map(g=>({id:groupURL(g.id),title:g.title,category:g.id+' · '+g.domain.name,keywords:g.keywords})),
+] : guide && item ? [
+  { id: 'overview', title:item.title, category:item.id+' · Project', keywords:[item.summary,...item.keywords].join(' ') },
+  { id: 'before', title: 'Before you start', category: 'Prerequisites', keywords:item.prerequisite },
+  ...guide.topics.map(t => ({ id: t.id, title: t.title, category: t.id + ' · Knowledge', keywords: [t.summary, ...t.details, ...t.related].join(' ') })),
+  ...sections.slice(1).map(s => ({ id: s.id, title: s.title, category: 'Section', keywords: s.id === 'next-step' && guideId === 'P03' ? 'P04 Stylize' : '' })),
+  ...guide.resources.map(r => ({ id: r.id, title: r.title + ' · ' + r.section, category: r.publisher + ' · Resource', keywords: r.why })),
+  ...guide.checkpoints.map(c => ({ id: c.id, title: c.id + ' · ' + c.title, category: 'Checkpoint', keywords: c.summary })),
+  { id: 'official', title: '01Edu subject and audit', category: 'Public sources', keywords: 'official requirements' },
+  { id: 'ai-guidance', title: 'Working with AI', category: 'Practice', keywords: 'artificial intelligence policy defense' },
+  { id: 'scope', title: 'Project scope', category: 'Knowledge', keywords: 'excluded out of scope JavaScript' },
+] : catalog.map(p => ({id:p.slug, title:p.title, category:p.id+' · '+p.status, keywords:[p.summary,p.language,...p.domains,...p.keywords].join(' ')}));
+const pathNames = (branch:'A'|'B') => paths[branch].slice(6,-2).map(id => projects.find(p => p.id === id)!.title).join(' → ');
+---
+<dialog id="search" aria-labelledby="search-title">
+  <div class="dialog-header"><h2 id="search-title">{career?'Search career':reading ? 'Search guide' : learning ? 'Search topics' : 'Search projects'}</h2><button data-close class="icon-button" aria-label="Close search"><Icon name="close" /></button></div>
+  <search>
+    <label class="search-box"><Icon name="search"/><input type="search" aria-label={career?'Find a role or extension':reading ? 'Search '+guideId : learning ? 'Find a group or checkpoint' : 'Find a project'} placeholder={career?'Try backend, PostgreSQL or CE-05':reading ? 'Search topics, resources or checkpoints' : learning ? 'Try BFS, DS-02 or CP08' : 'Try ASCII, Go or Forum'} autocomplete="off" /></label>
+    <p role="status" id="search-count">Search by title or topic.</p>
+    <div class="results">
+      {entries.map(e => <a href={reading ? '#'+e.id : learning||career ? e.id : '/projects/'+e.id+'/'} data-keywords={e.keywords}><span><small>{e.category}</small>{e.title}</span><Icon name="right" size={16}/></a>)}
+    </div>
+    <button class="button secondary" id="clear-search" hidden>Clear search</button>
+  </search>
+  {career?<a class="text-link" href="/career/">All career paths <Icon name="arrow" size={16}/></a>:<a class="text-link" href="/projects/">Browse all projects <Icon name="arrow" size={16}/></a>}
+</dialog>
+<dialog id="journey" aria-labelledby="journey-title">
+  <div class="dialog-header"><h2 id="journey-title">Your Phase 1 path</h2><button data-close class="icon-button" aria-label="Close path selection"><Icon name="close" /></button></div>
+  <p>Both paths share the first six projects. They split after Groupie Tracker and rejoin at the common readiness gate before Lem-in and Forum.</p>
+  <fieldset class="branches">
+    <legend>Choose a path <span>· Optional</span></legend>
+    {(['A','B'] as const).map(branch =>
+      <label>
+        <input type="radio" name="path" value={branch}/>
+        <span><strong>Path {branch}</strong> · {branch === 'A' ? 26 : 28} weeks<small>{pathNames(branch)}</small></span>
+      </label>)}
+    <label><input type="radio" name="path" value="" checked/><span>Decide later</span></label>
+  </fieldset>
+  <p class="fine">Planning targets only. Switching changes your suggested route. Your reports and guide answers stay intact. Portal access is unaffected.</p>
+  <p class="fine" data-storage-note></p>
+  <p class="fine" data-path-note hidden></p>
+  <div class="actions"><button class="button primary" data-close>Done</button><a class="text-link" href="/journey/">Open roadmap <Icon name="arrow" size={16}/></a></div>
+</dialog>
+<dialog id="storage" aria-labelledby="storage-title">
+  <div class="dialog-header"><h2 id="storage-title">Local progress</h2><button class="icon-button" data-close aria-label="Close local progress"><Icon name="close" /></button></div>
+  <p data-storage-note></p>
+  <p>Anyone using this browser profile may see your answers. They do not sync to the 01Edu Portal or count as academic records.</p>
+  <p class="fine" id="data-summary"></p>
+  <div class="actions"><button class="button secondary" id="export"><Icon name="download" size={17}/>Export JSON</button>
+  <button class="button secondary danger" id="reset">Reset local data</button></div>
+  <div id="confirm-reset" hidden>
+    <p>Delete all NextEra Compass data here, including your path, history, saved practice, optional preferences and guide answers? This cannot be undone.</p>
+    <div class="actions"><button class="button secondary" id="cancel-reset">Cancel</button>
+    <button class="button secondary danger" id="delete-data">Delete my data</button></div>
+  </div>
+  <p class="fine" role="status" id="data-result"></p>
+</dialog>
+<dialog id="help" aria-labelledby="about-title">
+  <div class="dialog-header"><h2 id="about-title">About this guide</h2><button class="icon-button" data-close aria-label="Close guide help"><Icon name="close" /></button></div>
+  <p>NextEra Compass is a study companion. Use the {reading ? <a href="#official">01Edu subject and audit</a> : 'campus subject and audit'} for official requirements and your portal for submissions.</p>
+  <h3>Group-level preview</h3>
+  <p>This draft uses competency groups. Individual outcomes and learning times still need review. No progress here certifies mastery, an audit or graduation.</p>
+  <h3>How to use it</h3>
+  {reading ? <p>Check <a href="#before">your starting point</a>, follow the <a href="#learning-path">learning path</a> or jump to a topic. Mark “Need practice” in your <a href="#self-check">self-check</a> to find a targeted exercise and reading.</p> : <p>Compare <a href="/journey/">both paths</a> or choose a current project from the <a href="/projects/">catalog</a>. Work, audit and practice reports are private and editable.</p>}
+  <button class="button secondary" data-open="storage">Manage local progress</button>
+</dialog>

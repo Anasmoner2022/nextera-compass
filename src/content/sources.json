@@ -1,0 +1,123 @@
+{
+  "P01": {
+    "subject": "https://raw.githubusercontent.com/01-edu/public/master/subjects/go-reloaded/README.md",
+    "audit": "https://raw.githubusercontent.com/01-edu/public/master/subjects/go-reloaded/audit/README.md",
+    "checked": "2026-12-23",
+    "branch": "master",
+    "access": "Public",
+    "campusRevision": null,
+    "requirements": "Use Go standard packages to transform an input file into an output file. Account for hexadecimal and binary conversions, case changes with counts, punctuation groups, quotes and articles.",
+    "review": "Check the command arguments and combinations of edits, including edits near boundaries.",
+    "conflict": "NextEra adds independent sequence practice, testing and an explanation of rule order. Confirm ambiguous inputs with your campus."
+  },
+  "P02": {
+    "subject": "https://raw.githubusercontent.com/01-edu/public/master/subjects/ascii-art/README.md",
+    "audit": "https://raw.githubusercontent.com/01-edu/public/master/subjects/ascii-art/audit/README.md",
+    "checked": "2026-12-23",
+    "branch": "master",
+    "access": "Public",
+    "campusRevision": null,
+    "requirements": "Render an argument using the supplied, unchanged banner files. Inspect eight rows per glyph and the blank separators.",
+    "review": "Check standard packages, output alignment, spaces and newline behavior.",
+    "conflict": "NextEra requires a map exercise, hashing explanation and reusable boundary even if your rendering strategy differs."
+  },
+  "P03": {
+    "subject": "https://raw.githubusercontent.com/01-edu/public/master/subjects/ascii-art-web/README.md",
+    "audit": "https://raw.githubusercontent.com/01-edu/public/master/subjects/ascii-art-web/audit/README.md",
+    "checked": "2026-12-23",
+    "branch": "master",
+    "access": "Public",
+    "campusRevision": null,
+    "requirements": "Use standard Go packages, HTML files in the root templates directory, GET / and POST /ascii-art. Offer the standard, shadow and thinkertoy banners.",
+    "review": "Check 200, 400, 404 and 500 responses. Document authors, usage, purpose and the algorithm in the README.",
+    "conflict": "NextEra adds network explanations, HTTP tests and browser diagnostics. Keep the renderer reusable."
+  },
+  "P04": {
+    "subject": "https://raw.githubusercontent.com/01-edu/public/master/subjects/ascii-art-web/stylize/README.md",
+    "audit": "https://raw.githubusercontent.com/01-edu/public/master/subjects/ascii-art-web/stylize/audit/README.md",
+    "checked": "2026-12-23",
+    "branch": "master",
+    "access": "Public",
+    "campusRevision": null,
+    "requirements": "Keep the web project working. Use CSS to make it consistent, readable and responsive, with feedback for interactions.",
+    "review": "Check resizing, readability, contrast and the underlying Go application.",
+    "conflict": "01Edu lists this as Optional. NextEra requires it on both paths, including Flexbox and a usability test with someone outside the team."
+  },
+  "P05": {
+    "subject": "https://raw.githubusercontent.com/01-edu/public/master/subjects/ascii-art-web/dockerize/README.md",
+    "audit": "https://raw.githubusercontent.com/01-edu/public/master/subjects/ascii-art-web/dockerize/audit/README.md",
+    "checked": "2026-12-23",
+    "branch": "master",
+    "access": "Public",
+    "campusRevision": null,
+    "requirements": "Containerize the existing Go application. Supply a Dockerfile and identify the resulting image and container. Apply Docker metadata and account for unused objects.",
+    "review": "Check the build, startup, application behavior and metadata such as labels.",
+    "conflict": "01Edu lists this as Optional. NextEra requires it on both paths. Test a bind mount and a volume separately. The web app need not use a volume."
+  },
+  "P06": {
+    "subject": "https://raw.githubusercontent.com/01-edu/public/master/subjects/groupie-tracker/README.md",
+    "audit": "https://raw.githubusercontent.com/01-edu/public/master/subjects/groupie-tracker/audit/README.md",
+    "checked": "2026-12-23",
+    "branch": "master",
+    "access": "Public",
+    "campusRevision": null,
+    "requirements": "Use the artists, locations, dates and relations API data in a Go web application. Provide a client action that causes a request to the server.",
+    "review": "Check data presentation, an event such as form submission, and errors in the Go server.",
+    "conflict": "Confirm which interaction the campus accepts. Use server-rendered forms without JavaScript. Escalate a conflicting requirement before publication. You must explain when caching and concurrency help, how data goes stale and how requests can share state. Implementing a cache, fetching concurrently and using Docker are recommended."
+  },
+  "P07A": {
+    "subject": "https://raw.githubusercontent.com/01-edu/public/master/subjects/net-cat/README.md",
+    "audit": "https://raw.githubusercontent.com/01-edu/public/master/subjects/net-cat/audit/README.md",
+    "checked": "2026-12-23",
+    "branch": "master",
+    "access": "Public",
+    "campusRevision": null,
+    "requirements": "Build a TCP chat with names, timestamps, history and join or leave notices. Use goroutines with channels or mutexes. Skip empty messages. The public version specifies up to ten connections and default port 8989.",
+    "review": "Check default and supplied ports, arguments, simultaneous clients, disconnects and the package list.",
+    "conflict": "Confirm the campus limit and allowed imports. NextEra requires separate mutex and channel experiments. Choose the coordination strategy for the chat."
+  },
+  "P07B": {
+    "subject": "https://raw.githubusercontent.com/01-edu/public/master/subjects/tetris-optimizer/README.md",
+    "audit": "https://raw.githubusercontent.com/01-edu/public/master/subjects/tetris-optimizer/audit/README.md",
+    "checked": "2026-12-23",
+    "branch": "master",
+    "access": "Public",
+    "campusRevision": null,
+    "requirements": "Read a single file, validate the pieces and find the smallest square. Label pieces with uppercase letters in input order. Report malformed input with ERROR.",
+    "review": "Compare valid and invalid fixtures, output and minimum square size. Check the standard package rule.",
+    "conflict": "NextEra adds independent restoration and pruning experiments and analysis of bounds. A formal proof is outside the minimum."
+  },
+  "P08B": {
+    "subject": "https://raw.githubusercontent.com/01-edu/public/master/subjects/my-ls-1/README.md",
+    "audit": "https://raw.githubusercontent.com/01-edu/public/master/subjects/my-ls-1/audit/README.md",
+    "checked": "2026-12-23",
+    "branch": "master",
+    "access": "Public",
+    "campusRevision": null,
+    "requirements": "Match the required Unix listing behavior and order for -l, -R, -a, -r and -t, including long format.",
+    "review": "Compare controlled listings and flag combinations with ls. The public audit excludes os/exec.",
+    "conflict": "The historical package guidance and public list differ on path/filepath. Leave it out pending campus confirmation. Run reference comparisons outside the submission."
+  },
+  "P09": {
+    "subject": "https://raw.githubusercontent.com/01-edu/public/master/subjects/lem-in/README.md",
+    "audit": "https://raw.githubusercontent.com/01-edu/public/master/subjects/lem-in/audit/README.md",
+    "checked": "2026-12-23",
+    "branch": "master",
+    "access": "Public",
+    "campusRevision": null,
+    "requirements": "Read a farm from a file and move all ants in as few turns as possible. Echo the input, then list moved ants per turn. Respect room capacity except at start and end. Use each tunnel at most once per turn.",
+    "review": "Check invalid farms, legal links, room conflicts and at most one move per ant per turn. Verify the standard package rules.",
+    "conflict": "NextEra requires both BFS and DFS demonstrations. The final routing algorithm remains your choice. Learn graphs during Lem-in."
+  },
+  "P10": {
+    "subject": "https://raw.githubusercontent.com/01-edu/public/master/subjects/forum/README.md",
+    "audit": "https://raw.githubusercontent.com/01-edu/public/master/subjects/forum/audit/README.md",
+    "checked": "2026-12-23",
+    "branch": "master",
+    "access": "Public",
+    "campusRevision": null,
+    "requirements": "Build a SQLite forum with Docker, registration, sessions, categorized posts, comments, likes and dislikes on posts and comments, category filters and personal created and liked posts. Check permitted packages. Frontend libraries and frameworks are prohibited.",
+    "review": "Check browser sessions and expiry, permissions, filtering, database behavior and container execution. The public version specifies one active session per user.",
+    "conflict": "Confirm the campus session rule. The public text advises a diagram and treats password protection as bonus work. NextEra requires an ERD and appropriate password hashing, plus security, rollback, query plan and persistence evidence."
+  }
+}

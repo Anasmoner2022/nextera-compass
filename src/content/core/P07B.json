@@ -1,0 +1,396 @@
+{
+  "projectId": "P07B",
+  "revision": 1,
+  "status": "Draft",
+  "outcomes": [
+    "Describe a piece by coordinates and explain how a disconnected set of occupied cells can pass a count check.",
+    "Trace a recursive search, restore a grid after a failed choice and explain why a discarded branch cannot contain a better answer.",
+    "Distinguish a valid packing from a smallest one using bounds, known results and counterexamples.",
+    "Measure the cost of your search and connect the results to branching, copying and memory use."
+  ],
+  "prior": {
+    "question": "Can you parse a small grid into rows, index a cell safely and trace a nested call back to its caller?",
+    "practice": "Reuse a short parsing exercise with an uneven final row. If return order is unclear, stack a card for each call and remove one per return before trying a search."
+  },
+  "defense": {
+    "question": "Can you explain a failed branch, justify the smallest size and independently modify one part of your solution without changing the expected results?",
+    "practice": "Pick a known-optimum fixture and predict what happens if you change the order of exploration. Make the change independently. Compare feasibility, size and work done, then explain any difference."
+  },
+  "days": [
+    "Read the input and output rules. Draw valid and invalid pieces, mark their coordinates and distinguish shape errors from file format errors.",
+    "Model occupancy on a small grid. Test connectivity, edge positions and overlap. Run the shallow and deep copy experiment.",
+    "Implement a small LIFO stack and trace a recursive choice on paper. Identify what the caller needs when control returns.",
+    "Explore a search tree with a failed first choice. Compare the grid before and after every return to a sibling branch.",
+    "State lower and upper bounds, examine a proposed pruning rule and look for the smallest counterexample.",
+    "Check known optima and malformed inputs. Measure time, allocations or visited states for contrasting fixtures and account for the costs.",
+    "Repeat a correctness check after an independent change. Prepare a trace showing why a smaller square fails and why restoration is safe."
+  ],
+  "topics": [
+    {
+      "id": "DS-07",
+      "title": "Pieces, coordinates and connectivity",
+      "depth": "L3",
+      "summary": "Model each piece and distinguish a valid shape from four unrelated cells.",
+      "details": [
+        "Describe a position using a consistent row and column convention. Identify occupied coordinates separately from the label that ties a piece to its input order.",
+        "Check the file structure and the piece constraints independently. Four occupied cells can form two isolated pairs. Test whether every occupied cell can be reached from the others by shared edges.",
+        "Distinguish a valid piece from a legal placement. The grid also constrains boundaries, overlap and whether each input piece has been used once."
+      ],
+      "evidence": "Keep a valid piece, a disconnected example with the same cell count and a malformed file. Explain which check distinguishes them and show a placement that crosses an edge.",
+      "question": "Can you trace connectivity from the coordinates and distinguish invalid input from a placement that fails on this grid?",
+      "practice": "Draw four occupied cells in two pairs that touch only at a corner. Mark all shared edges. Move one cell to join the pairs and repeat the trace.",
+      "resources": [
+        "cell-connectivity"
+      ],
+      "related": [
+        "PS-02",
+        "DM-01",
+        "DM-03",
+        "PS-03"
+      ]
+    },
+    {
+      "id": "PG-04",
+      "title": "Aliasing in a two-dimensional grid",
+      "depth": "L3",
+      "summary": "Find out which parts of a board remain shared when a search branches.",
+      "details": [
+        "A slice describes a region of an underlying array. Copying an outer slice of rows can leave the inner slices pointing at the same cells.",
+        "Compare a shallow copy and a deep copy of a small grid. Identify the data that a child may mutate and the state its parent must see on return."
+      ],
+      "evidence": "Predict the effect of editing one child cell in two copy experiments. Record the parent and sibling grids after the edit and explain each result.",
+      "question": "Can you show how a row can change in two boards at once and demonstrate an independent copy?",
+      "practice": "Draw one box per backing array and an arrow for each slice. Change a single cell without appending. Match the observed grids to the arrows.",
+      "resources": [
+        "slice-internals"
+      ],
+      "related": [
+        "DS-01",
+        "DS-07"
+      ]
+    },
+    {
+      "id": "AL-04",
+      "title": "Recursion and the LIFO call stack",
+      "depth": "L3",
+      "summary": "Follow a choice down to a base case and resume at the right decision point.",
+      "details": [
+        "Each recursive call has its own local values and a place to resume. Identify the base case and the quantity that brings a branch closer to termination.",
+        "Implement a simple last-in, first-out stack in a separate exercise. Match push and pop operations to calls and returns. Keep the active path distinct from all the choices the search has ever visited."
+      ],
+      "evidence": "Trace a three-level call and return sequence next to your own small stack. Mark the active choice, the pending alternative and what remains after the base case.",
+      "question": "Can you predict which call resumes after a failed attempt and reproduce that order with your own stack?",
+      "practice": "Use a small menu of two choices at each of three stops. Push each decision as you descend. Pop once and identify which alternatives still belong to the caller.",
+      "resources": [
+        "recursive-cases",
+        "lifo-stack"
+      ],
+      "related": [
+        "DS-03",
+        "DS-06"
+      ]
+    },
+    {
+      "id": "AL-10",
+      "title": "Backtracking, restoration and pruning",
+      "depth": "L3 search · L4 pruning rationale",
+      "summary": "Show that every surviving branch starts with precisely the state its parent intended.",
+      "details": [
+        "A node in the search tree represents a partial decision. After a dead end, its sibling needs the parent’s occupancy, remaining pieces and labels. State an invariant that must hold at that point.",
+        "Pruning discards a set of possibilities. Explain why every completion of a discarded branch would fail a constraint or could not improve the result. A preference for one choice alone gives no such guarantee.",
+        "On tiny fixtures, compare the result with and without a proposed pruning rule. Look for a case where a promising first choice blocks all later pieces."
+      ],
+      "evidence": "Keep a before-and-after state trace, a failed branch followed by a successful sibling and an argument for one safe rejection. Include a test that would catch a bad rejection.",
+      "question": "Can you show a restored parent state and defend why one pruned branch cannot hide a better result?",
+      "practice": "Use the independent lab. Write down every complete outcome first. Cross out one branch at a time and check what that would remove.",
+      "resources": [
+        "choice-tree",
+        "bound-example"
+      ],
+      "related": [
+        "DS-07",
+        "PS-06",
+        "TD-08",
+        "AI-04"
+      ]
+    },
+    {
+      "id": "PS-05",
+      "title": "Feasibility, bounds and optimality",
+      "depth": "L4",
+      "summary": "Explain why a fitting square is the smallest possible square.",
+      "details": [
+        "Feasibility asks whether a particular side length admits a legal arrangement. Optimization asks which feasible side length is smallest. Separate these claims when you test a result.",
+        "A lower bound rules out smaller candidates. A concrete valid packing supplies an upper bound. If the bounds differ, explain how you account for the remaining candidates.",
+        "Check a small case whose optimum you can establish by hand. A valid output can have another arrangement of the same size. Check placement rules, labels and size against the subject."
+      ],
+      "evidence": "Annotate a known-optimum fixture with both bounds, a legal placement and an informal correctness argument. Include a counterexample to an unsound shortcut.",
+      "question": "Can you justify why a smaller square is impossible even when a simple count of available cells looks sufficient?",
+      "practice": "Compare two single pieces with the same occupied area but very different spans. Sketch possible square sizes and state what the area argument leaves undecided.",
+      "resources": [
+        "optimization-goal"
+      ],
+      "related": [
+        "DM-05",
+        "PS-06",
+        "TD-08"
+      ]
+    },
+    {
+      "id": "AL-01",
+      "title": "Search growth and measured cost",
+      "depth": "L4 analysis · L3 measurements",
+      "summary": "Tie time and space estimates to the choices your code actually explores.",
+      "details": [
+        "The branching factor counts possible next choices at a node. Repeated branching can produce exponential growth in depth even when checking one candidate takes polynomial work. State which quantity varies and which assumptions your estimate uses.",
+        "Separate total visited states from peak live memory. Count work per state, active call frames, copied rows and any retained results. Explain how restoration or copying changes these costs.",
+        "Compare repeatable inputs on the same machine. Record elapsed time and a relevant measure such as allocations or visited nodes. A timing trend alone cannot establish a general complexity bound."
+      ],
+      "evidence": "Show measurements for two input families, including fixtures of similar size with different branching. Explain a time and space trade-off in your implementation.",
+      "question": "Can you connect a change in visited states to branching and distinguish peak live storage from total allocations?",
+      "practice": "Draw two levels of choices with two options per level. Add another level, then compare the growth with scanning a grid. Count active frames and total visits separately.",
+      "resources": [
+        "search-measurements",
+        "growth-model"
+      ],
+      "related": [
+        "DM-06",
+        "DM-07",
+        "TD-06",
+        "TD-08",
+        "AI-04"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "id": "cell-connectivity",
+      "title": "Dictionary of Algorithms and Data Structures",
+      "publisher": "NIST",
+      "section": "connected graph · Definition",
+      "url": "https://xlinux.nist.gov/dads/HTML/connectedGraph.html",
+      "priority": "Essential",
+      "why": "Translate connectivity into a check on cells joined by an edge.",
+      "level": "L3",
+      "format": "Reference",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Draw two equal-sized pieces and mark a pair of cells lacking a connecting path in the invalid one."
+    },
+    {
+      "id": "slice-internals",
+      "title": "Go Slices: usage and internals",
+      "publisher": "Go",
+      "section": "Slice internals and Growing slices (the copy and append functions)",
+      "url": "https://go.dev/blog/slices-intro#slice-internals",
+      "priority": "Essential",
+      "why": "See why copying row descriptors can preserve shared storage.",
+      "level": "L3",
+      "format": "Guide",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Diagram the underlying arrays before and after an edit to a copied grid."
+    },
+    {
+      "id": "recursive-cases",
+      "title": "Dictionary of Algorithms and Data Structures",
+      "publisher": "NIST",
+      "section": "recursion · Definition and Note",
+      "url": "https://xlinux.nist.gov/dads/HTML/recursion.html",
+      "priority": "Essential",
+      "why": "Identify the stopping case, the smaller problem and the work left on return.",
+      "level": "L3",
+      "format": "Reference",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Annotate one terminating sequence with the return point of each call."
+    },
+    {
+      "id": "lifo-stack",
+      "title": "Dictionary of Algorithms and Data Structures",
+      "publisher": "NIST",
+      "section": "stack · Definition and Formal Definition",
+      "url": "https://xlinux.nist.gov/dads/HTML/stack.html",
+      "priority": "Essential",
+      "why": "Connect the order of pushes and pops to a suspended caller.",
+      "level": "L3",
+      "format": "Reference",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Predict and check the next item removed after an interleaved series of stack operations."
+    },
+    {
+      "id": "choice-tree",
+      "title": "CS106B Backtracking 1",
+      "publisher": "Stanford University",
+      "section": "Slide 5 · Tracing down and back. Slide 6 · Choose-explore-unchoose",
+      "url": "https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1206/lectures/backtracking1/",
+      "priority": "Essential",
+      "why": "Treat a sequence of choices as a tree of partial solutions.",
+      "level": "L3",
+      "format": "Lecture notes",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Draw a failed branch and mark the state needed to resume at its parent."
+    },
+    {
+      "id": "bound-example",
+      "title": "Dictionary of Algorithms and Data Structures",
+      "publisher": "NIST",
+      "section": "branch and bound · Note · shortest route example",
+      "url": "https://xlinux.nist.gov/dads/HTML/branchNbound.html",
+      "priority": "Recommended",
+      "why": "Examine why a bound can justify discarding a partial route. This example is for reasoning about pruning.",
+      "level": "L4 reasoning only",
+      "format": "Reference",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Describe the assumption that makes the example safe and a change that would invalidate it."
+    },
+    {
+      "id": "optimization-goal",
+      "title": "Dictionary of Algorithms and Data Structures",
+      "publisher": "NIST",
+      "section": "optimization problem · Definition and Note",
+      "url": "https://xlinux.nist.gov/dads/HTML/optimization.html",
+      "priority": "Essential",
+      "why": "Separate feasible arrangements from the quantity being minimized.",
+      "level": "L4",
+      "format": "Reference",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Write one feasibility claim and one optimality claim for the same fixture and identify the evidence each needs."
+    },
+    {
+      "id": "search-measurements",
+      "title": "testing",
+      "publisher": "Go",
+      "section": "Benchmarks · use the form supported by your Go version",
+      "url": "https://pkg.go.dev/testing#hdr-Benchmarks",
+      "priority": "Essential",
+      "why": "Isolate the operation being timed and keep repeatable inputs for comparison.",
+      "level": "L3",
+      "format": "Reference",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Record the input, environment, benchmark scope and results for two contrasting cases."
+    },
+    {
+      "id": "growth-model",
+      "title": "Analysis of Algorithms",
+      "publisher": "Princeton University",
+      "section": "1.4 · Mathematical models and Memory usage",
+      "url": "https://algs4.cs.princeton.edu/14analysis/",
+      "priority": "Essential",
+      "why": "Connect a count of operations to growth and distinguish memory costs. Use your own Go data layout for estimates.",
+      "level": "L4",
+      "format": "Guide",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Explain which operations dominate one search and what stays live at maximum depth."
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "CP02",
+      "week": 4,
+      "title": "Slice storage and copying",
+      "topics": [
+        "PG-04"
+      ],
+      "summary": "Review value and pointer behavior, slice length, capacity and aliasing.",
+      "practice": "Draw two overlapping slices of one array. Predict which elements remain shared after a copy into separate storage."
+    },
+    {
+      "id": "CP05",
+      "week": 10,
+      "title": "Recursion and LIFO order",
+      "topics": [
+        "AL-04"
+      ],
+      "summary": "The shared syllabus includes simple stacks and queues, call frames and base cases.",
+      "practice": "Trace a small recursive countdown by hand. Match each pending call with the order in which its frame is removed."
+    },
+    {
+      "id": "CP06",
+      "week": 12,
+      "title": "Counting and growth",
+      "topics": [
+        "AL-01"
+      ],
+      "summary": "Compare polynomial and exponential growth and account for the actual time and space used.",
+      "practice": "Compare the number of nodes in a branching tree with the number on its longest active path. State the assumptions behind both counts."
+    },
+    {
+      "id": "CP10",
+      "week": 20,
+      "title": "Bounds and counterexamples",
+      "topics": [
+        "PS-05",
+        "AL-10"
+      ],
+      "summary": "Practise bounds, local and global optima, invariants and informal correctness. Backtracking is a Path B application.",
+      "practice": "Choose a tiny scheduling example. Test whether the most appealing immediate choice can block a better overall result."
+    }
+  ],
+  "pitfalls": [
+    {
+      "title": "Counting cells without checking connections",
+      "detail": "A pair of isolated dominoes has four cells. Mark which cells can reach each other across shared edges."
+    },
+    {
+      "title": "Undoing the visible move only",
+      "detail": "Compare remaining pieces and labels as well as grid cells after returning from a failed choice."
+    },
+    {
+      "title": "Using one packing as the only expected output",
+      "detail": "A different arrangement can have the same minimum size. Test the required output rules, coverage, non-overlap and optimality separately."
+    },
+    {
+      "title": "Calling a faster run a safe optimization",
+      "detail": "Compare answers on counterexamples before comparing timings. A discarded valid branch can make a faulty search look fast."
+    }
+  ],
+  "ai": [
+    "Give a small, synthetic decision tree and ask which assumptions a suggested pruning rule uses. Construct your own counterexample before accepting the rule.",
+    "Challenge a complexity estimate by varying the branching factor, depth and cost of a board copy. Check the assumptions against visited states and measurements.",
+    "Derive a tiny optimum independently. Compare any generated tests with your reasoning and explain why each rejection is safe after changing the code."
+  ],
+  "recommended": [
+    "Compare two ways of preserving parent state on the same small fixtures and document where each spends memory.",
+    "Explore induction or contradiction as optional ways to sharpen a correctness argument."
+  ],
+  "exclusions": [
+    "Formal proofs or a required branch-and-bound implementation",
+    "Dynamic programming and advanced graph algorithms",
+    "JavaScript and the alternative Net-cat project"
+  ],
+  "lab": {
+    "title": "Reserve two seats without losing a choice",
+    "intro": "Use a row of three seats and two guests. One guest accepts any seat. The other can use only the middle seat. This small search fits on paper.",
+    "steps": [
+      "List the legal assignments by hand. Trace the branch that seats the flexible guest in the middle first.",
+      "Record occupancy and unseated guests before the choice, at failure and after returning. Try a sibling branch from the restored state.",
+      "Propose one reason to stop exploring early. Compare the remaining assignments with your original list, then change the seating constraint and check the reason again."
+    ],
+    "evidence": "Keep the annotated decision tree, matching parent snapshots and a counterexample to a rule that discards a valid arrangement."
+  }
+}

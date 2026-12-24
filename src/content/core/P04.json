@@ -1,0 +1,327 @@
+{
+  "projectId": "P04",
+  "revision": 1,
+  "status": "Draft",
+  "outcomes": [
+    "Make the existing page understandable from its HTML structure alone.",
+    "Use CSS and Flexbox to keep controls readable and ASCII output intact at different widths.",
+    "Explain how a change to a style reaches the screen.",
+    "Observe a user outside the team, revise the interface and justify an independent change."
+  ],
+  "prior": {
+    "question": "Can you run P03 and trace a successful submission and a validation failure from the browser to a server-rendered response?",
+    "practice": "Repeat one working and one invalid request. Check the method, status and response in the browser’s Network panel. Resolve any handler or escaping problem in P03 before judging the layout."
+  },
+  "defense": {
+    "question": "Can you independently change a part of the interface you did not design, justify its effect on a user’s task and show that both viewport sizes and server responses still work?",
+    "practice": "Trade an unfamiliar page state with a teammate. Predict how longer feedback will affect layout, make a small revision, then show the form, result and failure states at different widths."
+  },
+  "days": [
+    "Inspect the P03 page with styles disabled. Organize headings, controls, labels, results and feedback around the user’s task.",
+    "Trace competing selectors and measure the box model. Use Flexbox to arrange related controls and inspect how they wrap.",
+    "Resize the page until content begins to collide. Adjust the layout with a media query and compare short and wide output.",
+    "Trace a style from markup through layout and paint in DevTools. Recheck the submission and error states. Prepare a neutral task for someone outside the team.",
+    "Run the outside-user test, record the point of confusion or success and revise the page. Repeat the task at another width and explain the change."
+  ],
+  "topics": [
+    {
+      "id": "FE-01",
+      "title": "Give the document a clear structure",
+      "depth": "L3",
+      "summary": "Choose HTML elements that describe each part of the task before adding visual styling.",
+      "details": [
+        "Identify the main content, headings, instructions and form. Link each visible label to its control. Keep related content together in a sensible reading order.",
+        "Preserve the whitespace that gives ASCII output its meaning. Compare the result with the server response and keep the existing escaping protections.",
+        "Check the page without its stylesheet. A user should still be able to identify what to enter, how to submit and where the response appears."
+      ],
+      "evidence": "Show the unstyled document and explain its reading order. Demonstrate that activating a label targets the intended control.",
+      "question": "Can you use the unstyled page and explain why each heading, label and result belongs where it appears?",
+      "practice": "Mark up a small lost-property form. Read the document from top to bottom without CSS and check whether a reader can locate the instructions and submitted result.",
+      "resources": [
+        "html-structure"
+      ],
+      "related": [
+        "FE-05",
+        "FE-06"
+      ]
+    },
+    {
+      "id": "FE-02",
+      "title": "Explain the winning style and box size",
+      "depth": "L3",
+      "summary": "Use selectors, the cascade and the box model to diagnose a visual defect.",
+      "details": [
+        "Identify which selectors match the element. For competing declarations in the same origin, layer and importance, compare specificity and then source order when other factors tie. Inspect inherited values separately.",
+        "Distinguish the content area, padding, border and margin. Check how box sizing affects the width of a padded control.",
+        "Inspect a crossed-out declaration and the computed style in DevTools. Change one property temporarily, then make and verify the intended stylesheet edit."
+      ],
+      "evidence": "Show which selector wins and why. Predict the outer border width of a padded control, then compare with the measured box.",
+      "question": "Can you explain an unexpected color and a too-wide input using the matching rules and the measured box?",
+      "practice": "Place two conflicting color declarations on a sample label. Predict which wins. Add padding to a fixed-width control and inspect what changes when its box sizing changes.",
+      "resources": [
+        "css-cascade",
+        "css-box"
+      ],
+      "related": []
+    },
+    {
+      "id": "FE-03",
+      "title": "Design for changing widths",
+      "depth": "L3",
+      "summary": "Use Flexbox and media queries to adapt the layout while protecting the shape of the art.",
+      "details": [
+        "Identify the flex container, its items and the main and cross axes. Check what happens when a long label or button cannot fit on one line.",
+        "Resize continuously to discover when the content needs a layout change. Choose a media query based on the observed problem and test just above and below the change.",
+        "Compare narrow and wide views with a large result. Keep every part of the output reachable while preserving row alignment. Check that controls and feedback remain visible."
+      ],
+      "evidence": "Show the same form, wide result and long error on narrow and wide screens. Explain the flex behavior, the breakpoint and how users reach the full result.",
+      "question": "Can you show the width where the layout needs to adapt, then demonstrate that a wide result remains readable without pushing the controls off screen?",
+      "practice": "Use a small row of filter controls and a wide sample receipt. Increase the label length and shrink the viewport. Test wrapping and one media query on both sides of the problem width.",
+      "resources": [
+        "css-flex",
+        "css-queries",
+        "css-grid"
+      ],
+      "related": []
+    },
+    {
+      "id": "FE-04",
+      "title": "Follow a change from HTML to pixels",
+      "depth": "L2",
+      "summary": "Explain the browser’s rendering work using one visible change to your own page.",
+      "details": [
+        "The browser parses HTML into the document object model (DOM) and CSS into the CSS object model (CSSOM). It uses matched rules to calculate styles for the content it renders.",
+        "Layout determines positions and sizes. Paint draws the visual appearance. A color change and a width change can involve different work.",
+        "In DevTools, relate a node to its matched rules, computed styles and measured dimensions. Distinguish a temporary inspector edit from a saved stylesheet revision."
+      ],
+      "evidence": "Trace a control from the DOM to the screen. Compare a color edit with a width edit and explain which can move nearby content.",
+      "question": "Can you use a real element to explain the DOM, CSSOM, style calculation, layout and paint in order?",
+      "practice": "Inspect a sample heading. Change only its text color, then increase its font size enough to cause wrapping. Explain the observed geometry before reloading the page.",
+      "resources": [
+        "browser-render"
+      ],
+      "related": [
+        "TD-04"
+      ]
+    },
+    {
+      "id": "FE-07",
+      "title": "Test feedback with an outside user",
+      "depth": "L3",
+      "summary": "Observe whether someone outside the team can use the interface and recover from a mistake.",
+      "details": [
+        "Keep names, typography, spacing and actions consistent across the initial, success and error states. Write feedback that explains what happened and how to continue.",
+        "Run one usability test with a person outside the project team. Give them a goal using dummy data and avoid pointing to the controls. Watch what they do before asking how they felt.",
+        "Keep anonymous observations separate from your interpretation. Choose a revision, explain why it should help and repeat the relevant task. Check readability, focus visibility and keyboard use."
+      ],
+      "evidence": "Describe the task, what the outside user did, a design decision that followed and the result of retesting the change. Show how an invalid submission leads to actionable feedback.",
+      "question": "Can you show what an outside user actually did, explain your revision and demonstrate the new success and recovery paths?",
+      "practice": "Ask a person outside the team to create a short result and then recover from a supplied invalid example. Let them lead. Note the first hesitation, revise one label or message and repeat the task.",
+      "resources": [
+        "ux-test",
+        "form-http"
+      ],
+      "related": [
+        "FE-05",
+        "NW-04",
+        "PE-04"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "id": "html-structure",
+      "title": "Structuring documents",
+      "publisher": "MDN Web Docs",
+      "section": "HTML for structuring content and HTML layout elements in more detail",
+      "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Structuring_documents#html_for_structuring_content",
+      "priority": "Essential",
+      "why": "Relate common document regions to their purpose in the task.",
+      "level": "L3",
+      "format": "Guide",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Justify the main region and heading order with styles turned off."
+    },
+    {
+      "id": "css-cascade",
+      "title": "Handling conflicts",
+      "publisher": "MDN Web Docs",
+      "section": "Understanding the cascade · specificity and source order",
+      "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Handling_conflicts#understanding_the_cascade",
+      "priority": "Essential",
+      "why": "Diagnose competing styles before adding another selector.",
+      "level": "L3",
+      "format": "Guide",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Point out the winning declaration in DevTools and explain the outcome."
+    },
+    {
+      "id": "css-box",
+      "title": "The box model",
+      "publisher": "MDN Web Docs",
+      "section": "What is the CSS box model? · standard and alternative models and DevTools inspection",
+      "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Box_model#what_is_the_css_box_model",
+      "priority": "Essential",
+      "why": "Connect a declared width to the space the control occupies.",
+      "level": "L3",
+      "format": "Guide",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Predict and measure the border box of a padded input."
+    },
+    {
+      "id": "css-flex",
+      "title": "Flexbox",
+      "publisher": "MDN Web Docs",
+      "section": "The flex model through Wrapping",
+      "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Flexbox#the_flex_model",
+      "priority": "Essential",
+      "why": "Predict what happens when controls run out of room along the main axis.",
+      "level": "L3",
+      "format": "Guide",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Demonstrate a wrap and explain the direction of both axes."
+    },
+    {
+      "id": "css-queries",
+      "title": "Media query fundamentals",
+      "publisher": "MDN Web Docs",
+      "section": "How to choose breakpoints and Mobile-first responsive design",
+      "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Media_queries#how_to_choose_breakpoints",
+      "priority": "Essential",
+      "why": "Use content behavior to justify a change of layout.",
+      "level": "L3",
+      "format": "Guide",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Show a problem width and the result on both sides of the breakpoint."
+    },
+    {
+      "id": "css-grid",
+      "title": "CSS grid layout",
+      "publisher": "MDN Web Docs",
+      "section": "What is grid layout?",
+      "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Grids#what_is_grid_layout",
+      "priority": "Recommended",
+      "why": "Consider a layout where alignment in two dimensions could be useful.",
+      "level": "Optional · compare layouts",
+      "format": "Guide",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Sketch one layout suited to a grid and explain why Flexbox still works for a row of controls."
+    },
+    {
+      "id": "browser-render",
+      "title": "Populating the page: how browsers work",
+      "publisher": "MDN Web Docs",
+      "section": "Parsing and Render · DOM, CSSOM, style, layout and paint only",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/How_browsers_work#parsing",
+      "priority": "Essential",
+      "why": "Give names to the stages between a CSS edit and a visible result.",
+      "level": "L2",
+      "format": "Guide",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Trace a changed width and explain why another element moves."
+    },
+    {
+      "id": "ux-test",
+      "title": "Using moderated usability testing",
+      "publisher": "GOV.UK Service Manual",
+      "section": "Steps to follow · Design the tasks and Run a session",
+      "url": "https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing#steps-to-follow",
+      "priority": "Essential",
+      "why": "Design a neutral task and observe behavior without giving away the route.",
+      "level": "L3",
+      "format": "Guide",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Bring anonymized task notes and a revision based on the session."
+    },
+    {
+      "id": "form-http",
+      "title": "Sending form data",
+      "publisher": "MDN Web Docs",
+      "section": "On the client side: defining how to send the data · action and method",
+      "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Sending_and_retrieving_form_data#on_the_client_side_defining_how_to_send_the_data",
+      "priority": "Recommended",
+      "why": "Check the existing request when a form looks right but gives unexpected feedback.",
+      "level": "L2 HTTP · L3 form review",
+      "format": "Guide",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Compare the submitted request with the action and method in the form."
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "CP04",
+      "week": 8,
+      "title": "The HTTP exchange behind feedback",
+      "topics": [
+        "FE-07"
+      ],
+      "summary": "Revisit P03 HTTP knowledge when checking the form. The CP04 connection is the raw request, method, response, status and body. CSS and usability work stay in the project.",
+      "practice": "Trace a local submission in the Network panel. Reconstruct the HTTP/1.1 request and response boundaries, including CRLF and the blank line before a body. Relate the status to the displayed feedback."
+    }
+  ],
+  "pitfalls": [
+    {
+      "title": "Fixing overflow by hiding the result",
+      "detail": "Use a wide sample and check whether the reader can reach the final column of each row without distorting the pattern."
+    },
+    {
+      "title": "Changing visual order alone",
+      "detail": "Follow the form with the keyboard. Compare the focus sequence with the apparent order of controls."
+    },
+    {
+      "title": "Coaching the participant",
+      "detail": "Give a goal without naming a button. Record actions before offering help or suggesting a solution."
+    }
+  ],
+  "ai": [
+    "Ask AI to critique the task wording or propose an awkward viewport. Verify every suggestion against the real page and keep participant details private.",
+    "Reject suggestions that depend on JavaScript or a frontend framework. Check selector behavior in DevTools and prove that server-side validation and escaping still work.",
+    "Use a real outside user for the usability test. Explain which observation influenced your revision and independently change the layout."
+  ],
+  "recommended": [
+    "Compare CSS Grid with Flexbox for a two-dimensional layout.",
+    "Explore deeper accessibility techniques and assistive technology testing beyond the basic readable, usable interface."
+  ],
+  "exclusions": [
+    "JavaScript in any Phase 1 student project or lab",
+    "Frontend frameworks and mandatory Grid",
+    "An additional compulsory advanced accessibility audit"
+  ],
+  "lab": {
+    "title": "Adapt a station notice",
+    "intro": "Use HTML and CSS to present a station name, a departure time and a service interruption. Keep the task separate from ASCII rendering.",
+    "steps": [
+      "Write the notice in meaningful reading order and make the action clear with styles disabled.",
+      "Use Flexbox to arrange the content. Test a longer name and a narrow screen, then choose a media query where the layout needs help.",
+      "Inspect a changed width and color in DevTools. Explain the resulting layout and paint, then check that the message still makes sense without color."
+    ],
+    "evidence": "Show two viewport widths, one computed style and an independent layout change. Bring separate evidence of the outside-user test on the project."
+  }
+}

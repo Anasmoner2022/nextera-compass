@@ -1,0 +1,27 @@
+---
+import Icon from './Icon.astro';
+interface Props {
+  id: string;
+  topic: string;
+  question: string;
+  practice: string;
+  target: string;
+  link: string;
+}
+const { id, topic, question, practice, target, link } = Astro.props;
+const options = [['', 'Not assessed'], ['practice', 'Need practice'], ['demonstrate', 'Can demonstrate']] as const;
+---
+<fieldset id={'ask-'+id} data-prompt={id} data-topic={topic}>
+  <legend>{question}</legend>
+  <div class="answers interactive">
+    {options.map(([value, text]) =>
+      <label><input type="radio" name={id} value={value} checked={value === ''} />{text}</label>
+    )}
+    <button type="button" class="text-link undo" hidden><Icon name="undo" size={15}/>Undo</button>
+  </div>
+  <div class="recommendation" hidden>
+    <b>Try this next</b>
+    <p>{practice}</p>
+    <a href={target.startsWith('/') || target.startsWith('#') ? target : '#'+target}>{link} <Icon name="arrow" size={15}/></a>
+  </div>
+</fieldset>

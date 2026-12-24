@@ -1,0 +1,1824 @@
+{
+  "PG-01": {
+    "title": "Types and control flow",
+    "aliases": [
+      "Piscine",
+      "Go basics",
+      "booleans",
+      "loops",
+      "conditionals",
+      "branching",
+      "if",
+      "for"
+    ],
+    "purpose": "Types constrain the values an operation accepts. Conditions and loops decide which updates actually run. Reuse your Piscine skills by predicting those changes before running a program.",
+    "prior": [],
+    "related": [
+      "PG-02",
+      "DM-04",
+      "TD-01"
+    ],
+    "practice": "Scan a list of temperatures and track the current run of consecutive readings below zero. Trace the counter when a reading equals zero, when the first reading is negative and when the list is empty.",
+    "evidence": "Show the value and type of each variable at a branch. Change the boundary rule and identify which earlier predictions change.",
+    "readings": []
+  },
+  "PG-02": {
+    "title": "Functions and decomposition",
+    "aliases": [
+      "composition",
+      "parameters",
+      "arguments",
+      "return values",
+      "function calls"
+    ],
+    "purpose": "A function gives one decision a name, inputs and an observable result. Composing small decisions lets you change a rule without duplicating it in every caller.",
+    "prior": [
+      "PG-01"
+    ],
+    "related": [
+      "PS-01",
+      "SA-01",
+      "SA-02"
+    ],
+    "practice": "Split a luggage-fee calculation into validation and pricing. Try a second caller that supplies a different weight limit. Decide how it should detect an invalid weight.",
+    "evidence": "Trace one valid and one rejected call. Explain which function changes when pricing changes and test that function in isolation.",
+    "readings": [
+      "P01:go-results"
+    ]
+  },
+  "PG-03": {
+    "title": "Strings, bytes and runes",
+    "aliases": [
+      "ASCII",
+      "Unicode",
+      "UTF-8",
+      "UTF8",
+      "rune",
+      "code point",
+      "encoding",
+      "range"
+    ],
+    "purpose": "A Go string holds bytes. UTF-8 encodes a Unicode code point in one or more bytes. Byte positions and rune counts can therefore give different answers for the same label.",
+    "prior": [
+      "PG-01"
+    ],
+    "related": [
+      "DS-01",
+      "PS-02"
+    ],
+    "practice": "Compare the labels Go, café and 東京. Predict byte lengths, then trace the byte offsets and runes produced by a Go range loop. Try a slice ending partway through an encoded rune.",
+    "evidence": "Mark the boundaries on a byte diagram and explain why a byte slice may break a label. Justify which unit your transformation uses.",
+    "readings": [
+      "P01:go-text",
+      "P02:go-split",
+      "P02:go-fields"
+    ]
+  },
+  "PG-04": {
+    "title": "Values, pointers and shared storage",
+    "aliases": [
+      "aliasing",
+      "shallow copy",
+      "deep copy",
+      "backing array",
+      "stack",
+      "heap",
+      "garbage collection",
+      "GC"
+    ],
+    "purpose": "Go copies values on assignment. A copied pointer still refers to its target and a copied slice can share its backing array. Distinguishing shared from independent storage helps prevent accidental edits.",
+    "prior": [
+      "PG-01",
+      "PG-02"
+    ],
+    "related": [
+      "DS-01",
+      "OS-03",
+      "DS-07"
+    ],
+    "practice": "Change a number through a pointer and through a value parameter. Compare editing a slice with editing its independent copy. For Path B, repeat with two rows and inspect whether copying the outer slice separates the cells.",
+    "evidence": "Predict which edits the caller sees and verify each prediction. Explain stack frames, heap lifetime and how unreachable data becomes eligible for collection at a basic level.",
+    "readings": [
+      "P07B:slice-internals",
+      "P01:go-storage"
+    ]
+  },
+  "PG-05": {
+    "title": "Structs, methods and interfaces",
+    "aliases": [
+      "struct",
+      "receiver",
+      "method set",
+      "Go interface",
+      "library contract"
+    ],
+    "purpose": "A struct groups related values and a method gives the value behavior. An interface describes operations a caller can use with different concrete types. Library interfaces let the same caller accept different data sources.",
+    "prior": [
+      "PG-02",
+      "PG-04"
+    ],
+    "related": [
+      "PG-09",
+      "SA-02"
+    ],
+    "practice": "Model a route stop with a name and position. Give it a method for a display label. Compare a value and a pointer receiver when changing its position. Find a standard library interface used by one of your callers.",
+    "evidence": "Demonstrate which method changes the original stop. Identify the method that lets a concrete type satisfy the library contract. Defining a new interface is unnecessary.",
+    "readings": [
+      "P02:go-methods",
+      "P02:go-contract"
+    ]
+  },
+  "PG-06": {
+    "title": "Packages, modules and documentation",
+    "aliases": [
+      "imports",
+      "dependencies",
+      "go.mod",
+      "Go modules",
+      "package docs",
+      "go doc"
+    ],
+    "purpose": "A package groups code under an import path. A module describes a collection of packages and its dependencies. Checking documentation and the applicable subject keeps a useful import within the allowed scope.",
+    "prior": [
+      "PG-02"
+    ],
+    "related": [
+      "SD-02",
+      "PE-01",
+      "AI-03"
+    ],
+    "practice": "In a small local module, locate its module path and an imported standard package. Read the documentation for one function, predict an edge case and run a test from the module root.",
+    "evidence": "Explain how the import resolves, what the function promises and which dependencies another learner needs to reproduce the test.",
+    "readings": [
+      "P01:go-read"
+    ]
+  },
+  "PG-07": {
+    "title": "Errors and propagation",
+    "aliases": [
+      "error handling",
+      "return errors",
+      "context",
+      "PathError",
+      "wrapping",
+      "invalid input"
+    ],
+    "purpose": "An operation can return a value and an error. Checking the error before using the value and passing useful context to the caller makes the failing step easier to locate.",
+    "prior": [
+      "PG-02"
+    ],
+    "related": [
+      "PG-08",
+      "SA-06",
+      "BE-03"
+    ],
+    "practice": "Try a missing input file, a readable empty file and a file containing malformed text. Trace when each case becomes distinguishable and decide which caller can explain it to a user.",
+    "evidence": "Show that the caller distinguishes a failed read from a valid empty result. Explain where the operation and path become available. Advanced wrapping is an extension.",
+    "readings": [
+      "P01:go-errors",
+      "P01:go-results"
+    ]
+  },
+  "PG-08": {
+    "title": "File I/O and resource lifetime",
+    "aliases": [
+      "file IO",
+      "input output",
+      "CLI",
+      "command line arguments",
+      "read",
+      "write",
+      "close",
+      "defer"
+    ],
+    "purpose": "Opening a file or receiving a response can give the caller a resource to release. Decide who owns it and what happens on success, early return and failure.",
+    "prior": [
+      "PG-02",
+      "PG-07"
+    ],
+    "related": [
+      "PG-09",
+      "OS-07",
+      "NW-05"
+    ],
+    "practice": "In a disposable folder, copy a short note to a new file chosen by a command argument. Repeat with a missing argument and a missing source. Compare a whole-file helper with an operation that returns an open handle.",
+    "evidence": "Show the expected output and error cases. Point to who releases each open resource and explain why a helper that returns bytes has a different lifetime.",
+    "readings": [
+      "P01:go-read",
+      "P01:go-write",
+      "P01:go-args"
+    ]
+  },
+  "PG-09": {
+    "title": "Readers and writers",
+    "aliases": [
+      "io.Reader",
+      "io.Writer",
+      "Read",
+      "Write",
+      "streaming",
+      "EOF",
+      "partial reads"
+    ],
+    "purpose": "Go libraries accept readers and writers so that decoding and encoding can work with files, memory or network data. A read can return usable bytes and an error together.",
+    "prior": [
+      "PG-05",
+      "PG-07",
+      "PG-08"
+    ],
+    "related": [
+      "NW-07",
+      "BE-04"
+    ],
+    "practice": "Decode a small record from a string reader, then encode it to a buffer. Replace the input with a truncated record. Trace the byte count and error when reading the last chunk.",
+    "evidence": "Demonstrate the flow from the input source to the output destination and explain the role of each interface. Show where incomplete input is detected and how the caller handles it.",
+    "readings": [
+      "P06:io-contract",
+      "P06:json-codec"
+    ]
+  },
+  "PS-01": {
+    "title": "Breaking a problem into parts",
+    "aliases": [
+      "task decomposition",
+      "dependency order",
+      "revision",
+      "planning"
+    ],
+    "purpose": "Splitting work by observable responsibility reveals which decisions depend on each other. Revisit the split when a changed requirement forces unrelated parts to change together.",
+    "prior": [
+      "PG-02"
+    ],
+    "related": [
+      "SA-01",
+      "PE-02",
+      "AI-02"
+    ],
+    "practice": "Sketch a tool that reads event dates, rejects invalid rows and prints a timetable. Draw arrows between steps. Now let a second caller supply records already in memory.",
+    "evidence": "Explain which steps can be tested alone. Present a revised dependency sketch and identify the work both callers can reuse.",
+    "readings": []
+  },
+  "PS-02": {
+    "title": "Modeling state and constraints",
+    "aliases": [
+      "computational modeling",
+      "entities",
+      "representation",
+      "state transitions",
+      "rules"
+    ],
+    "purpose": "A model keeps the identities, state and constraints needed to predict an outcome. An explicit transition makes it possible to test which moves are legal and what must remain unchanged.",
+    "prior": [
+      "PG-01"
+    ],
+    "related": [
+      "BE-05",
+      "SA-05",
+      "AL-09"
+    ],
+    "practice": "Model a bicycle rack with three spaces and numbered bikes. Trace arrivals, departures and a repeated bike ID. Decide what an invalid action should leave unchanged.",
+    "evidence": "Show the before and after states, state a capacity rule and defend how the representation detects an impossible move.",
+    "readings": []
+  },
+  "PS-03": {
+    "title": "Requirements and acceptance conditions",
+    "aliases": [
+      "specification",
+      "subject",
+      "assumptions",
+      "acceptance criteria",
+      "edge cases",
+      "validation"
+    ],
+    "purpose": "Turn a requirement into an observable condition. Separate the behavior stated in the subject from assumptions that need a reviewer, especially where several interpretations fit an example.",
+    "prior": [],
+    "related": [
+      "TD-01",
+      "TD-08",
+      "AI-01"
+    ],
+    "practice": "Take a brief asking for labels in alphabetical order. Write checks for repeated labels, upper and lower case and an empty input. Mark any result you cannot infer from the brief.",
+    "evidence": "Show one test with an agreed expected result and one unresolved assumption. Explain what answer would let you write the second test.",
+    "readings": [
+      "P08B:ls-options"
+    ]
+  },
+  "PS-04": {
+    "title": "Comparing approaches",
+    "aliases": [
+      "trade-offs",
+      "tradeoffs",
+      "alternatives",
+      "time versus space",
+      "design decisions"
+    ],
+    "purpose": "Two approaches can meet the same requirement with different costs. Input size, repeated queries and update frequency can change which design is easier to justify.",
+    "prior": [
+      "PS-02",
+      "PS-03"
+    ],
+    "related": [
+      "DS-09",
+      "AL-01",
+      "TD-06"
+    ],
+    "practice": "Compare scanning a small stock list for each request with building an ID index first. Try one lookup, then many lookups and a stock update.",
+    "evidence": "Count initial work, lookups and extra storage. Describe a workload where each approach is reasonable and one assumption that could reverse the choice.",
+    "readings": [
+      "P06:map-lookup"
+    ]
+  },
+  "PS-05": {
+    "title": "Feasibility and optimization",
+    "aliases": [
+      "objective",
+      "optimality",
+      "lower bound",
+      "upper bound",
+      "legal solution"
+    ],
+    "purpose": "Feasibility asks whether a candidate satisfies every constraint. Optimization compares feasible candidates using a stated objective. Bounds help judge how far a candidate could be from the best possible result.",
+    "prior": [
+      "PS-02",
+      "PS-03"
+    ],
+    "related": [
+      "DM-05",
+      "AL-08",
+      "AL-09"
+    ],
+    "practice": "Place several small workshops in two rooms without overlapping bookings. First find a legal timetable. Then try to finish earlier and estimate the earliest possible finish from room capacity.",
+    "evidence": "Separate a rejected schedule, a feasible schedule and a bound. Explain what further evidence would justify an optimality claim.",
+    "readings": [
+      "P07B:optimization-goal"
+    ]
+  },
+  "PS-06": {
+    "title": "Correctness and counterexamples",
+    "aliases": [
+      "invariants",
+      "correctness argument",
+      "edge cases",
+      "termination",
+      "regression"
+    ],
+    "purpose": "An invariant is a statement that stays true across a sequence of steps. A single counterexample disproves a universal claim. Both tools help explain correctness beyond a successful sample run.",
+    "prior": [
+      "PS-02",
+      "PS-03"
+    ],
+    "related": [
+      "DM-04",
+      "DM-05",
+      "TD-08"
+    ],
+    "practice": "Track parcels as they move between two shelves. Write a claim about total parcels after each move. Introduce a move from an empty shelf and test whether the claim alone detects every invalid state.",
+    "evidence": "Show a trace, a missed case and a revised argument. Explain why the checks hold at the start, survive a legal move and support the final result. A formal proof is unnecessary.",
+    "readings": [
+      "P09:route-tests"
+    ]
+  },
+  "DS-01": {
+    "title": "Arrays and slices",
+    "aliases": [
+      "array",
+      "slice",
+      "len",
+      "cap",
+      "capacity",
+      "append",
+      "reslicing",
+      "amortized cost",
+      "backing array"
+    ],
+    "purpose": "An array has a fixed length. A slice describes a view of array storage. Its length limits current indexing and its capacity affects how far it can grow before append needs new storage.",
+    "prior": [
+      "PG-01",
+      "PG-04"
+    ],
+    "related": [
+      "AL-01",
+      "PG-03"
+    ],
+    "practice": "Create two overlapping views of one array. Record length and capacity before an edit, an append within capacity and an append beyond capacity. Compare inserting at the front with appending at the end.",
+    "evidence": "Draw which views still share storage. Explain why growth can involve an expensive copy and how considering a sequence of appends changes the cost discussion.",
+    "readings": [
+      "P01:slice-alias"
+    ]
+  },
+  "DS-02": {
+    "title": "Maps and hashing",
+    "aliases": [
+      "Go map",
+      "dictionary",
+      "hash table",
+      "collision",
+      "load factor",
+      "frequency count",
+      "ID indexing"
+    ],
+    "purpose": "A map associates a key with a value. A hash helps locate candidate entries, but different keys can collide. Load factor relates the number of entries to available buckets in a basic table model.",
+    "prior": [
+      "PG-01",
+      "PG-03"
+    ],
+    "related": [
+      "DS-09",
+      "AL-01",
+      "DM-02"
+    ],
+    "practice": "Count station visits using a Go map, including a repeated station and a missing ID. On paper, place several IDs in a few buckets using their remainders. Identify collisions as the table fills.",
+    "evidence": "Show the counts and distinguish an absent key from a stored zero. Explain the collision and load factor in your paper model. Building a hash table is optional.",
+    "readings": [
+      "P02:go-map",
+      "P02:hash-model"
+    ]
+  },
+  "DS-03": {
+    "title": "Stacks and last-in, first-out order",
+    "aliases": [
+      "stack",
+      "LIFO",
+      "push",
+      "pop",
+      "undo",
+      "call stack"
+    ],
+    "purpose": "A stack removes the most recently added item first. Keeping unfinished actions in that order lets a caller return to the latest pending step.",
+    "prior": [
+      "DS-01"
+    ],
+    "related": [
+      "AL-04",
+      "AL-06",
+      "DS-04"
+    ],
+    "practice": "Implement a small stack for undoing edits. Push two edits, undo one, add another and then empty the stack. Try one extra removal and decide how the caller learns that the stack is empty.",
+    "evidence": "Show the contents after each operation. Test the empty case and explain which edit must be removed next after an interleaved push and pop.",
+    "readings": [
+      "P07B:lifo-stack"
+    ]
+  },
+  "DS-04": {
+    "title": "Queues and first-in, first-out order",
+    "aliases": [
+      "queue",
+      "FIFO",
+      "enqueue",
+      "dequeue",
+      "front",
+      "waiting line"
+    ],
+    "purpose": "A queue removes the earliest remaining item first. It preserves arrival order even when adding new items and serving previous ones happen in turns.",
+    "prior": [
+      "DS-01"
+    ],
+    "related": [
+      "AL-05",
+      "DS-03",
+      "AL-12"
+    ],
+    "practice": "Implement a numbered ticket queue. Add two visitors, serve one, add a third and serve until empty. Check that an attempt to serve an empty queue leaves its state valid.",
+    "evidence": "Trace who is served next and why. Show an automated check for alternating arrivals and departures. Explain the work your implementation does on removal.",
+    "readings": [
+      "P07A:fifo-queue"
+    ]
+  },
+  "DS-05": {
+    "title": "Representing graphs",
+    "aliases": [
+      "adjacency list",
+      "adjacency matrix",
+      "edge list",
+      "neighbors",
+      "sparse graph",
+      "vertices"
+    ],
+    "purpose": "A graph representation determines how much work it takes to find neighbors or check for a connection. An adjacency list stores neighbors by vertex. A matrix stores possible pairs and an edge list stores connections.",
+    "prior": [
+      "DS-01",
+      "PS-02"
+    ],
+    "related": [
+      "DM-03",
+      "DS-09",
+      "AL-05",
+      "AL-06"
+    ],
+    "practice": "Draw a ferry network with an isolated port, a cycle and a connecting route. Build its adjacency lists. Sketch the same data in a matrix and as pairs, keeping track of the isolated port.",
+    "evidence": "Retrieve the neighbors of one port and check a proposed direct link. Compare lookup work and memory as the number of ports grows with few routes.",
+    "readings": [
+      "P09:graph-storage",
+      "P09:graph-terms"
+    ]
+  },
+  "DS-06": {
+    "title": "Trees and hierarchy",
+    "aliases": [
+      "tree",
+      "root",
+      "leaf",
+      "parent",
+      "child",
+      "subtree",
+      "BST",
+      "binary search tree",
+      "heap"
+    ],
+    "purpose": "A rooted tree organizes nodes into parent and child relationships. Every node except the root has one parent. A unique path from the root makes ancestry and subtrees useful for explaining hierarchies.",
+    "prior": [
+      "PS-02"
+    ],
+    "related": [
+      "DM-03",
+      "AL-11",
+      "DS-08"
+    ],
+    "practice": "Sketch a course with sections, lessons and exercises. Mark leaves and the ancestors of one lesson. Add a second parent to one exercise and explain which assumption breaks. On Path B, represent a small directory hierarchy.",
+    "evidence": "Explain the root, a subtree and the route to a leaf. Distinguish a tree from a structure with shared children. Binary search trees and heaps are recommended extensions.",
+    "readings": []
+  },
+  "DS-07": {
+    "title": "Grid state and restoration",
+    "aliases": [
+      "2D array",
+      "two-dimensional slices",
+      "occupancy",
+      "coordinates",
+      "shallow copy",
+      "deep copy",
+      "restore"
+    ],
+    "purpose": "On Path B, a grid records which cells are occupied and which choices are still legal. Aliased rows can let an abandoned trial corrupt another candidate, even when the outer slice was copied.",
+    "prior": [
+      "PG-04",
+      "DS-01",
+      "PS-02"
+    ],
+    "related": [
+      "AL-10",
+      "DM-03"
+    ],
+    "practice": "In a small seating grid, reserve two neighboring seats temporarily. Try a second reservation that overlaps them. Abandon the trial and compare every cell with its original value. Repeat with a copied outer slice.",
+    "evidence": "Show the before, trial and restored grids. Identify any shared storage and explain why the next choice starts with clean state.",
+    "readings": [
+      "P07B:slice-internals",
+      "P02:go-rows"
+    ]
+  },
+  "DS-08": {
+    "title": "Linked lists",
+    "aliases": [
+      "linked list",
+      "node",
+      "next pointer",
+      "head",
+      "tail",
+      "nil",
+      "linked structure"
+    ],
+    "purpose": "A linked list represents order through links between nodes. To reach a later node, follow links from the head until you reach the node or the end. Losing a link can make the rest of the list unreachable from the head.",
+    "prior": [
+      "PG-04",
+      "DS-01"
+    ],
+    "related": [
+      "DS-03",
+      "DS-04",
+      "DS-06"
+    ],
+    "practice": "Draw four cards joined by arrows. Trace access to the third card, insert a card after the first and remove the original head. Repeat with an empty list and a single card.",
+    "evidence": "Explain which links must change, how traversal stops and why finding a position can take several steps. Implementing the list is a recommended extension.",
+    "readings": []
+  },
+  "DS-09": {
+    "title": "Choosing a data structure",
+    "aliases": [
+      "structure selection",
+      "indexing",
+      "lookup cost",
+      "memory trade-off",
+      "space complexity"
+    ],
+    "purpose": "The best representation depends on the operations you need most. Fast lookup, ordered traversal and low memory use can pull a design in different directions.",
+    "prior": [
+      "DS-01",
+      "DS-02",
+      "PS-04"
+    ],
+    "related": [
+      "AL-01",
+      "BE-05",
+      "DS-05"
+    ],
+    "practice": "Store a short list of deliveries with sparse IDs. Compare an ordered slice with a map for finding one delivery, inserting a new record and printing arrival order. Try a repeated ID.",
+    "evidence": "Defend your choice using operation counts, storage and the required order. Explain which extra state an alternative would need to give the same result.",
+    "readings": [
+      "P06:map-lookup",
+      "P02:go-map"
+    ]
+  },
+  "AL-01": {
+    "title": "Time and space complexity",
+    "aliases": [
+      "Big O",
+      "Big-O",
+      "Theta",
+      "Omega",
+      "Θ",
+      "Ω",
+      "asymptotic bounds",
+      "amortized analysis",
+      "benchmarks",
+      "Big Theta",
+      "Big Omega"
+    ],
+    "purpose": "Big O gives an asymptotic upper bound, Omega a lower bound and Theta a tight bound. Count work and extra storage for the actual implementation. A timing measurement describes one run on one setup.",
+    "prior": [
+      "DS-01",
+      "PS-04"
+    ],
+    "related": [
+      "DM-06",
+      "DM-07",
+      "TD-06"
+    ],
+    "practice": "Compare scanning a collection once with comparing every pair. Count operations as input doubles and track peak extra storage. For an expanding slice, spread the cost of occasional copying over the whole sequence.",
+    "evidence": "Explain the input size, bounds and amortized reasoning. Contrast the predicted trend with a small measurement and account for setup work.",
+    "readings": [
+      "P07B:growth-model",
+      "P09:route-bench"
+    ]
+  },
+  "AL-02": {
+    "title": "Linear and binary search",
+    "aliases": [
+      "sequential search",
+      "binary search",
+      "sorted array",
+      "interval",
+      "off by one",
+      "lookup"
+    ],
+    "purpose": "Linear search inspects candidates in sequence. Binary search relies on an ordered search space so a comparison can exclude a whole region. A clear boundary convention prevents skipped candidates.",
+    "prior": [
+      "DS-01",
+      "PS-06"
+    ],
+    "related": [
+      "AL-01",
+      "AL-03",
+      "DM-06"
+    ],
+    "practice": "Implement both searches for a shelf number. Compare empty, single-item, duplicate and missing cases. Try an unsorted list and identify when a binary-search decision loses a valid candidate.",
+    "evidence": "Show how the remaining interval shrinks, why the search terminates and when ordering the data first might outweigh the saving in comparisons.",
+    "readings": []
+  },
+  "AL-03": {
+    "title": "Sorting and ordering",
+    "aliases": [
+      "basic sort",
+      "insertion sort",
+      "merge sort",
+      "comparison",
+      "sorting algorithm",
+      "n log n",
+      "O(n log n)",
+      "tie-break"
+    ],
+    "purpose": "A sort must put values in the requested order while preserving every input item. Simple sorts expose how comparisons and moves accumulate. Splitting and merging helps explain n log n growth.",
+    "prior": [
+      "DS-01",
+      "AL-01"
+    ],
+    "related": [
+      "AL-02",
+      "AL-11",
+      "PS-03"
+    ],
+    "practice": "Implement one basic sort for a list of scores. Check equal, sorted and reversed values. Sketch how many levels and how much merging a divide-and-conquer sort would need. On Path B, apply the file ordering rules to a fixture.",
+    "evidence": "Show sorted output with duplicates intact and trace one pass. Explain why a sort with logarithmically many linear passes grows differently. Implementing an advanced sort is optional.",
+    "readings": [
+      "P08B:entry-sort",
+      "P08B:merge-growth"
+    ]
+  },
+  "AL-04": {
+    "title": "Recursion and the call stack",
+    "aliases": [
+      "recursive calls",
+      "base case",
+      "stack frame",
+      "return order",
+      "termination"
+    ],
+    "purpose": "A recursive call leaves a pending computation on the call stack. A base case stops the chain, and a smaller remaining problem explains why that case is eventually reached.",
+    "prior": [
+      "PG-02",
+      "DS-03"
+    ],
+    "related": [
+      "AL-06",
+      "AL-10",
+      "AL-11"
+    ],
+    "practice": "Trace a count of nested boxes until an empty box is reached. Mark the pending work on each call and its return order. Then implement a small variant that counts the contents instead of the boxes.",
+    "evidence": "At Lem-in entry, explain the trace and stopping condition. By graduation, demonstrate application on a new input. Use the Path B search and traversal tasks for deeper practice.",
+    "readings": [
+      "P07B:recursive-cases",
+      "P07B:lifo-stack"
+    ]
+  },
+  "AL-05": {
+    "title": "Breadth-first search",
+    "aliases": [
+      "BFS",
+      "breadth first search",
+      "level order",
+      "queue",
+      "reachability",
+      "unweighted shortest path"
+    ],
+    "purpose": "Breadth-first search explores a graph in layers from a start vertex. A queue preserves the order of discovery, which makes layer numbers useful for minimum-edge distances in an unweighted graph.",
+    "prior": [
+      "DS-04",
+      "DS-05",
+      "AL-01"
+    ],
+    "related": [
+      "DM-03",
+      "AL-06",
+      "AL-07"
+    ],
+    "practice": "Implement a traversal of a bus network with a loop and an unreachable stop. Record the queue, discovery order and distance to each reachable stop. Change the order in which neighbors appear.",
+    "evidence": "Show which results can change with neighbor order. Explain why processing each vertex and scanning its adjacency list once gives O(V + E) work over the graph.",
+    "readings": [
+      "P09:bfs-layers",
+      "P09:path-parents"
+    ]
+  },
+  "AL-06": {
+    "title": "Depth-first search",
+    "aliases": [
+      "DFS",
+      "depth first search",
+      "visited set",
+      "reachability",
+      "cycle",
+      "stack"
+    ],
+    "purpose": "Depth-first search follows a branch as far as possible before returning to an unfinished choice. Tracking visited vertices keeps a cycle from causing repeated exploration.",
+    "prior": [
+      "DS-03",
+      "DS-05",
+      "AL-01"
+    ],
+    "related": [
+      "DM-03",
+      "AL-04",
+      "AL-05"
+    ],
+    "practice": "Implement a traversal of a small trail map using a stack or recursive calls. Include a cycle and an isolated point. Mark when a vertex is first visited and when exploration returns to an earlier branch.",
+    "evidence": "Display the visited set and stack at a branch. Explain why finding a route first does not guarantee the shortest route. Justify O(V + E) work for a suitable adjacency list.",
+    "readings": [
+      "P09:dfs-stack"
+    ]
+  },
+  "AL-07": {
+    "title": "Reconstructing paths",
+    "aliases": [
+      "predecessor",
+      "parent tracking",
+      "shortest path",
+      "route recovery",
+      "unweighted graph"
+    ],
+    "purpose": "An exploration can record which earlier vertex led to a newly discovered vertex. A parent chain then gives a route to the source. The traversal used to set those parents determines what the route guarantees.",
+    "prior": [
+      "DS-05",
+      "AL-05"
+    ],
+    "related": [
+      "AL-06",
+      "AL-09",
+      "DM-03"
+    ],
+    "practice": "On an unweighted trail map, reach one stop by two equally short routes. Record first-discovery parents during BFS, recover one route and test a destination outside the connected component.",
+    "evidence": "Check that consecutive stops share an edge and the length matches the BFS distance. Explain how you handle an unreachable destination and a destination equal to the source.",
+    "readings": [
+      "P09:path-parents",
+      "P09:bfs-layers"
+    ]
+  },
+  "AL-08": {
+    "title": "Greedy decisions",
+    "aliases": [
+      "greedy algorithm",
+      "local optimum",
+      "global optimum",
+      "heuristic",
+      "counterexample"
+    ],
+    "purpose": "A greedy rule commits to a locally attractive choice. Whether it reaches a global optimum depends on the objective and constraints. Testing the rule on a small complete set of alternatives can expose its limits.",
+    "prior": [
+      "PS-05",
+      "PS-06"
+    ],
+    "related": [
+      "AL-09",
+      "DM-05"
+    ],
+    "practice": "Schedule talks in a single room to maximize the number that fit. Apply a longest-talk-first rule. Try several short talks competing with one long talk, and compare your schedule with every feasible alternative in that small example.",
+    "evidence": "State the decision rule, show each accepted or rejected talk and give a counterexample or a carefully limited claim about when the rule works.",
+    "readings": []
+  },
+  "AL-09": {
+    "title": "Capacity and scheduling across routes",
+    "aliases": [
+      "multipath",
+      "multi-path",
+      "flow",
+      "conflicts",
+      "bottleneck",
+      "load balancing",
+      "scheduling",
+      "max flow",
+      "residual graph"
+    ],
+    "purpose": "A shortest route for one traveler can delay a group when several routes share a bottleneck. Capacity limits, occupancy and workload distribution determine how much can move per turn.",
+    "prior": [
+      "PS-05",
+      "DS-05",
+      "AL-07"
+    ],
+    "related": [
+      "AL-08",
+      "DM-05",
+      "SA-05"
+    ],
+    "practice": "Draw two delivery routes through one loading bay and a longer route that bypasses it. Give the bay a per-turn limit. Compare schedules for one parcel and for a larger batch, recording each parcel’s location by turn.",
+    "evidence": "Verify that moves are legal, no parcel is lost and the schedule terminates. Explain the final arrival time. Advanced flow methods remain recommended extensions.",
+    "readings": [
+      "P09:flow-basics",
+      "P09:flow-extensions"
+    ]
+  },
+  "AL-10": {
+    "title": "Backtracking and pruning",
+    "aliases": [
+      "search tree",
+      "backtrack",
+      "pruning",
+      "branching factor",
+      "undo",
+      "restore state"
+    ],
+    "purpose": "On Path B, backtracking explores choices and restores state before trying alternatives. A pruning rule can safely discard a choice only when you can explain why the rejected branch cannot improve the result.",
+    "prior": [
+      "DS-07",
+      "AL-04",
+      "PS-05"
+    ],
+    "related": [
+      "AL-01",
+      "DM-05"
+    ],
+    "practice": "Arrange a few labeled tiles in a tiny grid with blocked cells. Trace two sibling branches, undo the first choice and propose a limit for abandoning an impossible branch. Compare against exploring all choices on the same fixture.",
+    "evidence": "Show a restored grid and branch counts before and after pruning. Explain why a valid optimum survives and how branching affects time and storage.",
+    "readings": [
+      "P07B:choice-tree",
+      "P07B:bound-example",
+      "P07B:search-measurements"
+    ]
+  },
+  "AL-11": {
+    "title": "Recursive tree traversal",
+    "aliases": [
+      "directory walk",
+      "recursive listing",
+      "tree traversal",
+      "DFS",
+      "cycle handling",
+      "symlink"
+    ],
+    "purpose": "On Path B, walking a hierarchy recursively requires a clear rule for visiting children and returning to the parent. A link to an ancestor can turn what appears to be a tree into a cycle.",
+    "prior": [
+      "DS-06",
+      "AL-04",
+      "AL-06"
+    ],
+    "related": [
+      "OS-05",
+      "OS-10",
+      "AL-03"
+    ],
+    "practice": "Draw a small directory hierarchy with siblings, an empty directory and a link back to an ancestor. Predict a depth-first visit order. In a disposable fixture, compare a walk with the behavior required by the applicable subject.",
+    "evidence": "Trace pending calls and returned paths. Explain how the link policy affects termination and show a test for an empty directory or unavailable child.",
+    "readings": [
+      "P08B:directory-dfs",
+      "P08B:link-kinds"
+    ]
+  },
+  "AL-12": {
+    "title": "Broadcast cost and slow receivers",
+    "aliases": [
+      "fan-out",
+      "broadcast complexity",
+      "client indexing",
+      "FIFO",
+      "blocking writes",
+      "backpressure"
+    ],
+    "purpose": "On Path A, finding one client by ID and sending a message to every eligible client have different costs. A slow receiver can also extend elapsed time or increase queued data.",
+    "prior": [
+      "DS-02",
+      "DS-04",
+      "AL-01"
+    ],
+    "related": [
+      "NW-06",
+      "OS-07",
+      "TD-07"
+    ],
+    "practice": "Model a room with a sender and several receivers. Record recipient lookups, outgoing bytes and queued messages for one broadcast. Double the receivers, then keep one receiver from reading in a local experiment.",
+    "evidence": "Explain which work grows with recipient count, which grows with payload size and how a stalled connection affects other clients. Show that cleanup removes the departed receiver.",
+    "readings": [
+      "P07A:client-map",
+      "P07A:fifo-queue"
+    ]
+  },
+  "DM-01": {
+    "title": "Sets and set operations",
+    "aliases": [
+      "set",
+      "union",
+      "intersection",
+      "difference",
+      "membership",
+      "distinct",
+      "duplicates"
+    ],
+    "purpose": "A set records whether an element belongs, independent of input order or repeated occurrences. Union collects members from either set, intersection keeps shared members and difference keeps members left after exclusion.",
+    "prior": [
+      "PG-01"
+    ],
+    "related": [
+      "DS-02",
+      "DM-02",
+      "AL-06"
+    ],
+    "practice": "Compare two guest lists containing repeated names. Use stable guest IDs to find everyone invited, everyone on both lists and those unique to each list. Repeat with an empty list.",
+    "evidence": "Show how the results change when records repeat. Explain why counting appearances answers a different question from checking membership.",
+    "readings": [
+      "P02:go-map"
+    ]
+  },
+  "DM-02": {
+    "title": "Relations and functions",
+    "aliases": [
+      "ordered pair",
+      "domain",
+      "codomain",
+      "mapping",
+      "one-to-many",
+      "many-to-many"
+    ],
+    "purpose": "A relation records ordered pairs. A function assigns exactly one output to each input in its domain. That distinction shapes what a lookup by ID can return.",
+    "prior": [
+      "DM-01"
+    ],
+    "related": [
+      "DS-02",
+      "BE-05",
+      "DB-02"
+    ],
+    "practice": "Write pairs for artists and concerts, allowing several concerts per artist. Compare this relation with concert IDs mapped to their single scheduled dates. Introduce a missing date and two conflicting dates.",
+    "evidence": "Identify which mapping satisfies the function rule on the stated domain. Explain how the representation preserves several concerts for one artist.",
+    "readings": [
+      "P06:map-lookup"
+    ]
+  },
+  "DM-03": {
+    "title": "Graph concepts and connectivity",
+    "aliases": [
+      "graph theory",
+      "vertex",
+      "edge",
+      "degree",
+      "Handshaking Lemma",
+      "handshake lemma",
+      "cycle",
+      "path",
+      "connected component"
+    ],
+    "purpose": "Vertices and edges model entities and links. In a simple undirected graph each edge contributes to the degrees of both endpoints, so the sum of degrees equals twice the number of edges. This gives a quick consistency check.",
+    "prior": [
+      "DM-01",
+      "DM-02"
+    ],
+    "related": [
+      "DS-05",
+      "AL-05",
+      "AL-06"
+    ],
+    "practice": "Draw a simple undirected network with a cycle and an isolated vertex. Count edges and degrees independently. Mark a path, then remove an edge and test whether the same endpoints are still connected.",
+    "evidence": "Reconcile your counts using the Handshaking Lemma. Exhibit a path and a cycle, identify the components and explain why degree counts alone cannot establish connectivity.",
+    "readings": [
+      "P09:graph-terms",
+      "P07B:cell-connectivity"
+    ]
+  },
+  "DM-04": {
+    "title": "Logic and truth tables",
+    "aliases": [
+      "Boolean logic",
+      "AND",
+      "OR",
+      "NOT",
+      "negation",
+      "De Morgan",
+      "De Morgan’s laws",
+      "implication",
+      "quantifiers",
+      "for all",
+      "exists",
+      "De Morgan's laws",
+      "DeMorgan"
+    ],
+    "purpose": "A truth table makes a rule testable across all combinations. De Morgan’s laws change AND to OR or OR to AND when negation moves inside. An implication fails when its premise holds but its conclusion fails.",
+    "prior": [
+      "PG-01"
+    ],
+    "related": [
+      "PS-03",
+      "PS-06",
+      "DM-05"
+    ],
+    "practice": "Build a truth table for a parcel accepted only when its label is present and its weight is valid. Write the rejection rule in two equivalent forms and test them. Compare “every parcel passed” with “at least one failed,” including an empty batch.",
+    "evidence": "Show each row and explain one false implication. Negate a statement about all items and provide a concrete witness to the negation.",
+    "readings": []
+  },
+  "DM-05": {
+    "title": "Bounds and correctness arguments",
+    "aliases": [
+      "lower bound",
+      "upper bound",
+      "proof by counterexample",
+      "invariant",
+      "induction",
+      "contradiction"
+    ],
+    "purpose": "A lower bound rules out smaller values for a minimization problem. A feasible construction supplies an upper bound. If the two meet, they support an optimality argument without checking every candidate.",
+    "prior": [
+      "PS-05",
+      "PS-06",
+      "DM-04"
+    ],
+    "related": [
+      "AL-08",
+      "AL-09",
+      "AL-10"
+    ],
+    "practice": "Estimate the minimum trips needed to carry parcels when each trip has a fixed capacity. Build a feasible schedule. Add a rule preventing two particular parcels from sharing a trip and reconsider the original claim.",
+    "evidence": "Explain which bound still holds, where a gap remains and which case challenges the original reasoning. Induction and contradiction are optional ways to extend the argument.",
+    "readings": [
+      "P07B:optimization-goal"
+    ]
+  },
+  "DM-06": {
+    "title": "Number representations and growth",
+    "aliases": [
+      "binary",
+      "hexadecimal",
+      "decimal",
+      "base conversion",
+      "logarithm",
+      "exponent",
+      "exponential",
+      "quadratic",
+      "log n"
+    ],
+    "purpose": "Digits encode a value using powers of the base. The number of times a quantity can be halved connects logarithms to search, while repeatedly doubling a collection illustrates exponential growth.",
+    "prior": [
+      "PG-01"
+    ],
+    "related": [
+      "AL-01",
+      "AL-02",
+      "DM-07"
+    ],
+    "practice": "Represent the same small quantity in binary, decimal and hexadecimal. Check a base conversion against a hand calculation. Tabulate how many halvings reach one as the starting quantity doubles and compare with scanning every item and every pair.",
+    "evidence": "Explain the value of each digit, reject a digit invalid for the base and distinguish logarithmic, linear, quadratic and exponential trends using your table.",
+    "readings": [
+      "P01:go-base",
+      "P07B:growth-model"
+    ]
+  },
+  "DM-07": {
+    "title": "Counting possibilities",
+    "aliases": [
+      "counting principles",
+      "product rule",
+      "sum rule",
+      "combinations",
+      "branching factor",
+      "case analysis"
+    ],
+    "purpose": "Add counts for disjoint alternatives and multiply the choices across stages when each prefix has the same number of continuations. If a choice restricts later options, count the resulting cases separately.",
+    "prior": [
+      "DM-01",
+      "DM-06"
+    ],
+    "related": [
+      "AL-01",
+      "AL-10",
+      "TD-08"
+    ],
+    "practice": "Give a ticket one of three colors and one of two sizes. List the possibilities, then forbid one pairing. Extend to two tickets and decide whether order and repeated choices matter.",
+    "evidence": "Match a count to a small exhaustive list. Explain any duplicate or missing cases and how adding another decision changes the number of possibilities.",
+    "readings": []
+  },
+  "OS-01": {
+    "title": "Operating systems and kernel boundaries",
+    "aliases": [
+      "operating system",
+      "Unix",
+      "Linux",
+      "kernel mode",
+      "user space",
+      "user mode",
+      "abstraction"
+    ],
+    "purpose": "An operating system presents abstractions such as processes and files. Application code runs in user space and requests kernel services for operations such as opening a file. The boundary helps isolate programs and mediate access.",
+    "prior": [
+      "PG-08"
+    ],
+    "related": [
+      "OS-02",
+      "OS-03",
+      "OS-11"
+    ],
+    "practice": "Sketch the path from a Go program reading a note to the file data it receives. Mark where the operating system checks access. Compare an existing file with a missing one.",
+    "evidence": "Explain which work belongs to the application, which depends on the kernel and how an unsuccessful request becomes visible to the program.",
+    "readings": [
+      "P05:os-runtime"
+    ]
+  },
+  "OS-02": {
+    "title": "Processes, threads and goroutines",
+    "aliases": [
+      "PID",
+      "process",
+      "thread",
+      "goroutine",
+      "Go runtime",
+      "scheduler",
+      "concurrency",
+      "parallelism"
+    ],
+    "purpose": "A process provides execution resources and an address space. The operating system schedules threads, and the Go runtime schedules goroutines onto threads. Concurrent tasks can make interleaved progress even on one core.",
+    "prior": [
+      "OS-01"
+    ],
+    "related": [
+      "OS-06",
+      "OS-07",
+      "OS-08"
+    ],
+    "practice": "Observe a locally started Go program in a process viewer. Sketch two tasks taking turns while one waits for input, then draw how they could overlap on two cores. Relate the sketch to the process you observed.",
+    "evidence": "Identify the process and its lifetime. Distinguish evidence of concurrency from evidence of parallel execution and explain why a goroutine count need not match a thread count.",
+    "readings": [
+      "P05:go-routines",
+      "P07A:go-scheduling"
+    ]
+  },
+  "OS-03": {
+    "title": "Memory and process isolation",
+    "aliases": [
+      "RAM",
+      "storage",
+      "persistence",
+      "virtual memory",
+      "address space",
+      "heap",
+      "stack",
+      "isolation"
+    ],
+    "purpose": "An address used by a process belongs to its virtual address space. Operating-system isolation allows programs to use similar addresses independently. Working memory and a saved file also have different lifetimes.",
+    "prior": [
+      "PG-04",
+      "OS-01"
+    ],
+    "related": [
+      "OS-02",
+      "OS-12",
+      "PG-08"
+    ],
+    "practice": "Start two copies of a small program with the same note. Change one in-memory copy, then save a new file from that process. Predict what the second process sees before and after reopening the new file.",
+    "evidence": "Sketch the two address spaces, RAM and persistent storage. Explain which changes survive exit and why a similar address in a different process would not imply shared data.",
+    "readings": [
+      "P01:os-memory",
+      "P05:os-runtime"
+    ]
+  },
+  "OS-04": {
+    "title": "Terminal input, output and signals",
+    "aliases": [
+      "terminal",
+      "shell",
+      "CLI",
+      "stdin",
+      "stdout",
+      "stderr",
+      "pipeline",
+      "pipe",
+      "redirection",
+      "signal",
+      "interrupt",
+      "SIGINT",
+      "standard input",
+      "standard output",
+      "standard error"
+    ],
+    "purpose": "A shell pipe can feed one program’s output into another. Redirection can send a stream to a file. Keeping diagnostic output separate from regular data helps the next program consume only the intended values. A signal can interrupt running work.",
+    "prior": [
+      "PG-08",
+      "OS-01",
+      "OS-02"
+    ],
+    "related": [
+      "OS-07",
+      "PE-01"
+    ],
+    "practice": "Use a disposable folder and a small local utility that prints lines. Pipe those lines to a counter, then redirect them to a new file. Observe where a diagnostic appears. Interrupt a waiting process that you started.",
+    "evidence": "Draw the destinations of input, regular output and errors. Compare the observable effect of a normal exit with the interrupt, including any partial output.",
+    "readings": []
+  },
+  "OS-05": {
+    "title": "Filesystem hierarchy and paths",
+    "aliases": [
+      "filesystem",
+      "file system",
+      "path",
+      "root directory",
+      "absolute path",
+      "relative path",
+      "current working directory",
+      "parent directory"
+    ],
+    "purpose": "A directory links names to entries in a hierarchy. Absolute paths start from the process’s root, while relative paths depend on a starting directory. The same text can therefore resolve to different files.",
+    "prior": [
+      "PG-08",
+      "OS-01"
+    ],
+    "related": [
+      "OS-09",
+      "OS-10",
+      "OS-11"
+    ],
+    "practice": "Make a small disposable tree with two files sharing a name in different folders. Reach one file using an absolute path and two different relative paths. Change the working directory and repeat the lookup.",
+    "evidence": "Draw the path components and mark the first failing lookup for a missing parent. Explain why an unchanged relative path can yield a different result.",
+    "readings": [
+      "P08B:unix-paths"
+    ]
+  },
+  "OS-06": {
+    "title": "Shared-state safety",
+    "aliases": [
+      "shared memory",
+      "data race",
+      "race condition",
+      "critical section",
+      "atomicity",
+      "synchronization",
+      "race detector"
+    ],
+    "purpose": "Two updates can each look correct in isolation yet lose a change when their steps overlap. Protecting shared state means first identifying the rule that must hold across the whole update.",
+    "prior": [
+      "PS-06",
+      "OS-02"
+    ],
+    "related": [
+      "OS-08",
+      "TD-07",
+      "BE-09"
+    ],
+    "practice": "Trace two requests reserving the last available spot. Interleave their checks and updates on paper. If shared-state practice is needed before Forum, build a local exercise that coordinates the requests and check the result repeatedly.",
+    "evidence": "Show why two successful reservations would violate the rule. Present a protected update and check its final state as well as the race detector output. A clean run alone cannot establish correctness.",
+    "readings": [
+      "P10:go-races",
+      "P06:map-concurrency"
+    ]
+  },
+  "OS-07": {
+    "title": "File descriptors and blocking I/O",
+    "aliases": [
+      "FD",
+      "file descriptor",
+      "blocking read",
+      "blocking write",
+      "open handle",
+      "resource leak",
+      "EOF"
+    ],
+    "purpose": "A Unix file descriptor identifies an open resource in a process. A read may wait for input and a write may wait for space. Resources left open can keep other tasks waiting or exhaust available handles.",
+    "prior": [
+      "PG-08",
+      "OS-02"
+    ],
+    "related": [
+      "OS-04",
+      "NW-07",
+      "NW-08"
+    ],
+    "practice": "Sketch a pipe between two local tasks. Compare a quiet writer that remains open with one that closes its end. On Path A, inspect the owning process and socket state during a client disconnect.",
+    "evidence": "Explain the difference between waiting, reaching the end of input and receiving an error. Identify where each handle is closed and which operation might otherwise stay blocked.",
+    "readings": [
+      "P06:io-contract",
+      "P07A:socket-states"
+    ]
+  },
+  "OS-08": {
+    "title": "Mutexes and channels",
+    "aliases": [
+      "mutex",
+      "lock",
+      "unlock",
+      "channel",
+      "send",
+      "receive",
+      "blocking",
+      "synchronization",
+      "mutual exclusion"
+    ],
+    "purpose": "A mutex can guard a shared critical section. A channel coordinates communication between goroutines. Reasoning about who owns the state and when each operation can proceed helps identify unsafe access and stalled work.",
+    "prior": [
+      "OS-02",
+      "OS-06"
+    ],
+    "related": [
+      "TD-07",
+      "SA-05",
+      "NW-06"
+    ],
+    "practice": "Trace two workers updating a tally. Sketch a guarded update and a channel handoff. On Path A, run separate experiments with both approaches and compare the observed outcomes. On either path, address any shared-state gap before Forum work that depends on it.",
+    "evidence": "Explain where each operation can block and how workers finish safely. For Path A, demonstrate both experiments independently and justify the coordination choice allowed for the project.",
+    "readings": [
+      "P07A:go-mutex",
+      "P07A:go-channels"
+    ]
+  },
+  "OS-09": {
+    "title": "Inodes and file metadata",
+    "aliases": [
+      "inode",
+      "metadata",
+      "link count",
+      "timestamps",
+      "file type",
+      "stat",
+      "lstat",
+      "long listing"
+    ],
+    "purpose": "On a typical Unix filesystem a directory entry maps a name to an inode. Metadata such as type, size and link count describes the file object. Distinct names can refer to the same object.",
+    "prior": [
+      "OS-05"
+    ],
+    "related": [
+      "OS-10",
+      "OS-11",
+      "AL-03"
+    ],
+    "practice": "In a disposable Path B fixture, create a file and a hard link in the same filesystem. Compare their identifiers, metadata and link counts. Change the file through one name and inspect the other.",
+    "evidence": "Match a long listing to the observed metadata. Explain which values belong to the directory entry, why the names can differ and why the same inode number on another filesystem is insufficient to establish identity.",
+    "readings": [
+      "P08B:unix-inode",
+      "P08B:go-metadata"
+    ]
+  },
+  "OS-10": {
+    "title": "Permissions, ACLs and links",
+    "aliases": [
+      "Unix mode",
+      "permission bits",
+      "octal",
+      "bitwise mask",
+      "access control list",
+      "hard link",
+      "symlink",
+      "symbolic link",
+      "broken link",
+      "cycle",
+      "rwx",
+      "permission mask"
+    ],
+    "purpose": "Unix mode bits encode permissions for owner, group and others. Directory search and listing are different operations. An access control list can refine access, and a symbolic link stores a path that may later stop resolving.",
+    "prior": [
+      "OS-05",
+      "OS-09"
+    ],
+    "related": [
+      "AL-11",
+      "OS-11",
+      "DM-06"
+    ],
+    "practice": "For a disposable Path B tree, decode a mode into octal digits and test selected bits with masks. Compare a hard link and a symbolic link. Rename the target, inspect the links and sketch a link back to a parent.",
+    "evidence": "Show mode interpretation, distinguish access to a link from access to its target and explain an ACL mask at a conceptual level. Demonstrate how your fixture exposes a broken link or a traversal cycle.",
+    "readings": [
+      "P08B:unix-inode",
+      "P08B:acl-mask",
+      "P08B:link-kinds"
+    ]
+  },
+  "OS-11": {
+    "title": "System calls and library wrappers",
+    "aliases": [
+      "syscall",
+      "system call",
+      "OS wrapper",
+      "Stat",
+      "Lstat",
+      "strace",
+      "kernel boundary"
+    ],
+    "purpose": "A library wrapper translates an application request into operating-system operations. A single library call can involve several system calls. The wrapper exposes a result or failure the program can handle.",
+    "prior": [
+      "PG-07",
+      "OS-01",
+      "OS-05"
+    ],
+    "related": [
+      "OS-09",
+      "OS-10",
+      "TD-04"
+    ],
+    "practice": "Trace a request for a file’s metadata from a Go function to the kernel and back. Contrast a missing entry with a failed intermediate lookup. On Path B, compare wrappers that follow a final symbolic link with ones that inspect the link itself.",
+    "evidence": "Explain the operation, path and failure at each layer. On Path B, demonstrate the difference on a controlled fixture. System-call tracing is an optional diagnostic aid.",
+    "readings": [
+      "P08B:go-metadata",
+      "P08B:syscall-trace"
+    ]
+  },
+  "OS-12": {
+    "title": "Virtual machines and containers",
+    "aliases": [
+      "VM",
+      "virtualization",
+      "containers",
+      "Docker",
+      "namespaces",
+      "cgroups",
+      "control groups",
+      "isolation"
+    ],
+    "purpose": "A virtual machine runs a guest kernel. Linux containers on the same Linux host share its kernel while namespaces separate views of resources and control groups account for or limit resource use.",
+    "prior": [
+      "OS-01",
+      "OS-02",
+      "OS-03"
+    ],
+    "related": [
+      "SD-01",
+      "SD-02",
+      "NW-09"
+    ],
+    "practice": "Draw two virtual machines and two containers on a Linux host. Locate the kernels and application processes. Consider a process seeing a different set of process IDs and a process reaching a memory limit.",
+    "evidence": "Explain which observation relates to visibility and which to resource control. Compare the isolation boundaries without relying on a particular directory layout or orchestration tool.",
+    "readings": [
+      "P05:docker-vm",
+      "P05:docker-kernel"
+    ]
+  },
+  "NW-01": {
+    "title": "Addresses, ports and name resolution",
+    "aliases": [
+      "IP",
+      "IPv4",
+      "IPv6",
+      "DNS",
+      "Domain Name System",
+      "NAT",
+      "network address translation",
+      "port",
+      "hostname",
+      "loopback",
+      "routing",
+      "binding",
+      "subnet"
+    ],
+    "purpose": "DNS can resolve a host name to IPv4 or IPv6 addresses. Routing moves traffic toward a destination, and a server binds to an address and port to receive requests. Address translation can change the endpoints observed across a network boundary.",
+    "prior": [
+      "OS-02"
+    ],
+    "related": [
+      "NW-02",
+      "NW-09",
+      "NW-10"
+    ],
+    "practice": "Label the host, port and path in a local service URL. Compare reaching the service by its name and by a loopback address. Sketch what would change for a request from another machine through a router.",
+    "evidence": "Explain which step could fail if the name resolves correctly but the listener uses another address or port. Distinguish resolution, routing and translation. Advanced subnetting is optional.",
+    "readings": [
+      "P03:uri-authority"
+    ]
+  },
+  "NW-02": {
+    "title": "TCP, UDP and sockets",
+    "aliases": [
+      "Transmission Control Protocol",
+      "User Datagram Protocol",
+      "socket",
+      "TCP handshake",
+      "SYN",
+      "SYN-ACK",
+      "ACK",
+      "reliability",
+      "retransmission"
+    ],
+    "purpose": "A socket is a communication endpoint. TCP establishes a connection and delivers an ordered stream of bytes, retransmitting missing data as needed. UDP carries separate datagrams without TCP’s ordering and delivery guarantees.",
+    "prior": [
+      "NW-01"
+    ],
+    "related": [
+      "NW-07",
+      "NW-08",
+      "NW-11"
+    ],
+    "practice": "Draw the endpoints of a fresh TCP connection and label the handshake. Consider a delayed packet and a missing packet. Compare how an application would interpret a sequence of independent UDP datagrams.",
+    "evidence": "Explain which guarantees the application can rely on and why one TCP read might contain only part of a message. TCP socket implementation belongs to Path A.",
+    "readings": [
+      "P03:tcp-handshake"
+    ]
+  },
+  "NW-03": {
+    "title": "The client and server model",
+    "aliases": [
+      "client-server",
+      "request response",
+      "browser",
+      "service",
+      "upstream",
+      "HTTP flow"
+    ],
+    "purpose": "The client initiates a request and the server handles it. One application can play both roles when it accepts a browser request and then retrieves information from a separate service.",
+    "prior": [
+      "NW-01",
+      "NW-02"
+    ],
+    "related": [
+      "BE-01",
+      "NW-04",
+      "NW-05"
+    ],
+    "practice": "Draw a browser requesting a local event page whose server consults a data service. Label the client and server on each exchange. Trace what a user might see if only the second exchange fails.",
+    "evidence": "Identify who initiated each request and who chose the response. Explain why a working browser connection alone says little about the availability of an upstream service.",
+    "readings": [
+      "P03:http-flow",
+      "P03:go-server"
+    ]
+  },
+  "NW-04": {
+    "title": "HTTP messages and methods",
+    "aliases": [
+      "HTTP/1.1",
+      "CRLF",
+      "request line",
+      "headers",
+      "body",
+      "GET",
+      "POST",
+      "status code",
+      "redirect",
+      "statelessness",
+      "HTTP/2",
+      "HTTP/3",
+      "carriage return",
+      "line feed"
+    ],
+    "purpose": "An HTTP/1.1 message begins with a start line followed by headers. A blank line marks the end of the header section. A carriage return and line feed (CRLF) end each header line. Each request needs enough context for the server to interpret it.",
+    "prior": [
+      "NW-03",
+      "PG-03"
+    ],
+    "related": [
+      "BE-02",
+      "BE-03",
+      "FE-05",
+      "TD-03"
+    ],
+    "practice": "Capture a local GET and a form POST in HTTP/1.1. Label the method, target, headers, empty line and any body. Follow a redirect and compare the response status with the next request.",
+    "evidence": "Annotate a raw exchange and demonstrate GET and POST. Explain the intent of other methods and why reusing a connection does not preserve application state. Newer protocol versions are optional background.",
+    "readings": [
+      "P03:http-messages",
+      "P03:go-form"
+    ]
+  },
+  "NW-05": {
+    "title": "HTTP clients and failure handling",
+    "aliases": [
+      "API client",
+      "contract",
+      "timeout",
+      "headers",
+      "status handling",
+      "response body",
+      "read error",
+      "retry",
+      "cache"
+    ],
+    "purpose": "A successful network exchange can still carry an error status or data that violates a contract. A client checks the response and manages timeouts and body lifetime before other code can depend on the result.",
+    "prior": [
+      "NW-04",
+      "PG-07",
+      "PG-09"
+    ],
+    "related": [
+      "BE-04",
+      "TD-05",
+      "SA-06"
+    ],
+    "practice": "Use a local test server to return a valid response, an error status, an unexpected content type and an incomplete body. Add one delayed reply and observe the configured timeout.",
+    "evidence": "Show how each failure reaches the caller and where response bodies are closed. Explain how the tests distinguish a transport failure from a rejected response. Advanced retries and caching are extensions.",
+    "readings": [
+      "P06:client-do",
+      "P06:test-server"
+    ]
+  },
+  "NW-06": {
+    "title": "TCP listeners and multiple clients",
+    "aliases": [
+      "TCP socket programming",
+      "listener",
+      "accept",
+      "connection",
+      "server",
+      "multi-client",
+      "Net-cat"
+    ],
+    "purpose": "On Path A, a listener receives new connection requests. Each accepted connection has its own endpoints, state and lifetime. Keeping those lifetimes distinct lets clients join and leave independently.",
+    "prior": [
+      "NW-02",
+      "OS-07",
+      "OS-08"
+    ],
+    "related": [
+      "NW-07",
+      "NW-08",
+      "AL-12"
+    ],
+    "practice": "Run a small local TCP exercise with two clients. Record the listener address and each accepted peer. Disconnect the first client while the second remains active, then connect a third.",
+    "evidence": "Show which resources survive each departure. Explain how the remaining client continues to exchange data and how an error on one connection is contained.",
+    "readings": [
+      "P07A:tcp-listener",
+      "P07A:socket-states"
+    ]
+  },
+  "NW-07": {
+    "title": "Streams, buffers and message boundaries",
+    "aliases": [
+      "stream",
+      "buffer",
+      "TCP framing",
+      "delimiter",
+      "partial read",
+      "ReadString",
+      "byte stream"
+    ],
+    "purpose": "A byte stream preserves byte order without preserving the sender’s write boundaries. A buffer can retain an unfinished fragment until the application can identify a complete record.",
+    "prior": [
+      "PG-09",
+      "NW-02"
+    ],
+    "related": [
+      "NW-06",
+      "NW-08"
+    ],
+    "practice": "Divide three short lines into chunks so one line spans several chunks and another chunk contains two endings. Trace the retained bytes after each read. On Path A, test delimiter handling with a final incomplete record.",
+    "evidence": "Show which records are complete at each step. Explain what an end-of-input error means when bytes also arrive. On Path A, demonstrate the behavior with different chunk sizes.",
+    "readings": [
+      "P07A:line-framing",
+      "P06:io-contract"
+    ]
+  },
+  "NW-08": {
+    "title": "The connection lifecycle",
+    "aliases": [
+      "connect",
+      "accept",
+      "disconnect",
+      "EOF",
+      "peer closure",
+      "socket cleanup",
+      "connection lifecycle"
+    ],
+    "purpose": "A connection moves through establishment, data exchange and closure. An idle peer and a peer that has finished sending require different interpretations. Clear ownership makes it easier to release resources on every exit path.",
+    "prior": [
+      "NW-02",
+      "OS-07"
+    ],
+    "related": [
+      "NW-06",
+      "NW-07",
+      "NW-10"
+    ],
+    "practice": "Sketch a normal exchange, a quiet connection and a peer that closes during a message. Mark where each side waits or learns that input ended. On Path A, observe these cases on a local listener.",
+    "evidence": "Explain which values and handles belong to a connection, which belong to the listener and when cleanup is needed. On Path A, demonstrate a fresh connection after a failed exchange.",
+    "readings": [
+      "P03:tcp-handshake",
+      "P07A:tcp-listener",
+      "P07A:line-framing"
+    ]
+  },
+  "NW-09": {
+    "title": "Port binding and container networking",
+    "aliases": [
+      "Docker networking",
+      "bridge network",
+      "container DNS",
+      "port publishing",
+      "port mapping",
+      "bind address",
+      "localhost"
+    ],
+    "purpose": "A server binds inside its network environment. Publishing a container port maps a host endpoint to a container endpoint. A loopback address refers to the current network environment, which helps explain why an apparently correct port can be unreachable.",
+    "prior": [
+      "NW-01",
+      "OS-12"
+    ],
+    "related": [
+      "SD-03",
+      "SD-04",
+      "NW-10"
+    ],
+    "practice": "Run a local containerized service with a host-only published port. Draw both endpoints, then change one port and predict the failure. Sketch how a peer container on a user-defined bridge could locate the service by name.",
+    "evidence": "Reproduce access from the host and explain the binding and publication choices. Distinguish a host mapping from communication and name resolution on the bridge.",
+    "readings": [
+      "P05:docker-ports",
+      "P05:docker-bridge"
+    ]
+  },
+  "NW-10": {
+    "title": "Network failure diagnosis",
+    "aliases": [
+      "DevTools",
+      "Network panel",
+      "HTTP client",
+      "DNS lookup",
+      "connection refused",
+      "timeout",
+      "socket diagnostics",
+      "ss"
+    ],
+    "purpose": "A failed lookup, a connection problem and an HTTP error leave different evidence. Comparing a browser trace with a client replay helps locate the first stage that failed before changing the application.",
+    "prior": [
+      "NW-01",
+      "NW-04"
+    ],
+    "related": [
+      "NW-05",
+      "NW-08",
+      "TD-03",
+      "TD-04"
+    ],
+    "practice": "Use an existing local form. Compare a successful submission, a rejected value and a request to an unused local port. Record the host, method, submitted fields, status and response where available. Replay the rejected request with a client.",
+    "evidence": "Match the traces and explain when no HTTP status exists. Relate a name-resolution failure to the same sequence. On Path A, also connect socket state to the owning process.",
+    "readings": [
+      "P03:network-tools",
+      "P06:client-do",
+      "P07A:socket-states"
+    ]
+  },
+  "NW-11": {
+    "title": "Network layers and performance",
+    "aliases": [
+      "TCP/IP",
+      "OSI",
+      "encapsulation",
+      "frame",
+      "packet",
+      "segment",
+      "switch",
+      "router",
+      "latency",
+      "bandwidth",
+      "throughput",
+      "TCP IP",
+      "OSI model",
+      "layers"
+    ],
+    "purpose": "HTTP data can travel inside TCP segments, IP packets and local link frames. Switches forward frames within a network and routers forward packets between networks. Layering helps separate the time spent waiting from the rate of delivery.",
+    "prior": [
+      "NW-01",
+      "NW-02",
+      "NW-03"
+    ],
+    "related": [
+      "NW-04",
+      "NW-10"
+    ],
+    "practice": "Draw one request crossing a switch and a router. Label the encapsulated units and indicate where the OSI model offers a second way to describe the layers. Compare a tiny request over a high-delay link with a large transfer on a limited-capacity link.",
+    "evidence": "Explain the roles of both devices, distinguish latency, bandwidth and observed throughput, and identify which measurements would help explain a slow response.",
+    "readings": [
+      "P03:http-flow"
+    ]
+  }
+}

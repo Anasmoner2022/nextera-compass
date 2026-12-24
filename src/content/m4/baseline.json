@@ -1,0 +1,298 @@
+{
+  "domains": [
+    {
+      "id": "PG",
+      "name": "Programming & Go",
+      "count": 9
+    },
+    {
+      "id": "PS",
+      "name": "Problem Solving",
+      "count": 6
+    },
+    {
+      "id": "DS",
+      "name": "Data Structures",
+      "count": 9
+    },
+    {
+      "id": "AL",
+      "name": "Algorithms",
+      "count": 12
+    },
+    {
+      "id": "DM",
+      "name": "Discrete Mathematics",
+      "count": 7
+    },
+    {
+      "id": "OS",
+      "name": "Operating Systems & Unix",
+      "count": 12
+    },
+    {
+      "id": "NW",
+      "name": "Computer Networking",
+      "count": 11
+    },
+    {
+      "id": "BE",
+      "name": "Backend Engineering",
+      "count": 10
+    },
+    {
+      "id": "DB",
+      "name": "Databases",
+      "count": 11
+    },
+    {
+      "id": "FE",
+      "name": "Frontend Engineering",
+      "count": 7
+    },
+    {
+      "id": "WS",
+      "name": "Web Security",
+      "count": 8
+    },
+    {
+      "id": "SA",
+      "name": "Software Architecture",
+      "count": 7
+    },
+    {
+      "id": "SD",
+      "name": "Software Delivery",
+      "count": 6
+    },
+    {
+      "id": "TD",
+      "name": "Testing & Debugging",
+      "count": 8
+    },
+    {
+      "id": "PE",
+      "name": "Professional Engineering",
+      "count": 6
+    },
+    {
+      "id": "AI",
+      "name": "AI Engineering",
+      "count": 9
+    }
+  ],
+  "owners": {
+    "PG-01": "P01, CP01",
+    "PG-02": "P01, CP01",
+    "PG-03": "P01, P02, CP01–02",
+    "PG-04": "CP02, lab, P07B deeper state copies",
+    "PG-05": "P02, P06",
+    "PG-06": "P01 onward",
+    "PG-07": "P01 onward",
+    "PG-08": "P01, P06",
+    "PG-09": "P06",
+    "PS-01": "all projects, CP01",
+    "PS-02": "P01, P06, P09",
+    "PS-03": "CP01, all projects",
+    "PS-04": "P06, P09",
+    "PS-05": "CP09–10, P09",
+    "PS-06": "CP10, P09",
+    "DS-01": "P01, CP02",
+    "DS-02": "P02, P06, CP03",
+    "DS-03": "CP05, lab",
+    "DS-04": "CP05, lab",
+    "DS-05": "CP07, P09",
+    "DS-06": "CP07, P08B",
+    "DS-07": "P07B",
+    "DS-08": "CP07, lab",
+    "DS-09": "P06, P09",
+    "AL-01": "CP02/04/06, P09",
+    "AL-02": "CP04, lab",
+    "AL-03": "CP04, P08B",
+    "AL-04": "CP05, P07B/P08B",
+    "AL-05": "CP08, P09",
+    "AL-06": "CP08, P09",
+    "AL-07": "CP09, P09",
+    "AL-08": "CP10, lab",
+    "AL-09": "P09, CP09/10",
+    "AL-10": "P07B",
+    "AL-11": "P08B",
+    "AL-12": "P07A",
+    "DM-01": "CP02",
+    "DM-02": "CP03, P06",
+    "DM-03": "CP07, P09",
+    "DM-04": "CP01/10",
+    "DM-05": "CP10, P09",
+    "DM-06": "CP02/04/06",
+    "DM-07": "CP06",
+    "OS-01": "P05, CP05",
+    "OS-02": "P05, CP05, P07A",
+    "OS-03": "P05, CP05",
+    "OS-04": "P01/common Unix lab",
+    "OS-05": "P01, Unix lab",
+    "OS-06": "P07A or P10 and bridge",
+    "OS-07": "CP06, P07A",
+    "OS-08": "CP07, P07A, P10/bridge",
+    "OS-09": "P08B",
+    "OS-10": "P08B",
+    "OS-11": "Unix lab, P08B",
+    "OS-12": "P05, CP06",
+    "NW-01": "P03, CP03",
+    "NW-02": "P03, P07A",
+    "NW-03": "P03, CP04",
+    "NW-04": "P03, CP04",
+    "NW-05": "P06, CP06",
+    "NW-06": "P07A",
+    "NW-07": "P07A/common lab",
+    "NW-08": "P07A/common lab",
+    "NW-09": "P05",
+    "NW-10": "P03, P06, P07A",
+    "NW-11": "P03/network lab",
+    "BE-01": "P03",
+    "BE-02": "P03",
+    "BE-03": "P03, P06",
+    "BE-04": "P06",
+    "BE-05": "P06",
+    "BE-06": "P10",
+    "BE-07": "P10",
+    "BE-08": "P10",
+    "BE-09": "P10",
+    "BE-10": "P10",
+    "DB-01": "P10, CP11",
+    "DB-02": "P10, CP11",
+    "DB-03": "P10, CP11",
+    "DB-04": "P10, CP11",
+    "DB-05": "P10, CP11",
+    "DB-06": "P10, CP11/12",
+    "DB-07": "P10, CP11",
+    "DB-08": "P10, CP12",
+    "DB-09": "P10, CP12",
+    "DB-10": "P10",
+    "DB-11": "P10",
+    "FE-01": "P04",
+    "FE-02": "P04",
+    "FE-03": "P04",
+    "FE-04": "P04",
+    "FE-05": "P03, P10",
+    "FE-06": "P03, P10",
+    "FE-07": "P04, P10",
+    "WS-01": "P03, P10",
+    "WS-02": "P03, P10",
+    "WS-03": "P10",
+    "WS-04": "P10",
+    "WS-05": "P03, P10",
+    "WS-06": "P10",
+    "WS-07": "P10",
+    "WS-08": "P10",
+    "SA-01": "P01–02",
+    "SA-02": "P02",
+    "SA-03": "P03, P06",
+    "SA-04": "P06",
+    "SA-05": "P06, P10",
+    "SA-06": "P10",
+    "SA-07": "P10",
+    "SD-01": "P05",
+    "SD-02": "P05",
+    "SD-03": "P05",
+    "SD-04": "P05",
+    "SD-05": "P05, P10",
+    "SD-06": "P05, P06, P10",
+    "TD-01": "P01 onward",
+    "TD-02": "P06, P09, P10",
+    "TD-03": "P03, P06, P10",
+    "TD-04": "all projects",
+    "TD-05": "P06 onward",
+    "TD-06": "P09; P07B",
+    "TD-07": "P07A, P10",
+    "TD-08": "P09, P10, P07B",
+    "PE-01": "all projects",
+    "PE-02": "team projects",
+    "PE-03": "all audits",
+    "PE-04": "all projects/audits",
+    "PE-05": "audits, final verification",
+    "PE-06": "audits, graduation review",
+    "AI-01": "all projects",
+    "AI-02": "all projects",
+    "AI-03": "all projects",
+    "AI-04": "P09, P07B",
+    "AI-05": "all projects",
+    "AI-06": "P10",
+    "AI-07": "all projects",
+    "AI-08": "all projects",
+    "AI-09": "audits"
+  },
+  "syllabus": [
+    {
+      "id": "CP01",
+      "week": 2,
+      "scope": "Types, functions/control flow, decomposition, requirements/constraints, text/validation, truth tables/logic/De Morgan, traces and edge cases",
+      "refs": "PG-01–03, PS-01–03, DM-04"
+    },
+    {
+      "id": "CP02",
+      "week": 4,
+      "scope": "Arrays/slices len/cap, representation, pointers/value, aliasing/copy, Unicode/bytes/runes, linear complexity, sets/ops",
+      "refs": "PG-03–04, DS-01, AL-01, DM-01"
+    },
+    {
+      "id": "CP03",
+      "week": 6,
+      "scope": "Maps, hashing/collisions/load factor, frequency and ID indexing, selection, relations/functions, IP/ports/DNS",
+      "refs": "DS-02/09, DM-01/02, NW-01, AL-01"
+    },
+    {
+      "id": "CP04",
+      "week": 8,
+      "scope": "Linear/binary search, one basic sort, log vs linear/quadratic growth, O(n log n) reasoning, raw HTTP request/response/CRLF/method/status/body",
+      "refs": "AL-01–03, DM-06, NW-03/04"
+    },
+    {
+      "id": "CP05",
+      "week": 10,
+      "scope": "Stack and queue implementation, LIFO/FIFO, recursion/base case/call stack, process/thread/goroutine, kernel/user, isolation/concurrency vs parallelism",
+      "refs": "DS-03/04, AL-04, OS-01–03/06"
+    },
+    {
+      "id": "CP06",
+      "week": 12,
+      "scope": "Big-O/Theta/Omega, actual time/space, basic amortized, polynomial/exponential, counting, resource lifecycle, FD/blocking I/O, container vs VM/namespaces/cgroups, client failures/timeouts",
+      "refs": "AL-01, DM-06/07, OS-07/12, PG-08, NW-05, SD-01"
+    },
+    {
+      "id": "CP07",
+      "week": 14,
+      "scope": "Graphs degree/Handshaking Lemma/path/cycle/connectivity, adjacency representation trade-offs, trees/linked lists basics, shared-state/sync reasoning",
+      "refs": "DM-03, DS-05/06/08/09, OS-06/08"
+    },
+    {
+      "id": "CP08",
+      "week": 16,
+      "scope": "BFS/DFS, reachability, visited/cycles, queue/stack/recursion, O(V+E) for suitable adjacency list; implement on small graph",
+      "refs": "AL-04–06, DS-03–05, DM-03"
+    },
+    {
+      "id": "CP09",
+      "week": 18,
+      "scope": "Path reconstruction/shortest unweighted path/parent tracking, constraints/capacity/conflicts, feasibility/scheduling/state, data structure choice",
+      "refs": "AL-05–07/09, PS-02/05, DS-09"
+    },
+    {
+      "id": "CP10",
+      "week": 20,
+      "scope": "Greedy basics/application/limits, local/global optimum, bounds, invariants, counterexamples, correctness, workloads",
+      "refs": "AL-08/09, PS-05/06, DM-04/05"
+    },
+    {
+      "id": "CP11",
+      "week": 22,
+      "scope": "Relational modeling/ERD/keys/cardinality/junctions, CRUD/filter/order, joins/aggregation/group, 1NF apply 2NF/3NF understand",
+      "refs": "DB-01–07"
+    },
+    {
+      "id": "CP12",
+      "week": 24,
+      "scope": "Constraints, transactions/ACID/rollback, index concepts, request/validation, auth/authorization/session/security reasoning, testing/failure scenarios",
+      "refs": "DB-06/08/09, BE-01/06–08, WS-02–08, TD-01/05"
+    }
+  ]
+}

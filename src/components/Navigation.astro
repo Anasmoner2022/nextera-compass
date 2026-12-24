@@ -1,0 +1,43 @@
+---
+import Icon from './Icon.astro';
+import { sections } from '../lib/sections';
+interface Props { page: string }
+const { page } = Astro.props;
+const site = [
+  { name:'Home', icon:'home', url:'/', key:'home' },
+  { name:'Journey', icon:'map', url:'/journey/', key:'journey' },
+  { name:'Projects', icon:'folder', url:'/projects/', key:'projects' },
+  { name:page==='guide'?'All skill groups':'Knowledge', icon:'book', url:'/knowledge/', key:'knowledge' },
+  { name:page==='guide'?'Monthly syllabi':'Checkpoints', icon:'flag', url:'/checkpoints/', key:'checkpoints' },
+  { name:'Career', icon:'brief', url:'/career/', key:'career' },
+] as const;
+---
+<button class="path-picker interactive" data-open="journey">
+  <span class="path-symbol"><Icon name="map" size={21} /></span>
+  <span><b>Phase 1</b><small data-path-label>Choose a path</small></span>
+  <Icon name="down" size={16}/>
+</button>
+<nav class:list={['site-nav',{'compact-guide':page === 'guide'}]} aria-label="Main">
+  {site.map(link => <a href={link.url} aria-current={page === link.key ? 'page' : undefined}><Icon name={link.icon}/>{link.name}</a>)}
+</nav>
+{page !== 'guide' && <nav class="site-nav secondary-nav" aria-label="Study shortcuts">
+  <p class="eyebrow">Quick links</p>
+  <a href="/#history"><Icon name="history"/>My activity</a>
+  <a href="/journey/#gate"><Icon name="checklist"/>Readiness checks</a>
+  <a href="/#current-project" data-current-link><Icon name="book"/><span>Choose project</span></a>
+</nav>}
+{page === 'guide' && <nav class="guide-nav" aria-label="Project guide">
+  <p class="eyebrow">Project guide</p>
+  {sections.map(({id, title, icon}) =>
+    <a href={'#' + id} aria-current={id === 'overview' ? 'location' : undefined}>
+      <Icon name={icon} />{title}
+    </a>
+  )}
+</nav>}
+<div class="nav-foot interactive">
+  <button data-open="storage">
+    <Icon name="laptop" size={21}/>
+    <span><b>Local progress</b><small data-storage-label>On this device</small></span>
+    <Icon name="settings" size={18} />
+  </button>
+</div>

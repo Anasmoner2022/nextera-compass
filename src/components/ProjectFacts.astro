@@ -1,0 +1,45 @@
+---
+import Icon from './Icon.astro';
+import type { Project } from '../lib/inventory';
+import { guides, displayDate } from '../lib/guide';
+interface Props { project: Project }
+const { project } = Astro.props;
+const facts = [
+  ['code', 'Language', project.language],
+  ['users', 'Team size', project.team + (project.team === '1' ? ' student' : ' students')],
+  ['calendar', 'Official estimate', project.weeks + (project.weeks === 1 ? ' week' : ' weeks')],
+  ['flag', '01Edu status', project.official],
+  ['layers', 'NextEra role', project.role.startsWith('Progression') ? 'Progression-required' : project.role]
+] as const;
+const { sources } = guides[project.id]!;
+---
+<aside class="project-facts" aria-label="Project details">
+  <section class="fact-box">
+    <h2>Project details</h2>
+    <dl>
+      {facts.map(([icon, title, value]) => <div><dt><Icon name={icon} size={17}/>{title}</dt><dd>{value}</dd></div>)}
+    </dl>
+    <button class="text-link interactive project-pin" data-pin={project.id}>Set as current project</button>
+    <div class="time-budget">
+      <h3>NextEra planning window</h3>
+      <div>
+        <span><strong>{project.learningDays} days</strong>Learning</span>
+        <span><strong>{project.auditDays} days</strong>Peer audit</span>
+      </div>
+      <p>Gross targets include room for checkpoints. Actual dates depend on your cohort.</p>
+    </div>
+  </section>
+  <section id="official" class="fact-box">
+    <h2>Official sources</h2>
+    <a class="source" href={sources.subject} target="_blank" rel="noopener noreferrer"><Icon name="file" size={17}/>01Edu subject<Icon name="external" size={15}/></a>
+    <a class="source" href={sources.audit} target="_blank" rel="noopener noreferrer"><Icon name="checklist" size={17}/>01Edu audit<Icon name="external" size={15}/></a>
+    <p class="fine">{sources.access} {sources.branch} branch checked {displayDate(sources.checked)}. Campus version and audit rules are unconfirmed.</p>
+    <details>
+      <summary>Public requirements <Icon name="down" size={16}/></summary>
+      <p>{sources.requirements}</p>
+      <p><b>Public audit focus</b> · {sources.review}</p>
+    </details>
+    <p><b>NextEra guidance</b> · {sources.conflict}</p>
+    <a class="text-link" href={'/journey/#step-'+project.id}>Find on roadmap <Icon name="arrow" size={15}/></a>
+  </section>
+</aside>

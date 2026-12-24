@@ -1,0 +1,77 @@
+---
+import Frame from '../../components/Frame.astro';
+import Icon from '../../components/Icon.astro';
+import { roles,extensions,upgrades,careerURL,projectURL,projectById,total } from '../../lib/career';
+import { interests } from '../../lib/electives';
+import '../../styles/learning.css';
+import '../../styles/career.css';
+---
+<Frame page="career" title="Career">
+  <div class="learn career">
+    <div class="learn-head">
+      <div class="kicker">Phase 1<span>Career guidance</span><span>Draft</span></div>
+      <h1>Explore career paths</h1>
+      <p>Compare your Phase 1 evidence with the skills each role calls for. Start with an internship profile.</p>
+    </div>
+    <nav class="jump" aria-label="Career sections">
+      <a href="#roles">Role profiles</a><a href="#extensions">Career extensions</a><a href="#portfolio">Portfolio</a><a href="#upgrades">Project ideas</a><a href="#interests">Electives</a>
+    </nav>
+    <section id="roles">
+      <h2>Internship paths</h2>
+      <div class="role-grid">
+        {roles.filter(r=>r.kind==='Primary').map((r,i)=><a class:list={['role-card',{'teal':i}]} href={careerURL(r.slug)}>
+          <div><span class="tile"><Icon name={i?'code':'layers'} size={24}/></span><Icon name="arrow" size={21}/></div>
+          <h3>{r.title}</h3><p>{r.pitch}</p>
+          <small>{r.projects.map(id=>projectById[id]!.title).join(' · ')}</small>
+        </a>)}
+      </div>
+      <h2>Other directions</h2>
+      <div class="other-roles">
+        {roles.filter(r=>r.kind!=='Primary').map(r=><a href={careerURL(r.slug)}>
+          <span><small>{r.kind}</small><b>{r.title}</b></span><Icon name="right" size={18}/>
+        </a>)}
+      </div>
+      <p class="fine">The Software Engineering Foundation Graduate profile describes an educational foundation. Hiring criteria vary. Check the actual role’s experience, language and degree requirements.</p>
+    </section>
+    <section id="extensions">
+      <h2>Career extensions</h2>
+      <p>Browse anytime. Consider doing extra work only after Forum and required foundation evidence, with time to spare before the next phase. Choose by gap and interest.</p>
+      <div class="cp-rules"><span><Icon name="clock"/>Backend selection · {total.join('–')} extra hours</span><span>Applied AI · 12–18 hours separately</span></div>
+      <p class="fine">The backend estimate combines CE-01 through CE-04 and CE-06. All ranges are provisional focused study outside the core programme. You may skip every extension.</p>
+      <div class="extension-list">
+        {extensions.map(e=><a href={careerURL(e.id)}><span class="group-code">{e.id}</span>
+          <span><b>{e.title}</b><small>{e.outcome}</small></span>
+          <span>{e.hours.join('–')} h</span><Icon name="right" size={17}/>
+        </a>)}
+      </div>
+      <div class="actions"><a class="button secondary" href="/career/options/">Compare an option with my reports <Icon name="arrow" size={15}/></a></div>
+    </section>
+    <section class="depth-panel" id="portfolio">
+      <h2>Build a portfolio from existing work</h2>
+      <p>Keep three questions separate. Use evidence you can explain and remove credentials, private records and assessment material.</p>
+      <ol class="plain-list">
+        <li><b>Foundation</b> · Check your <a href="/journey/#buffer">route, audit and checkpoint evidence</a>. Address unresolved gaps before adding optional work.</li>
+        <li><b>Technical evidence</b> · Show the problem, your contribution, an alternative you rejected, a test, a failure and a limitation. Include a reproducible demo using sample data.</li>
+        <li><b>Application preparation</b> · Match one factual CV example to the role. Check employer conditions and practise explaining the change without assistance.</li>
+      </ol>
+      <a class="text-link" href="/career/CE-06/">Explore the portfolio exercise <Icon name="arrow" size={15}/></a>
+    </section>
+    <section id="upgrades">
+      <h2>Project ideas</h2>
+      <p>Choose a relevant example from your own work. These are optional portfolio ideas. Keep official submissions unchanged.</p>
+      {upgrades.map(u=><article class="upgrade" id={'upgrade-'+u.project}>
+        <h3><a href={projectURL(u.project)}>{u.project} · {projectById[u.project]!.title}</a></h3>
+        <div><b>{u.title}</b><p>{u.idea}</p><a href={careerURL(u.extension)}>Related exercise · {u.extension}</a></div>
+      </article>)}
+    </section>
+    <section id="interests">
+      <h2>Electives by interest</h2>
+      <p>These collections are for exploration. Electives are separate from career extensions and never count toward graduation.</p>
+      {Object.entries(interests).map(([interest,ids])=><div class="interest-row">
+        <h3>{interest}</h3><div>{ids.map(id=><a href={projectURL(id)}>{projectById[id]!.title}</a>)}</div>
+      </div>)}
+      <div class="actions"><a class="text-link" href="/projects/?role=Elective">All 18 electives <Icon name="arrow" size={16}/></a>
+      <a class="text-link" href="/career/options/">Optional planning and opt-out</a></div>
+    </section>
+  </div>
+</Frame>

@@ -1,0 +1,117 @@
+---
+import Icon from './Icon.astro';
+import { Content as Lab } from '../content/p03.md';
+import { type Guide, displayDate } from '../lib/guide';
+import { groupURL, cpURL, knowledge } from '../lib/knowledge';
+interface Props { guide: Guide; auditDays: number }
+const { guide, auditDays } = Astro.props;
+const { topics, resources, checkpoints, lab, days } = guide;
+const labels:Record<string,string> = {L1:'Awareness',L2:'Understand',L3:'Apply',L4:'Analyze',L5:'Transfer and defend'};
+const blocks = Array.from({length: Math.ceil(days.length / 5)}, (_,i)=>days.slice(i*5,i*5+5));
+---
+<section id="learning-path" data-section>
+  <h2><Icon name="path" size={24}/>Learning path</h2>
+  <p>Follow the suggested sequence or go straight to a gap. Reuse prior evidence where it meets the requirement.</p>
+  <div class="topic-links">{topics.map(t=><a href={'#'+t.id}>{t.title}<Icon name="arrow" size={14}/></a>)}</div>
+  <h3>Proposed daily plan</h3>
+  <p>These are {days.length} gross learning days. Plan around five active days a week and four focused hours a day. Dates and net project hours await the cohort calendar.</p>
+  {blocks.map((block,i)=><details class="schedule" open={i===0}>
+    <summary>{block.length===1 ? 'Day '+(i*5+1) : 'Days '+(i*5+1)+'–'+(i*5+block.length)} · Draft targets <Icon name="down" size={17}/></summary>
+    <ol start={i*5+1} class="stages" style={'counter-reset:stage '+i*5}>
+      {block.map(day => <li><p>{day}</p></li>)}
+    </ol>
+  </details>)}
+  <p><b>Peer audit · {auditDays} days</b> for scheduling, review, feedback and corrections. Bring your tests and individual change to the review.</p>
+  <p class="fine">Reserve the 12 three-hour checkpoints, 24 hours of preparation and 12 hours of feedback inside the path budget. Move learning targets around those hours and keep audits separate. <a href="/journey/#budget">Review the time budget</a></p>
+</section>
+
+<section id="knowledge" data-section>
+  <h2><Icon name="book" size={24}/>Minimum knowledge</h2>
+  <p><b>Group-level preview.</b> These are the NextEra targets for {guide.projectId}. Individual competency records are unavailable.</p>
+  <a class="text-link" href={'/knowledge/?project='+guide.projectId}>Explore all linked groups <Icon name="arrow" size={16}/></a>
+  <div class="topics">
+    {topics.map(t =>
+      <details id={t.id} class="topic">
+        <summary>
+          <span class:list={['depth', {apply: /^L[345]/.test(t.depth)}]}>{labels[t.depth] ? t.depth : <Icon name="layers" size={18}/>}</span>
+          <span>{t.title}<small>{labels[t.depth] ?? t.depth} · {t.id}</small></span>
+          <Icon name="down"/>
+        </summary>
+        <div class="topic-content">
+          <p><b>{t.summary}</b></p>
+          <ul>{t.details.map(d => <li>{d}</li>)}</ul>
+          <p class="fine"><a href={groupURL(t.id)}>Explore {t.id} in Knowledge</a>
+            {t.related.map(id=><> · <a href={groupURL(id)}>{id}</a></>)}</p>
+          <h3>What to demonstrate</h3><p>{t.evidence}</p>
+          <h3>Study sections</h3>
+          {guide.projectId === 'P03' && t.id === 'NW-04' && <a class="study-link" href="#sample-http">Read a sample request and response</a>}
+          {resources.filter(r => t.resources.includes(r.id)).map(r =>
+            <a class="study-link" href={'#'+r.id}>{r.title} · {r.section}</a>)}
+          {checkpoints.filter(cp => cp.topics.includes(t.id)).map(cp =>
+            <a class="study-link" href={'#'+cp.id}>{cp.id} practice</a>)}
+          <a class="text-link" href={'#ask-'+t.id}>Check your understanding <Icon name="arrow" size={15}/></a>
+        </div>
+      </details>)}
+  </div>
+  <div class="scope" id="scope">
+    <h3>Recommended</h3>
+    <ul>{guide.recommended.map(item => <li>{item}</li>)}</ul>
+    <h3>Outside the minimum</h3>
+    <ul>{guide.exclusions.map(item => <li>{item}</li>)}</ul>
+    <p>No JavaScript in Phase 1 student work.</p>
+  </div>
+</section>
+
+<section id="resources" data-section>
+  <h2><Icon name="library" size={24}/>Resources</h2>
+  <p>Start with the essential sections. Follow a group code to return to its topic. Editorial approval and study times are pending.</p>
+  {(['Essential', 'Recommended'] as const).filter(priority=>resources.some(r=>r.priority===priority)).map(priority => <>
+    <h3 class="resource-heading">{priority}</h3>
+    <ul class="resources">
+      {resources.filter(r => r.priority === priority).map(r =>
+        <li id={r.id}>
+          <a class="resource-link" href={r.url} target="_blank" rel="noreferrer noopener">
+            <span>{r.title} · {r.section}</span><Icon name="external" size={17}/>
+          </a>
+          <p>{r.why}</p>
+          <p><b>Evidence</b> · {r.evidence}</p>
+          <small>{r.publisher} · {r.language} {r.format.toLowerCase()} · {r.level}
+            {topics.filter(t => t.resources.includes(r.id)).map(t => <> · <a href={'#'+t.id}>{t.id}</a></>)}
+            <br/>Knowledge · {knowledge.filter(g=>g.readings.some(item=>item.project===guide.projectId && item.assignment?.endsWith('#'+r.id)) || topics.some(t=>t.id===g.id && t.resources.includes(r.id))).map(g=><><a href={groupURL(g.id)}>{g.id}</a>{' '}</>)}
+            <br/>{r.reviewed ? 'Link checked '+displayDate(r.reviewed) : 'Source check pending'} · {r.status} · {r.minutes === null ? 'Study time pending' : r.minutes + ' minutes'}
+          </small>
+        </li>)}
+    </ul>
+  </>)}
+</section>
+
+<section id="practice" data-section>
+  <h2><Icon name="terminal" size={24}/>Practice lab</h2>
+  <div class="lab">{lab ? <>
+    <h3>{lab.title}</h3>
+    <p>{lab.intro}</p>
+    <ol>{lab.steps.map(step=><li>{step}</li>)}</ol>
+    <h3>Show your evidence</h3><p>{lab.evidence}</p>
+  </> : <Lab />}</div>
+  <h3>Common pitfalls</h3>
+  {guide.pitfalls.map(p => <details class="pitfall"><summary>{p.title}<Icon name="down" size={17}/></summary><p>{p.detail}</p></details>)}
+  <h3 id="ai-guidance">Working with AI</h3>
+  <p>AI is permitted in projects, labs and peer audits. Protect private data, verify suggestions against your requirements and tests, and defend or change the work yourself. No AI during checkpoints.</p>
+  <p class="fine">AI-01 · AI-03 · AI-08 · AI-09{['P07B','P09'].includes(guide.projectId) && ' · AI-04'}{guide.projectId==='P10' && ' · AI-06 · AI-07'} · Individual transfer and defense at L5</p>
+  <ul>{guide.ai.map(item => <li>{item}</li>)}</ul>
+  <a class="text-link" href="#self-check">Return to self-check <Icon name="arrow" size={16}/></a>
+</section>
+<section id="checkpoints" data-section>
+  <h2><Icon name="flag" size={24}/>Checkpoints</h2>
+  <p>These previews cover the {guide.projectId} connections only. Weeks are relative targets. The exercises below are for practice.</p>
+  <p class="policy"><Icon name="clock" size={18}/>3 hours each · Individual · No AI</p>
+  {checkpoints.map(cp =>
+    <article id={cp.id} class="checkpoint">
+      <small>{cp.id} · Week {cp.week} · Draft practice</small>
+      <h3>{cp.title}</h3>
+      <p>{cp.summary}</p>
+      <p><b>Try it.</b> {cp.practice}</p>
+      <a class="text-link" href={cpURL(cp.id)}>Prepare for {cp.id} <Icon name="arrow" size={16}/></a>{' '}
+      {cp.topics.map(id => <a class="text-link" href={'#'+id}>Review {id} <Icon name="arrow" size={16}/></a>)}
+    </article>)}
+</section>

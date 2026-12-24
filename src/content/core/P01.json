@@ -1,0 +1,428 @@
+{
+  "projectId": "P01",
+  "revision": 1,
+  "status": "Draft",
+  "outcomes": [
+    "Turn examples of text rules into tests with exact expected output.",
+    "Trace a file from the command line through parsing and transformation to saved output.",
+    "Explain how bytes, runes and numeric bases affect the result.",
+    "Diagnose an invalid input, change a rule and defend the order of operations."
+  ],
+  "prior": {
+    "question": "Can you use the terminal to run a Go function that branches, loops over a slice of strings and returns a result?",
+    "practice": "Write a small function that counts the empty strings in a list. Predict its answer for no entries, one empty entry and a mix. Run it from the terminal and inspect the first mismatch."
+  },
+  "defense": {
+    "question": "Can you trace an unfamiliar mixed input from the arguments to the saved file, then change one rule on your own and test its effect on another rule?",
+    "practice": "Ask a peer for a new pair of interacting rules. Predict the result of each order before editing, change one behavior independently and show which regression tests protect the other."
+  },
+  "days": [
+    "Read the current subject. Collect examples of individual and interacting rules, including ambiguous boundaries. Write expected output before attempting a transformation.",
+    "Use disposable files to test command-line arguments, reads, writes and failure reporting. Sketch what stays in memory and what reaches storage.",
+    "Compare ASCII and multibyte text. Trace numeric tokens in several bases and record what an invalid digit should do.",
+    "Model which parts of a sequence each rule can change. Probe adjacent tokens, punctuation and the beginning and end of a file.",
+    "Combine transformations and compare exact results. Test empty, malformed and mixed cases. Inspect repeated scans and the cost of copying text.",
+    "Re-run the program from the README. Trace a failure and make an independent rule change before peer review."
+  ],
+  "topics": [
+    {
+      "id": "PG-08",
+      "title": "CLI, files and errors",
+      "depth": "L3",
+      "summary": "Handle the command line and file operations as separate points of failure.",
+      "details": [
+        "Distinguish the executable name from user arguments. Check the argument count before reading a position and resolve relative paths from the working directory.",
+        "Check read and write failures separately. Preserve the operation, path and underlying reason as errors travel back to the caller.",
+        "Use disposable fixtures when testing output. Explain which file or resource each operation owns and when it is released."
+      ],
+      "evidence": "Show a successful round trip, a missing argument, a missing source file and a destination that cannot be written. Explain where each failure originates.",
+      "question": "Can you reproduce a failed read and a failed write and identify the operation and path from the reported error?",
+      "practice": "Copy a short note between temporary files. Test a missing source and an existing directory as the destination. Compare the two errors without touching the original note.",
+      "resources": [
+        "go-args",
+        "go-read",
+        "go-write",
+        "go-errors"
+      ],
+      "related": [
+        "PG-01",
+        "PG-07",
+        "OS-04",
+        "OS-05"
+      ]
+    },
+    {
+      "id": "OS-03",
+      "title": "Memory and persistence",
+      "depth": "L2 basics · L1–L2 runtime",
+      "summary": "Explain what the running process owns and what remains when the program exits.",
+      "details": [
+        "A program file becomes a running process. Its working data occupies memory. The filesystem gives persistent files paths and operations.",
+        "A stack frame can hold values for a function call. Go can also keep values on the heap, where garbage collection can reclaim unreachable storage. A pointer alone does not determine placement.",
+        "Trace when two slices share backing storage and when a copy gives independent elements. Revisit values and pointers if that distinction is unclear."
+      ],
+      "evidence": "Draw the input file, an in-memory representation and the saved output. Predict what survives exit and which change can affect an aliased slice.",
+      "question": "Can you explain why changing an in-memory copy may affect another slice but leave the saved file unchanged?",
+      "practice": "Read a temporary note into memory. Change one byte through a second slice, inspect the original slice, then reopen the file. Repeat with independent storage.",
+      "resources": [
+        "os-memory",
+        "go-storage",
+        "slice-alias"
+      ],
+      "related": [
+        "OS-02",
+        "OS-05",
+        "PG-04",
+        "DS-01"
+      ]
+    },
+    {
+      "id": "PG-03",
+      "title": "Bytes, runes and text boundaries",
+      "depth": "L3",
+      "summary": "Choose the representation that matches the operation on the text.",
+      "details": [
+        "A Go string holds bytes. UTF-8 encodes Unicode code points in one or more bytes. ASCII occupies the single-byte range in UTF-8.",
+        "Indexing a string gives a byte. Ranging over valid UTF-8 yields byte offsets and decoded runes. A rune represents a code point and may be only part of a visible character.",
+        "Check the accepted input set in the subject. Keep an unfamiliar token separate from a decoding failure."
+      ],
+      "evidence": "Annotate byte positions and rune values for a short mixed string and explain one boundary where byte slicing would split an encoding.",
+      "question": "Can you predict the offsets reported by a range loop over a string containing an ASCII letter and a multibyte rune?",
+      "practice": "Compare byte length, rune count and range offsets for “Go”, “café” and an empty string. Draw the bytes belonging to the final rune in each nonempty example.",
+      "resources": [
+        "go-text"
+      ],
+      "related": [
+        "PG-04",
+        "DS-01"
+      ]
+    },
+    {
+      "id": "DM-06",
+      "title": "Numeric representations",
+      "depth": "L3",
+      "summary": "Interpret a number in the intended base and detect conversion failures.",
+      "details": [
+        "Separate the token spelling, its base and the integer value. Interpret each digit using its position and the allowed digit range.",
+        "Distinguish invalid syntax from a value outside the chosen integer range. Decide how the current subject expects the program to handle an unsuccessful conversion."
+      ],
+      "evidence": "Explain a binary and hexadecimal representation of the same number. Distinguish an unsupported digit from overflow in a test.",
+      "question": "Can you explain why the same digits can produce different values and show how an invalid conversion is reported?",
+      "practice": "Interpret “11” in two bases by hand. Try “12” in base two, then a decimal value too large for a deliberately small bit size. Compare both errors.",
+      "resources": [
+        "go-base"
+      ],
+      "related": [
+        "PG-07",
+        "PS-03"
+      ]
+    },
+    {
+      "id": "PG-02",
+      "title": "Parsing and rule order",
+      "depth": "L3",
+      "summary": "Break the transformation into testable decisions while preserving the text that matters.",
+      "details": [
+        "Identify tokens and separators that carry meaning. A split operation that discards whitespace may lose information before a rule runs.",
+        "Trace each rule’s preconditions, the state it reads and what it changes. Compare two orders on one input where the order affects the result.",
+        "Give each function a clear responsibility and an observable result. Check what happens when a rule refers to a missing neighbor."
+      ],
+      "evidence": "Trace one entry through tokenization and two interacting rules. Change one operation independently and show the exact result of both orders.",
+      "question": "Can you explain which state a rule needs and demonstrate a case where changing the order changes the result?",
+      "practice": "Design two transformations for a list of labels, one that duplicates the first label and one that renames it. Compare both orders on empty, single and repeated labels.",
+      "resources": [
+        "go-fields",
+        "go-results"
+      ],
+      "related": [
+        "PS-01",
+        "PS-02",
+        "PS-03",
+        "SA-01"
+      ]
+    },
+    {
+      "id": "TD-01",
+      "title": "Boundary tests and basic cost",
+      "depth": "Apply tests · explain cost",
+      "summary": "Use small counterexamples to find the first incorrect step and reason about how the work grows.",
+      "details": [
+        "Keep expected output independent of the implementation. Compare exact whitespace, empty files, malformed tokens and mixed rules.",
+        "Count visits to input elements and intermediate copies. Compare one pass with rescanning the full sequence for every token.",
+        "Distinguish slice length from capacity. Explain how growth can involve copying and how repeated allocation changes the amount of work."
+      ],
+      "evidence": "Show a test that fails for the expected reason, a fix and a regression run. Estimate what happens to work and temporary storage if input size doubles.",
+      "question": "Can you demonstrate a boundary failure with a small test, then explain how many times your transformation revisits the input?",
+      "practice": "Give an unrelated word counter three cases, including an empty input. Change one expected result temporarily to prove the test detects the difference. Count visits for two input lengths.",
+      "resources": [
+        "go-test",
+        "slice-alias"
+      ],
+      "related": [
+        "DS-01",
+        "AL-01",
+        "TD-04",
+        "PG-06",
+        "PE-01"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "id": "go-args",
+      "title": "os",
+      "publisher": "Go",
+      "section": "Args",
+      "url": "https://pkg.go.dev/os#Args",
+      "priority": "Essential",
+      "why": "Separate program name and user input before attempting file access.",
+      "level": "L3",
+      "format": "Reference",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Explain the argument list in a successful run and a missing-argument case."
+    },
+    {
+      "id": "go-read",
+      "title": "os",
+      "publisher": "Go",
+      "section": "ReadFile",
+      "url": "https://pkg.go.dev/os#ReadFile",
+      "priority": "Essential",
+      "why": "Identify where file content enters the program and which errors must be handled.",
+      "level": "L3",
+      "format": "Reference",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Compare an empty file with a failed read."
+    },
+    {
+      "id": "go-write",
+      "title": "os",
+      "publisher": "Go",
+      "section": "WriteFile",
+      "url": "https://pkg.go.dev/os#WriteFile",
+      "priority": "Essential",
+      "why": "Understand changes to an existing file and the possibility of a partial write.",
+      "level": "L3",
+      "format": "Reference",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Use a disposable destination to demonstrate and report a write failure."
+    },
+    {
+      "id": "go-errors",
+      "title": "Effective Go",
+      "publisher": "Go",
+      "section": "Errors · opening discussion of PathError",
+      "url": "https://go.dev/doc/effective_go#errors",
+      "priority": "Essential",
+      "why": "Connect file failures to meaningful operation and path context.",
+      "level": "L3",
+      "format": "Reference",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Trace one error back to its source and name the context preserved by the caller."
+    },
+    {
+      "id": "os-memory",
+      "title": "Introduction to Operating Systems",
+      "publisher": "Operating Systems: Three Easy Pieces",
+      "section": "§2.2 Virtualizing Memory and §2.4 Persistence · opening paragraphs only",
+      "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/intro.pdf",
+      "priority": "Essential",
+      "why": "Compare the working memory of a process with storage that survives its exit.",
+      "level": "L2",
+      "format": "Book chapter",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Label memory and persistent files on a diagram of one run."
+    },
+    {
+      "id": "go-storage",
+      "title": "Frequently Asked Questions",
+      "publisher": "Go",
+      "section": "Pointers and Allocation · heap or stack question",
+      "url": "https://go.dev/doc/faq#stack_or_heap",
+      "priority": "Essential",
+      "why": "Recognize stack allocation and the garbage-collected heap at an introductory level.",
+      "level": "L1–L2",
+      "format": "Reference",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Explain why taking the address of a variable does not settle where it is stored."
+    },
+    {
+      "id": "go-text",
+      "title": "Strings, bytes, runes and characters in Go",
+      "publisher": "Go",
+      "section": "UTF-8 and string literals through Range loops",
+      "url": "https://go.dev/blog/strings#utf-8-and-string-literals",
+      "priority": "Essential",
+      "why": "Relate byte offsets to decoded runes.",
+      "level": "L3",
+      "format": "Article",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Predict and verify the offsets in a mixed string."
+    },
+    {
+      "id": "go-base",
+      "title": "strconv",
+      "publisher": "Go",
+      "section": "ParseInt · base, bit size and errors",
+      "url": "https://pkg.go.dev/strconv#ParseInt",
+      "priority": "Essential",
+      "why": "Read how a base determines valid digits and how range errors differ from syntax errors.",
+      "level": "L3",
+      "format": "Reference",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Explain the outcome of a valid token, a bad digit and an overflow."
+    },
+    {
+      "id": "go-fields",
+      "title": "strings",
+      "publisher": "Go",
+      "section": "Fields · behavior on runs of whitespace",
+      "url": "https://pkg.go.dev/strings#Fields",
+      "priority": "Essential",
+      "why": "Test whether a tokenization choice preserves the distinctions required by your input.",
+      "level": "L3",
+      "format": "Reference",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Give a pair of differently spaced strings that produce identical fields."
+    },
+    {
+      "id": "go-results",
+      "title": "Effective Go",
+      "publisher": "Go",
+      "section": "Functions · Multiple return values",
+      "url": "https://go.dev/doc/effective_go#multiple-returns",
+      "priority": "Essential",
+      "why": "Reason about a transformation boundary that reports a result or failure.",
+      "level": "L3",
+      "format": "Reference",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Test a helper independently of the terminal and filesystem."
+    },
+    {
+      "id": "go-test",
+      "title": "Add a test",
+      "publisher": "Go",
+      "section": "The two test functions and the go test run",
+      "url": "https://go.dev/doc/tutorial/add-a-test",
+      "priority": "Essential",
+      "why": "Compare an ordinary input to the empty-input case and inspect a failure.",
+      "level": "L3",
+      "format": "Tutorial",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Run a failing and passing test for an independent sequence problem."
+    },
+    {
+      "id": "slice-alias",
+      "title": "Go Slices: usage and internals",
+      "publisher": "Go",
+      "section": "Slice internals and Growing slices",
+      "url": "https://go.dev/blog/slices-intro#slice-internals",
+      "priority": "Recommended",
+      "why": "Resolve confusion about capacity, sharing and copying.",
+      "level": "L3 · use if a gap remains",
+      "format": "Article",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Demonstrate the difference between a shared slice and an independent copy."
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "CP01",
+      "week": 2,
+      "title": "Trace a transformation",
+      "topics": [
+        "PG-02",
+        "PG-03",
+        "TD-01"
+      ],
+      "summary": "Connect function boundaries, text representation, validation and expected output to the common tracing and edge-case topics.",
+      "practice": "Pick a rule for a list of names. State its precondition and trace what happens on an empty list."
+    },
+    {
+      "id": "CP02",
+      "week": 4,
+      "title": "Slices, aliases and encoded text",
+      "topics": [
+        "OS-03",
+        "PG-03",
+        "TD-01"
+      ],
+      "summary": "Revisit shared storage, length and capacity, copying, byte and rune boundaries and linear growth.",
+      "practice": "Predict the effect of changing a slice element on another view of the same array. Compare with copying the elements first."
+    }
+  ],
+  "pitfalls": [
+    {
+      "title": "Treating an empty file as a failed read",
+      "detail": "Inspect both the returned data and error. A successful read can contain zero bytes."
+    },
+    {
+      "title": "Losing separators before applying a rule",
+      "detail": "Compare two fixtures that differ only in spacing. Identify the first operation that makes them indistinguishable."
+    },
+    {
+      "title": "Assuming every position contains a full character",
+      "detail": "Trace the byte offsets through a multibyte rune. A boundary valid for an ASCII fixture can split another encoding."
+    }
+  ],
+  "ai": [
+    "Write the expected output for two interacting rules before asking AI to critique your assumptions. Keep user files and private paths out of prompts.",
+    "Challenge any suggested tokenization with repeated spaces, an initial rule and a multibyte rune. Check package use against the subject.",
+    "Run the cases yourself. Explain the first differing token and independently adjust one rule without losing the previous behavior."
+  ],
+  "recommended": [
+    "Explore advanced error wrapping once the original operation, path and failure are clear.",
+    "Compare alternative parsing approaches on a small fixture where separators matter."
+  ],
+  "exclusions": [
+    "Full compiler or abstract syntax tree construction, mandatory regular expressions and advanced Unicode linguistics",
+    "Concurrency, networking and prescribed architecture patterns",
+    "Memory profiling and kernel internals"
+  ],
+  "lab": {
+    "title": "Reorder a list of labels",
+    "intro": "Use a separate Go exercise with a short list of labels. Keep the original text project rules out of this task.",
+    "steps": [
+      "Define what should happen when you reverse the list and then repeat its first element. Decide what an empty list means.",
+      "Predict the outputs for empty, single, repeated and mixed-script labels. Swap the operation order and find a distinguishing example.",
+      "Read one fixture from a disposable file and repeat with the file missing. Show a peer the test that catches an ordering error."
+    ],
+    "evidence": "Show exact input and output, a contextual error and a counterexample. Change one rule on your own and explain the additional work it introduces."
+  }
+}

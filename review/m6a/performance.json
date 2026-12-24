@@ -1,0 +1,724 @@
+{
+  "started": "2026-12-23T22:50:20.477Z",
+  "chromium": "151.0.7922.34",
+  "system": [
+    "win32",
+    "10.0.26300",
+    "AMD Ryzen 5 7530U with Radeon Graphics         "
+  ],
+  "network": {
+    "offline": false,
+    "latency": 150,
+    "downloadThroughput": 200000,
+    "uploadThroughput": 93750
+  },
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "dpr": 2,
+  "cpuSlowdown": 4,
+  "records": [
+    {
+      "trial": 1,
+      "path": "/",
+      "encoding": "gzip",
+      "lcp": 1640,
+      "cls": 0,
+      "element": "IMG",
+      "scripts": [
+        [
+          "/_astro/Frame.astro_astro_type_script_index_0_lang.nNt1zEO4.js",
+          11375
+        ],
+        [
+          "/_astro/dom.DvvHJg-H.js",
+          190
+        ]
+      ],
+      "htmlBytes": 12904,
+      "jsBytes": 11565
+    },
+    {
+      "trial": 1,
+      "path": "/journey/",
+      "encoding": "gzip",
+      "lcp": 2348,
+      "cls": 0,
+      "element": "P",
+      "scripts": [
+        [
+          "/_astro/Frame.astro_astro_type_script_index_0_lang.nNt1zEO4.js",
+          11375
+        ],
+        [
+          "/_astro/dom.DvvHJg-H.js",
+          190
+        ]
+      ],
+      "htmlBytes": 12685,
+      "jsBytes": 11565
+    },
+    {
+      "trial": 1,
+      "path": "/projects/",
+      "encoding": "gzip",
+      "lcp": 1872,
+      "cls": 0,
+      "element": "P",
+      "scripts": [
+        [
+          "/_astro/index.astro_astro_type_script_index_0_lang.B_83G4k6.js",
+          955
+        ],
+        [
+          "/_astro/Frame.astro_astro_type_script_index_0_lang.nNt1zEO4.js",
+          11375
+        ],
+        [
+          "/_astro/dom.DvvHJg-H.js",
+          190
+        ]
+      ],
+      "htmlBytes": 14775,
+      "jsBytes": 12520,
+      "filterMs": 51.599999994039536
+    },
+    {
+      "trial": 1,
+      "path": "/knowledge/",
+      "encoding": "gzip",
+      "lcp": 1460,
+      "cls": 0,
+      "element": "P",
+      "scripts": [
+        [
+          "/_astro/index.astro_astro_type_script_index_0_lang.DKKIfgwY.js",
+          839
+        ],
+        [
+          "/_astro/Frame.astro_astro_type_script_index_0_lang.nNt1zEO4.js",
+          11375
+        ],
+        [
+          "/_astro/dom.DvvHJg-H.js",
+          190
+        ]
+      ],
+      "htmlBytes": 35071,
+      "jsBytes": 12404
+    },
+    {
+      "trial": 1,
+      "path": "/checkpoints/",
+      "encoding": "gzip",
+      "lcp": 1944,
+      "cls": 0,
+      "element": "P",
+      "scripts": [
+        [
+          "/_astro/Frame.astro_astro_type_script_index_0_lang.nNt1zEO4.js",
+          11375
+        ],
+        [
+          "/_astro/dom.DvvHJg-H.js",
+          190
+        ]
+      ],
+      "htmlBytes": 22111,
+      "jsBytes": 11565
+    },
+    {
+      "trial": 1,
+      "path": "/career/",
+      "encoding": "gzip",
+      "lcp": 2248,
+      "cls": 0,
+      "element": "P",
+      "scripts": [
+        [
+          "/_astro/Frame.astro_astro_type_script_index_0_lang.nNt1zEO4.js",
+          11375
+        ],
+        [
+          "/_astro/dom.DvvHJg-H.js",
+          190
+        ]
+      ],
+      "htmlBytes": 9627,
+      "jsBytes": 11565
+    },
+    {
+      "trial": 1,
+      "path": "/projects/ascii-art-web/",
+      "encoding": "gzip",
+      "lcp": 2284,
+      "cls": 0.000906083501937144,
+      "element": "IMG",
+      "scripts": [
+        [
+          "/_astro/Frame.astro_astro_type_script_index_0_lang.nNt1zEO4.js",
+          11375
+        ],
+        [
+          "/_astro/dom.DvvHJg-H.js",
+          190
+        ]
+      ],
+      "htmlBytes": 19233,
+      "jsBytes": 11565
+    },
+    {
+      "trial": 1,
+      "path": "/projects/forum/",
+      "encoding": "gzip",
+      "lcp": 2184,
+      "cls": 0.000906083501937144,
+      "element": "IMG",
+      "scripts": [
+        [
+          "/_astro/Frame.astro_astro_type_script_index_0_lang.nNt1zEO4.js",
+          11375
+        ],
+        [
+          "/_astro/dom.DvvHJg-H.js",
+          190
+        ]
+      ],
+      "htmlBytes": 29193,
+      "jsBytes": 11565
+    },
+    {
+      "trial": 1,
+      "path": "/checkpoints/CP12/",
+      "encoding": "gzip",
+      "lcp": 2516,
+      "cls": 0.000906083501937144,
+      "element": "P",
+      "scripts": [
+        [
+          "/_astro/Frame.astro_astro_type_script_index_0_lang.nNt1zEO4.js",
+          11375
+        ],
+        [
+          "/_astro/dom.DvvHJg-H.js",
+          190
+        ]
+      ],
+      "htmlBytes": 24420,
+      "jsBytes": 11565
+    },
+    {
+      "trial": 1,
+      "path": "/career/options/",
+      "encoding": "gzip",
+      "lcp": 1644,
+      "cls": 0,
+      "element": "P",
+      "scripts": [
+        [
+          "/_astro/Frame.astro_astro_type_script_index_0_lang.nNt1zEO4.js",
+          11375
+        ],
+        [
+          "/_astro/dom.DvvHJg-H.js",
+          190
+        ]
+      ],
+      "htmlBytes": 10381,
+      "jsBytes": 11565
+    },
+    {
+      "trial": 2,
+      "path": "/",
+      "encoding": "gzip",
+      "lcp": 1636,
+      "cls": 0,
+      "element": "IMG",
+      "scripts": [
+        [
+          "/_astro/Frame.astro_astro_type_script_index_0_lang.nNt1zEO4.js",
+          11375
+        ],
+        [
+          "/_astro/dom.DvvHJg-H.js",
+          190
+        ]
+      ],
+      "htmlBytes": 12904,
+      "jsBytes": 11565
+    },
+    {
+      "trial": 2,
+      "path": "/journey/",
+      "encoding": "gzip",
+      "lcp": 2732,
+      "cls": 0,
+      "element": "P",
+      "scripts": [
+        [
+          "/_astro/Frame.astro_astro_type_script_index_0_lang.nNt1zEO4.js",
+          11375
+        ],
+        [
+          "/_astro/dom.DvvHJg-H.js",
+          190
+        ]
+      ],
+      "htmlBytes": 12685,
+      "jsBytes": 11565
+    },
+    {
+      "trial": 2,
+      "path": "/projects/",
+      "encoding": "gzip",
+      "lcp": 2092,
+      "cls": 0,
+      "element": "P",
+      "scripts": [
+        [
+          "/_astro/index.astro_astro_type_script_index_0_lang.B_83G4k6.js",
+          955
+        ],
+        [
+          "/_astro/Frame.astro_astro_type_script_index_0_lang.nNt1zEO4.js",
+          11375
+        ],
+        [
+          "/_astro/dom.DvvHJg-H.js",
+          190
+        ]
+      ],
+      "htmlBytes": 14775,
+      "jsBytes": 12520,
+      "filterMs": 50
+    },
+    {
+      "trial": 2,
+      "path": "/knowledge/",
+      "encoding": "gzip",
+      "lcp": 1604,
+      "cls": 0,
+      "element": "P",
+      "scripts": [
+        [
+          "/_astro/index.astro_astro_type_script_index_0_lang.DKKIfgwY.js",
+          839
+        ],
+        [
+          "/_astro/Frame.astro_astro_type_script_index_0_lang.nNt1zEO4.js",
+          11375
+        ],
+        [
+          "/_astro/dom.DvvHJg-H.js",
+          190
+        ]
+      ],
+      "htmlBytes": 35071,
+      "jsBytes": 12404
+    },
+    {
+      "trial": 2,
+      "path": "/checkpoints/",
+      "encoding": "gzip",
+      "lcp": 1872,
+      "cls": 0,
+      "element": "P",
+      "scripts": [
+        [
+          "/_astro/Frame.astro_astro_type_script_index_0_lang.nNt1zEO4.js",
+          11375
+        ],
+        [
+          "/_astro/dom.DvvHJg-H.js",
+          190
+        ]
+      ],
+      "htmlBytes": 22111,
+      "jsBytes": 11565
+    },
+    {
+      "trial": 2,
+      "path": "/career/",
+      "encoding": "gzip",
+      "lcp": 2060,
+      "cls": 0,
+      "element": "P",
+      "scripts": [
+        [
+          "/_astro/Frame.astro_astro_type_script_index_0_lang.nNt1zEO4.js",
+          11375
+        ],
+        [
+          "/_astro/dom.DvvHJg-H.js",
+          190
+        ]
+      ],
+      "htmlBytes": 9627,
+      "jsBytes": 11565
+    },
+    {
+      "trial": 2,
+      "path": "/projects/ascii-art-web/",
+      "encoding": "gzip",
+      "lcp": 2108,
+      "cls": 0.000906083501937144,
+      "element": "IMG",
+      "scripts": [
+        [
+          "/_astro/Frame.astro_astro_type_script_index_0_lang.nNt1zEO4.js",
+          11375
+        ],
+        [
+          "/_astro/dom.DvvHJg-H.js",
+          190
+        ]
+      ],
+      "htmlBytes": 19233,
+      "jsBytes": 11565
+    },
+    {
+      "trial": 2,
+      "path": "/projects/forum/",
+      "encoding": "gzip",
+      "lcp": 2064,
+      "cls": 0.000906083501937144,
+      "element": "IMG",
+      "scripts": [
+        [
+          "/_astro/Frame.astro_astro_type_script_index_0_lang.nNt1zEO4.js",
+          11375
+        ],
+        [
+          "/_astro/dom.DvvHJg-H.js",
+          190
+        ]
+      ],
+      "htmlBytes": 29193,
+      "jsBytes": 11565
+    },
+    {
+      "trial": 2,
+      "path": "/checkpoints/CP12/",
+      "encoding": "gzip",
+      "lcp": 2088,
+      "cls": 0.000906083501937144,
+      "element": "P",
+      "scripts": [
+        [
+          "/_astro/Frame.astro_astro_type_script_index_0_lang.nNt1zEO4.js",
+          11375
+        ],
+        [
+          "/_astro/dom.DvvHJg-H.js",
+          190
+        ]
+      ],
+      "htmlBytes": 24420,
+      "jsBytes": 11565
+    },
+    {
+      "trial": 2,
+      "path": "/career/options/",
+      "encoding": "gzip",
+      "lcp": 1352,
+      "cls": 0,
+      "element": "P",
+      "scripts": [
+        [
+          "/_astro/Frame.astro_astro_type_script_index_0_lang.nNt1zEO4.js",
+          11375
+        ],
+        [
+          "/_astro/dom.DvvHJg-H.js",
+          190
+        ]
+      ],
+      "htmlBytes": 10381,
+      "jsBytes": 11565
+    },
+    {
+      "trial": 3,
+      "path": "/",
+      "encoding": "gzip",
+      "lcp": 1556,
+      "cls": 0,
+      "element": "IMG",
+      "scripts": [
+        [
+          "/_astro/Frame.astro_astro_type_script_index_0_lang.nNt1zEO4.js",
+          11375
+        ],
+        [
+          "/_astro/dom.DvvHJg-H.js",
+          190
+        ]
+      ],
+      "htmlBytes": 12904,
+      "jsBytes": 11565
+    },
+    {
+      "trial": 3,
+      "path": "/journey/",
+      "encoding": "gzip",
+      "lcp": 2164,
+      "cls": 0,
+      "element": "P",
+      "scripts": [
+        [
+          "/_astro/Frame.astro_astro_type_script_index_0_lang.nNt1zEO4.js",
+          11375
+        ],
+        [
+          "/_astro/dom.DvvHJg-H.js",
+          190
+        ]
+      ],
+      "htmlBytes": 12685,
+      "jsBytes": 11565
+    },
+    {
+      "trial": 3,
+      "path": "/projects/",
+      "encoding": "gzip",
+      "lcp": 1720,
+      "cls": 0,
+      "element": "P",
+      "scripts": [
+        [
+          "/_astro/index.astro_astro_type_script_index_0_lang.B_83G4k6.js",
+          955
+        ],
+        [
+          "/_astro/Frame.astro_astro_type_script_index_0_lang.nNt1zEO4.js",
+          11375
+        ],
+        [
+          "/_astro/dom.DvvHJg-H.js",
+          190
+        ]
+      ],
+      "htmlBytes": 14775,
+      "jsBytes": 12520,
+      "filterMs": 55.80000001192093
+    },
+    {
+      "trial": 3,
+      "path": "/knowledge/",
+      "encoding": "gzip",
+      "lcp": 1444,
+      "cls": 0,
+      "element": "P",
+      "scripts": [
+        [
+          "/_astro/index.astro_astro_type_script_index_0_lang.DKKIfgwY.js",
+          839
+        ],
+        [
+          "/_astro/Frame.astro_astro_type_script_index_0_lang.nNt1zEO4.js",
+          11375
+        ],
+        [
+          "/_astro/dom.DvvHJg-H.js",
+          190
+        ]
+      ],
+      "htmlBytes": 35071,
+      "jsBytes": 12404
+    },
+    {
+      "trial": 3,
+      "path": "/checkpoints/",
+      "encoding": "gzip",
+      "lcp": 1828,
+      "cls": 0,
+      "element": "P",
+      "scripts": [
+        [
+          "/_astro/Frame.astro_astro_type_script_index_0_lang.nNt1zEO4.js",
+          11375
+        ],
+        [
+          "/_astro/dom.DvvHJg-H.js",
+          190
+        ]
+      ],
+      "htmlBytes": 22111,
+      "jsBytes": 11565
+    },
+    {
+      "trial": 3,
+      "path": "/career/",
+      "encoding": "gzip",
+      "lcp": 2004,
+      "cls": 0,
+      "element": "P",
+      "scripts": [
+        [
+          "/_astro/Frame.astro_astro_type_script_index_0_lang.nNt1zEO4.js",
+          11375
+        ],
+        [
+          "/_astro/dom.DvvHJg-H.js",
+          190
+        ]
+      ],
+      "htmlBytes": 9627,
+      "jsBytes": 11565
+    },
+    {
+      "trial": 3,
+      "path": "/projects/ascii-art-web/",
+      "encoding": "gzip",
+      "lcp": 2188,
+      "cls": 0.000906083501937144,
+      "element": "IMG",
+      "scripts": [
+        [
+          "/_astro/Frame.astro_astro_type_script_index_0_lang.nNt1zEO4.js",
+          11375
+        ],
+        [
+          "/_astro/dom.DvvHJg-H.js",
+          190
+        ]
+      ],
+      "htmlBytes": 19233,
+      "jsBytes": 11565
+    },
+    {
+      "trial": 3,
+      "path": "/projects/forum/",
+      "encoding": "gzip",
+      "lcp": 1984,
+      "cls": 0.000906083501937144,
+      "element": "IMG",
+      "scripts": [
+        [
+          "/_astro/Frame.astro_astro_type_script_index_0_lang.nNt1zEO4.js",
+          11375
+        ],
+        [
+          "/_astro/dom.DvvHJg-H.js",
+          190
+        ]
+      ],
+      "htmlBytes": 29193,
+      "jsBytes": 11565
+    },
+    {
+      "trial": 3,
+      "path": "/checkpoints/CP12/",
+      "encoding": "gzip",
+      "lcp": 2564,
+      "cls": 0.000906083501937144,
+      "element": "P",
+      "scripts": [
+        [
+          "/_astro/Frame.astro_astro_type_script_index_0_lang.nNt1zEO4.js",
+          11375
+        ],
+        [
+          "/_astro/dom.DvvHJg-H.js",
+          190
+        ]
+      ],
+      "htmlBytes": 24420,
+      "jsBytes": 11565
+    },
+    {
+      "trial": 3,
+      "path": "/career/options/",
+      "encoding": "gzip",
+      "lcp": 1580,
+      "cls": 0,
+      "element": "P",
+      "scripts": [
+        [
+          "/_astro/Frame.astro_astro_type_script_index_0_lang.nNt1zEO4.js",
+          11375
+        ],
+        [
+          "/_astro/dom.DvvHJg-H.js",
+          190
+        ]
+      ],
+      "htmlBytes": 10381,
+      "jsBytes": 11565
+    }
+  ],
+  "medians": [
+    {
+      "path": "/",
+      "lcp": 1636,
+      "cls": 0,
+      "jsBytes": 11565,
+      "withinBudget": true
+    },
+    {
+      "path": "/journey/",
+      "lcp": 2348,
+      "cls": 0,
+      "jsBytes": 11565,
+      "withinBudget": true
+    },
+    {
+      "path": "/projects/",
+      "lcp": 1872,
+      "cls": 0,
+      "jsBytes": 12520,
+      "filterMs": 51.599999994039536,
+      "withinBudget": true
+    },
+    {
+      "path": "/knowledge/",
+      "lcp": 1460,
+      "cls": 0,
+      "jsBytes": 12404,
+      "withinBudget": true
+    },
+    {
+      "path": "/checkpoints/",
+      "lcp": 1872,
+      "cls": 0,
+      "jsBytes": 11565,
+      "withinBudget": true
+    },
+    {
+      "path": "/career/",
+      "lcp": 2060,
+      "cls": 0,
+      "jsBytes": 11565,
+      "withinBudget": true
+    },
+    {
+      "path": "/projects/ascii-art-web/",
+      "lcp": 2188,
+      "cls": 0.000906083501937144,
+      "jsBytes": 11565,
+      "withinBudget": true
+    },
+    {
+      "path": "/projects/forum/",
+      "lcp": 2064,
+      "cls": 0.000906083501937144,
+      "jsBytes": 11565,
+      "withinBudget": true
+    },
+    {
+      "path": "/checkpoints/CP12/",
+      "lcp": 2516,
+      "cls": 0.000906083501937144,
+      "jsBytes": 11565,
+      "withinBudget": false
+    },
+    {
+      "path": "/career/options/",
+      "lcp": 1580,
+      "cls": 0,
+      "jsBytes": 11565,
+      "withinBudget": true
+    }
+  ],
+  "ended": "2026-12-23T22:52:24.572Z"
+}

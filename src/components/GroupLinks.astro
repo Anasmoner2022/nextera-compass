@@ -1,0 +1,10 @@
+---
+import { byGroup, groupURL } from '../lib/knowledge';
+interface Props { ids:string[]; short?:boolean }
+const { ids, short=false }=Astro.props;
+---
+<div class="group-links">
+  {ids.map(id=><a href={groupURL(id)} title={byGroup[id]!.title}>
+    <strong>{id}</strong>{!short && <span>{byGroup[id]!.title}</span>}
+  </a>)}
+</div>

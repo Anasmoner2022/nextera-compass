@@ -1,0 +1,26 @@
+
+Running 21 tests using 3 workers
+
+  ok  2 [chromium] › e2e\career.spec.ts:21:1 › mobile browsing, role profiles, extensions and keyboard search need no reports (3.2s)
+  ok  4 [chromium] › e2e\career.spec.ts:52:1 › elective evidence is editable and saved separately from core reports (2.9s)
+  ok  3 [webkit] › e2e\career.spec.ts:21:1 › mobile browsing, role profiles, extensions and keyboard search need no reports (7.5s)
+  ok  5 [chromium] › e2e\career.spec.ts:77:1 › current P01 evidence, variable review time, JS conflicts, reversible decline and export (6.3s)
+  ok  6 [webkit] › e2e\career.spec.ts:52:1 › elective evidence is editable and saved separately from core reports (8.1s)
+  ok  7 [chromium] › e2e\career.spec.ts:129:1 › synthetic private Forum evidence supports a requested comparison on one path only (4.9s)
+  ok  1 [firefox] › e2e\career.spec.ts:21:1 › mobile browsing, role profiles, extensions and keyboard search need no reports (16.8s)
+  ok  9 [chromium] › e2e\career.spec.ts:164:1 › blocked storage leaves browsing available and suppresses suggestions (1.8s)
+  ok 10 [firefox] › e2e\career.spec.ts:52:1 › elective evidence is editable and saved separately from core reports (10.2s)
+  ok 11 [chromium] › e2e\career.spec.ts:176:3 › career and elective automated accessibility at 1440 (11.8s)
+  ok  8 [webkit] › e2e\career.spec.ts:77:1 › current P01 evidence, variable review time, JS conflicts, reversible decline and export (18.2s)
+  ok 13 [chromium] › e2e\career.spec.ts:176:3 › career and elective automated accessibility at 390 (10.1s)
+  ok 12 [firefox] › e2e\career.spec.ts:77:1 › current P01 evidence, variable review time, JS conflicts, reversible decline and export (13.0s)
+  ok 14 [webkit] › e2e\career.spec.ts:129:1 › synthetic private Forum evidence supports a requested comparison on one path only (13.6s)
+  ok 15 [firefox] › e2e\career.spec.ts:129:1 › synthetic private Forum evidence supports a requested comparison on one path only (7.2s)
+  ok 16 [webkit] › e2e\career.spec.ts:164:1 › blocked storage leaves browsing available and suppresses suggestions (3.2s)
+  ok 17 [firefox] › e2e\career.spec.ts:164:1 › blocked storage leaves browsing available and suppresses suggestions (2.3s)
+  ok 18 [webkit] › e2e\career.spec.ts:176:3 › career and elective automated accessibility at 1440 (11.4s)
+  ok 19 [firefox] › e2e\career.spec.ts:176:3 › career and elective automated accessibility at 1440 (13.5s)
+  ok 20 [webkit] › e2e\career.spec.ts:176:3 › career and elective automated accessibility at 390 (7.7s)
+  ok 21 [firefox] › e2e\career.spec.ts:176:3 › career and elective automated accessibility at 390 (8.5s)
+
+  21 passed (1.3m)

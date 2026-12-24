@@ -1,0 +1,1241 @@
+[
+  {
+    "id": "CP01",
+    "title": "Program logic and text",
+    "prior": "Bring Piscine practice with Go variables, loops, conditions, functions and simple strings. Start from one short example you can trace without running it.",
+    "rehearsal": "Give a small text rule two ordinary inputs and a boundary case. Write down the expected results, trace the branches, then run your own function and explain any difference.",
+    "remediation": "If a result surprises you, find the first state that differs from the trace. Narrow the input, check one condition at a time and retry with a new boundary case.",
+    "topics": [
+      {
+        "title": "Types, functions and control flow",
+        "groups": [
+          "PG-01",
+          "PG-02"
+        ],
+        "depth": "Use familiar Go types and trace calls, decisions and loop updates.",
+        "introduce": "Draw a table for a loop that counts short labels. Label the type and initial value of each variable.",
+        "practice": "Move the label check to a separate function. Predict each return value when a label falls exactly on the length limit.",
+        "evidence": "A trace connects each call and return to the final count.",
+        "dependencies": [],
+        "reading": "P01:go-results",
+        "projects": [
+          "P01"
+        ]
+      },
+      {
+        "title": "Requirements and decomposition",
+        "groups": [
+          "PS-01",
+          "PS-02",
+          "PS-03",
+          "PG-02"
+        ],
+        "depth": "Interpret constraints, model state and split a rule into testable parts.",
+        "introduce": "An acceptance condition describes observable behavior. For a list of names, mark the inputs, expected output, assumptions and unanswered questions before dividing up the work.",
+        "practice": "Decide what happens to duplicate and empty names. Separate reading, checking and reporting. Change one rule and trace which parts are affected.",
+        "evidence": "Each part has a stated responsibility and one example that checks its behavior.",
+        "dependencies": [
+          "PG-01"
+        ],
+        "reading": null,
+        "projects": [
+          "P01"
+        ]
+      },
+      {
+        "title": "Text boundaries and validation",
+        "groups": [
+          "PG-03",
+          "PS-03"
+        ],
+        "depth": "Apply text rules and explain behavior on invalid or missing input.",
+        "introduce": "Compare splitting a line on a specific separator with separating words on whitespace. Mark the boundaries by hand.",
+        "practice": "Predict what happens to leading spaces, two adjacent separators and an empty line. Test the chosen interpretation and account for any lost fields.",
+        "evidence": "A table shows inputs, expected fields and the reason each case is accepted or rejected.",
+        "dependencies": [
+          "PG-01"
+        ],
+        "reading": "P01:go-fields",
+        "projects": [
+          "P01"
+        ]
+      },
+      {
+        "title": "Truth tables and De Morgan’s laws",
+        "groups": [
+          "DM-04",
+          "PG-01"
+        ],
+        "depth": "Trace logical conditions and check equivalent negations.",
+        "introduce": "A truth table lists each input combination. De Morgan’s laws relate a negated AND to an OR of negations and vice versa. List all combinations for two validation checks.",
+        "practice": "Negate the combined condition using De Morgan’s laws. Compare the two rejection rules row by row and diagnose a swapped operator.",
+        "evidence": "A complete truth table either establishes agreement or identifies a specific conflicting input.",
+        "dependencies": [],
+        "reading": null,
+        "projects": []
+      },
+      {
+        "title": "Tracing and edge cases",
+        "groups": [
+          "PG-01",
+          "PG-02",
+          "PS-01",
+          "PS-03"
+        ],
+        "depth": "Trace a defect, correct it and check the boundary that exposed it.",
+        "introduce": "Record state before and after each step of a function that keeps the first few words of a line.",
+        "practice": "Try zero words, exactly the limit and one over the limit. Change one comparison deliberately and find the smallest case that detects the change.",
+        "evidence": "A failing example, a corrected trace and a second input explain why the repair holds.",
+        "dependencies": [
+          "PG-03"
+        ],
+        "reading": "P01:go-test",
+        "projects": [
+          "P01"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "CP02",
+    "title": "Representation, copies and sets",
+    "prior": "Review indexing, loop bounds, function parameters and string processing. Use a small input whose contents you can draw exactly.",
+    "rehearsal": "Make predictions before running the same small program with an array, a slice and an independent copy. Compare visible values, underlying storage and work performed.",
+    "remediation": "Separate an indexing error from a storage-sharing error. Draw each view, label its valid range and rerun the smallest case with and without a copy.",
+    "topics": [
+      {
+        "title": "Arrays, slices and storage",
+        "groups": [
+          "DS-01"
+        ],
+        "depth": "Trace array and slice operations, length, capacity and representation.",
+        "introduce": "Sketch a backing array and a slice that starts inside it. Mark the elements visible through each view.",
+        "practice": "Reslice and append in separate trials. Record length and capacity, including a case where the original capacity is exceeded.",
+        "evidence": "A before-and-after sketch identifies valid indices and which operations can change the underlying storage.",
+        "dependencies": [
+          "PG-01"
+        ],
+        "reading": "P01:slice-alias",
+        "projects": [
+          "P01",
+          "P02"
+        ]
+      },
+      {
+        "title": "Values, pointers and aliasing",
+        "groups": [
+          "PG-04",
+          "DS-01"
+        ],
+        "depth": "Apply value, pointer and copy semantics to predict shared changes.",
+        "introduce": "Draw the storage seen by two variables after an assignment and after taking an address. Track a write through each variable.",
+        "practice": "Compare a function that receives an array value, a pointer to the array and a slice over the array. Repeat with independent storage.",
+        "evidence": "A trace explains which writes are visible to the caller and why a copied slice header can still refer to shared data.",
+        "dependencies": [
+          "PG-01",
+          "PG-02"
+        ],
+        "reading": "P02:go-methods",
+        "projects": [
+          "P01",
+          "P02"
+        ]
+      },
+      {
+        "title": "Unicode, bytes and runes",
+        "groups": [
+          "PG-03"
+        ],
+        "depth": "Predict UTF-8 byte positions and rune iteration.",
+        "introduce": "Mark byte boundaries for a short string containing ASCII and a multibyte character. Identify what each index measures.",
+        "practice": "Compare byte indexing with range iteration. Change one character and predict how the next reported index changes.",
+        "evidence": "The recorded offsets and decoded runes explain the difference between byte length and rune count.",
+        "dependencies": [
+          "PG-01"
+        ],
+        "reading": "P01:go-text",
+        "projects": [
+          "P01",
+          "P02"
+        ]
+      },
+      {
+        "title": "Linear work",
+        "groups": [
+          "AL-01",
+          "DS-01"
+        ],
+        "depth": "Analyze the cost of a single scan using input size and operation counts.",
+        "introduce": "Pick one operation in a pass that counts matching entries. Write down how often it occurs as the list grows.",
+        "practice": "Compare a scan that stops at the first match with a full count. Place the match at the beginning, end and outside the list.",
+        "evidence": "A count table connects input length to work and states which case the linear bound describes.",
+        "dependencies": [
+          "PG-01"
+        ],
+        "reading": "P07B:growth-model",
+        "projects": [
+          "P01"
+        ]
+      },
+      {
+        "title": "Sets and membership",
+        "groups": [
+          "DM-01"
+        ],
+        "depth": "Apply set operations to small collections.",
+        "introduce": "A set records membership once per distinct value. Compare two overlapping book lists. Mark IDs in either list, IDs in both and IDs unique to each.",
+        "practice": "Produce the union, intersection and each directional difference. Repeat when one set is empty and when the sets are equal.",
+        "evidence": "Membership checks justify each result independently of order and repeated input.",
+        "dependencies": [
+          "PG-01"
+        ],
+        "reading": null,
+        "projects": []
+      }
+    ]
+  },
+  {
+    "id": "CP03",
+    "title": "Maps, relationships and addressing",
+    "prior": "Review slices, set membership, equality checks and the cost of scanning a list. Have a small collection of records with repeated and missing IDs.",
+    "rehearsal": "Start with an unsorted collection. Count occurrences, choose a suitable index and explain a mismatch caused by a missing record. Separately trace how a browser locates a service.",
+    "remediation": "When a lookup fails, distinguish a missing key from a stored zero. For a network gap, isolate name resolution from the choice of service port and repeat the trace.",
+    "topics": [
+      {
+        "title": "Frequency counts and ID indexes",
+        "groups": [
+          "DS-02",
+          "DS-09"
+        ],
+        "depth": "Apply map lookup, update and presence checks.",
+        "introduce": "Make a tally of visits keyed by station ID. Sketch a second lookup that maps each station ID to its name.",
+        "practice": "Handle a repeated station and an unknown ID. Compare a missing key with a present key whose count is zero.",
+        "evidence": "The tally and indexed lookups match the input, including a clearly explained missing-key case.",
+        "dependencies": [
+          "DS-01",
+          "DM-01"
+        ],
+        "reading": "P02:go-map",
+        "projects": [
+          "P02",
+          "P06"
+        ]
+      },
+      {
+        "title": "Hashing, collisions and load factor",
+        "groups": [
+          "DS-02"
+        ],
+        "depth": "Explain the hashing model, collisions and load factor.",
+        "introduce": "Draw a small row of buckets. Assign example keys to buckets and choose two different keys that land together.",
+        "practice": "Track the number of stored keys and available buckets before and after adding a key. Explain how equality distinguishes colliding keys.",
+        "evidence": "A diagram separates the key, hash and bucket, with a load-factor calculation. Building a hash table is optional.",
+        "dependencies": [
+          "DS-01"
+        ],
+        "reading": "P02:hash-model",
+        "projects": [
+          "P02"
+        ]
+      },
+      {
+        "title": "Selecting a structure",
+        "groups": [
+          "DS-09",
+          "AL-01",
+          "DS-02"
+        ],
+        "depth": "Compare lookup work and storage for a given workload.",
+        "introduce": "Lay out the same records as a slice and a map. Mark what each form preserves about order and identity.",
+        "practice": "Compare repeated ID lookups with a single ordered pass. Change the IDs from dense to sparse and reconsider the choice.",
+        "evidence": "A choice is supported by construction cost, lookup needs and storage assumptions.",
+        "dependencies": [
+          "DS-01"
+        ],
+        "reading": "P06:map-lookup",
+        "projects": [
+          "P02",
+          "P06"
+        ]
+      },
+      {
+        "title": "Sets, relations and functions",
+        "groups": [
+          "DM-01",
+          "DM-02"
+        ],
+        "depth": "Apply set operations and distinguish a relation from a function.",
+        "introduce": "Write pairs linking a small set of students to workshops. Mark the domain, possible outputs and actual pairs.",
+        "practice": "Add a second workshop for one student and leave another student unassigned. Decide whether each student has exactly one output.",
+        "evidence": "A diagram identifies missing and repeated inputs and justifies the representation of the relationship.",
+        "dependencies": [],
+        "reading": "P06:map-lookup",
+        "projects": [
+          "P06"
+        ]
+      },
+      {
+        "title": "IP addresses, ports and DNS",
+        "groups": [
+          "NW-01"
+        ],
+        "depth": "Explain how a name, IP address and port locate a service.",
+        "introduce": "Annotate a web address with a hostname, explicit port and path. Sketch the lookup that supplies an address.",
+        "practice": "Compare a name that cannot be resolved with a known local address where no service listens on the selected port. Predict where each attempt stops.",
+        "evidence": "An ordered trace separates name resolution, host addressing and service selection.",
+        "dependencies": [],
+        "reading": "P03:uri-authority",
+        "projects": [
+          "P03"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "CP04",
+    "title": "Search, sorting and HTTP messages",
+    "prior": "Review array bounds, comparisons, growth in a linear scan and the difference between a hostname and a service port.",
+    "rehearsal": "Trace a lookup in an unsorted list, then use a sorted copy and compare the work. Read a raw request and response together and mark exactly where each body begins.",
+    "remediation": "For a missed search result, write down the interval after every comparison. For a misread message, separate start lines, headers and bodies before tracing the request again.",
+    "topics": [
+      {
+        "title": "Linear and binary search",
+        "groups": [
+          "AL-02",
+          "AL-01"
+        ],
+        "depth": "Apply both searches and explain the ordering needed for binary search.",
+        "introduce": "Linear search examines candidates in sequence. Binary search uses ordering to discard a region. Use ordered cards to mark the interval left after each comparison.",
+        "practice": "Implement both searches. Test an empty list, both endpoints, a missing key and repeated keys. Trace the case most likely to expose a boundary error.",
+        "evidence": "A trace shows the interval shrinking and explains which search is valid for unsorted data.",
+        "dependencies": [
+          "DS-01"
+        ],
+        "reading": null,
+        "projects": []
+      },
+      {
+        "title": "One basic sorting algorithm",
+        "groups": [
+          "AL-03"
+        ],
+        "depth": "Implement one basic sort and check that it preserves every input value.",
+        "introduce": "Trace a short insertion sort or another basic sort. Mark what is already ordered after each pass.",
+        "practice": "Run your chosen algorithm on reverse-ordered input, an already sorted list and a list with duplicate keys. Compare the input and output counts.",
+        "evidence": "A short implementation, intermediate states and boundary cases explain correctness. Specialized file ordering is outside this checkpoint.",
+        "dependencies": [
+          "DS-01"
+        ],
+        "reading": "P08B:entry-sort",
+        "projects": [
+          "P08B"
+        ]
+      },
+      {
+        "title": "Growth rates and comparison costs",
+        "groups": [
+          "AL-01",
+          "AL-03",
+          "DM-06"
+        ],
+        "depth": "Compare logarithmic, linear and quadratic growth. Explain O(n log n) sorting.",
+        "introduce": "Count how often a set can be halved, how many items a full pass touches and how many pairs a nested scan examines.",
+        "practice": "Double the input length and compare the three counts. Then model a sort with linear work at each of a logarithmic number of levels.",
+        "evidence": "A table connects each growth rate to the work performed. Implementing an advanced sort is optional.",
+        "dependencies": [
+          "DS-01"
+        ],
+        "reading": "P08B:merge-growth",
+        "projects": [
+          "P08B"
+        ]
+      },
+      {
+        "title": "Raw HTTP/1.1 requests and responses",
+        "groups": [
+          "NW-03",
+          "NW-04"
+        ],
+        "depth": "Explain client and server roles and interpret raw message structure.",
+        "introduce": "Write down the two directions of a local HTTP exchange. Label the request line, status line, headers, CRLF line endings and empty line.",
+        "practice": "Compare a message with a body and one without. Remove one header boundary from a copy on paper and diagnose the resulting ambiguity.",
+        "evidence": "An annotated exchange locates method, target, status, headers and the first byte of any body.",
+        "dependencies": [
+          "NW-01"
+        ],
+        "reading": "P03:http-messages",
+        "projects": [
+          "P03"
+        ]
+      },
+      {
+        "title": "Methods, status and request data",
+        "groups": [
+          "NW-03",
+          "NW-04"
+        ],
+        "depth": "Apply GET and POST to a simple exchange and explain status and body differences.",
+        "introduce": "Trace a request to display a form and a second request to submit it. Identify the location of the submitted data.",
+        "practice": "Compare a successful submission with a rejected one. Check the method, target, status and response body in each trace.",
+        "evidence": "The comparison explains what the client asked for, what the server returned and which response indicates a problem.",
+        "dependencies": [
+          "NW-01"
+        ],
+        "reading": "P04:form-http",
+        "projects": [
+          "P03",
+          "P04"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "CP05",
+    "title": "Stacks, queues and execution",
+    "prior": "Review slice operations, function calls and the distinction between a running process and a stored program. Prepare a short sequence of named events.",
+    "rehearsal": "Use the same events to test a stack and a queue, then trace nested calls on paper. Sketch how a running program can make progress while another task waits.",
+    "remediation": "If removals occur in the wrong order, mark the active end of the structure after every operation. If execution concepts blur together, identify the process, thread and goroutine on separate lines.",
+    "topics": [
+      {
+        "title": "Stack operations and LIFO",
+        "groups": [
+          "DS-03"
+        ],
+        "depth": "Implement a simple last-in, first-out stack.",
+        "introduce": "Use cards to model an undo history. Mark the top after each insertion and removal.",
+        "practice": "Implement push and pop, interleave them, then remove from an empty stack. State how the caller can distinguish an empty result.",
+        "evidence": "Returned values and the remaining stack agree with a hand trace, including the empty case.",
+        "dependencies": [
+          "DS-01"
+        ],
+        "reading": "P07B:lifo-stack",
+        "projects": [
+          "P07B"
+        ]
+      },
+      {
+        "title": "Queue operations and FIFO",
+        "groups": [
+          "DS-04"
+        ],
+        "depth": "Implement a simple first-in, first-out queue.",
+        "introduce": "Line up labeled tasks in arrival order. Mark the front and back and trace the first removal.",
+        "practice": "Implement enqueue and dequeue. Add a task after the first removal, drain the queue and try another removal.",
+        "evidence": "The output order, remaining contents and empty-case behavior match the stated queue contract.",
+        "dependencies": [
+          "DS-01"
+        ],
+        "reading": "P07A:fifo-queue",
+        "projects": [
+          "P07A"
+        ]
+      },
+      {
+        "title": "Recursion and the call stack",
+        "groups": [
+          "AL-04",
+          "DS-03"
+        ],
+        "depth": "Trace a base case, nested calls and return order. Application remains a common graduation target.",
+        "introduce": "Draw a frame for each call of a function processing a progressively shorter list. Label the input to each call.",
+        "practice": "Compare the empty, one-item and multi-item traces. Identify a change that would prevent the input from shrinking and explain the failure.",
+        "evidence": "A frame-by-frame trace shows why calls stop and in what order results return.",
+        "dependencies": [
+          "PG-02",
+          "DS-01"
+        ],
+        "reading": "P07B:recursive-cases",
+        "projects": [
+          "P07B"
+        ]
+      },
+      {
+        "title": "Processes, threads and goroutines",
+        "groups": [
+          "OS-02"
+        ],
+        "depth": "Explain execution units and the role of scheduling.",
+        "introduce": "Sketch a program running as a process. Distinguish its operating-system threads from goroutines scheduled by the Go runtime.",
+        "practice": "Compare two task timelines, one with a waiting operation and another with both tasks able to run. Label what can be scheduled at each point.",
+        "evidence": "A diagram distinguishes the owner of the address space, the threads and the Go work being scheduled.",
+        "dependencies": [
+          "PG-02"
+        ],
+        "reading": "P05:go-routines",
+        "projects": [
+          "P05",
+          "P07A"
+        ]
+      },
+      {
+        "title": "Kernel, user space and isolation",
+        "groups": [
+          "OS-01",
+          "OS-03"
+        ],
+        "depth": "Explain user and kernel boundaries and basic process isolation.",
+        "introduce": "Sketch two processes and their separate address spaces. Follow a file read from a program to the kernel and back.",
+        "practice": "Compare changing a value in memory with writing a shared file. Predict what the second process can observe in each case.",
+        "evidence": "The trace separates private process memory, operating-system services and shared storage.",
+        "dependencies": [
+          "PG-08"
+        ],
+        "reading": "P05:os-runtime",
+        "projects": [
+          "P05"
+        ]
+      },
+      {
+        "title": "Concurrent and parallel work",
+        "groups": [
+          "OS-02",
+          "OS-06"
+        ],
+        "depth": "Distinguish overlapping progress from simultaneous execution and identify shared state.",
+        "introduce": "Draw two tasks taking turns on one core and then running on separate cores. Identify the data each can access.",
+        "practice": "Interleave two changes to a shared counter on paper. Compare the result with two updates to private counters.",
+        "evidence": "The two timelines explain concurrency and parallelism and identify where shared access matters.",
+        "dependencies": [
+          "PG-04"
+        ],
+        "reading": "P06:map-concurrency",
+        "projects": [
+          "P05",
+          "P07A"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "CP06",
+    "title": "Growth, resources and failures",
+    "prior": "Review loop counts, storage diagrams, HTTP status codes, process isolation and the lifecycle of a file or client response.",
+    "rehearsal": "Compare a measured cost with a predicted growth pattern. Then follow one local client request through success, timeout and failed response handling, marking resource ownership at each step.",
+    "remediation": "For an unclear complexity claim, name the input and count one operation. For a stalled request, locate the wait, timeout and cleanup paths separately and retest the failing path.",
+    "topics": [
+      {
+        "title": "Bounds and actual cost",
+        "groups": [
+          "AL-01"
+        ],
+        "depth": "Apply and analyze Big-O. Explain Theta and Omega and account for time and space.",
+        "introduce": "Choose a scan and a nested loop. Define input size and count one operation in each. Mark temporary storage separately.",
+        "practice": "Describe an upper bound, a lower bound and a tight bound where supported. Compare your prediction with two observations and explain any discrepancy.",
+        "evidence": "A short account distinguishes a growth bound from a measured duration and identifies extra memory.",
+        "dependencies": [
+          "DS-01"
+        ],
+        "reading": "P07B:growth-model",
+        "projects": [
+          "P01",
+          "P07B"
+        ]
+      },
+      {
+        "title": "Amortized work",
+        "groups": [
+          "AL-01"
+        ],
+        "depth": "Explain basic amortized cost across a sequence of operations.",
+        "introduce": "Draw a hypothetical growing array that doubles its capacity when full. Mark every append that needs a copy.",
+        "practice": "Count ordinary writes and copied elements over a short sequence. Contrast the busiest individual append with the average cost over the sequence.",
+        "evidence": "A table explains why one expensive resize does not determine the cost of every append. The model makes no claim about Go’s exact growth policy.",
+        "dependencies": [
+          "DS-01"
+        ],
+        "reading": "P01:slice-alias",
+        "projects": []
+      },
+      {
+        "title": "Counting and growth families",
+        "groups": [
+          "DM-06",
+          "DM-07",
+          "AL-01"
+        ],
+        "depth": "Count choices and distinguish polynomial from exponential growth.",
+        "introduce": "List the possible pairs chosen from two small sets. Separately list independent yes-or-no choices across a sequence of items.",
+        "practice": "Grow each input by one and compare how the possibilities change. Check a small case by enumeration and identify any double counting.",
+        "evidence": "A count and a stated assumption about independent choices explain the growth family in each case.",
+        "dependencies": [
+          "DM-01"
+        ],
+        "reading": "P07B:growth-model",
+        "projects": [
+          "P07B"
+        ]
+      },
+      {
+        "title": "File descriptors, waiting and cleanup",
+        "groups": [
+          "OS-07",
+          "PG-08"
+        ],
+        "depth": "Explain file descriptors and blocking I/O. Trace acquisition, use and release.",
+        "introduce": "Follow an opened file through one successful read and one read error. Mark the operating-system resource associated with the open handle.",
+        "practice": "Compare a read waiting for input with a read that has reached the end. Inspect each exit path and identify who must close the resource.",
+        "evidence": "An ownership diagram explains where waiting is possible and which paths release what was acquired.",
+        "dependencies": [
+          "OS-01",
+          "OS-02"
+        ],
+        "reading": "P06:io-contract",
+        "projects": [
+          "P01",
+          "P06",
+          "P07A"
+        ]
+      },
+      {
+        "title": "Containers and virtual machines",
+        "groups": [
+          "OS-12",
+          "SD-01"
+        ],
+        "depth": "Explain the isolation model, namespaces, cgroups and image versus container.",
+        "introduce": "Draw two Linux containers on one host and two virtual machines with their own guest kernels. Label the kernel boundary.",
+        "practice": "Separate what each running instance can see from the resources it is allowed to consume. Explain how a second container can start from the same image.",
+        "evidence": "A comparison distinguishes namespace visibility, resource controls and the lifetime of images and running instances.",
+        "dependencies": [
+          "OS-01",
+          "OS-03"
+        ],
+        "reading": "P05:docker-kernel",
+        "projects": [
+          "P05"
+        ]
+      },
+      {
+        "title": "HTTP client failures and timeouts",
+        "groups": [
+          "NW-05",
+          "PG-08"
+        ],
+        "depth": "Apply timeout and failure handling to a client request.",
+        "introduce": "Trace the request, status and headers, body read and release in a small local client exercise. Mark which operations can fail.",
+        "practice": "Use a local test server or recorded traces for a delayed response, a non-success status and an incomplete body. Compare how the client should respond.",
+        "evidence": "Three distinct failure traces show the timeout boundary, status check and cleanup obligations.",
+        "dependencies": [
+          "NW-04",
+          "PG-07"
+        ],
+        "reading": "P06:client-do",
+        "projects": [
+          "P06"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "CP07",
+    "title": "Graphs, structures and shared state",
+    "prior": "Review sets, pairs, array and map access, shared memory and the distinction between concurrency and parallelism. Start with a diagram even if Lem-in or socket work is still ahead.",
+    "rehearsal": "Use the same small network to count degrees and compare representations. Sketch a tree and a list separately. Then reason about two operations that both modify one record.",
+    "remediation": "If degree counts disagree, mark both ends of every edge. For a shared-state gap, show one broken update on paper and explain which operations must be coordinated. Revisit the specific representation or safety check that failed.",
+    "topics": [
+      {
+        "title": "Edges, degree and the Handshaking Lemma",
+        "groups": [
+          "DM-03"
+        ],
+        "depth": "Explain graph terms, count degrees and check the Handshaking Lemma.",
+        "introduce": "Represent footpaths between buildings as a small undirected graph. Label each vertex and each edge, including a building with no paths.",
+        "practice": "Tally incident edges at each vertex, compare the total with twice the number of edges and repeat after deleting one footpath.",
+        "evidence": "A drawing and degree table explain the contribution of both ends of each undirected edge.",
+        "dependencies": [
+          "DM-01",
+          "DM-02"
+        ],
+        "reading": "P09:graph-terms",
+        "projects": [
+          "P09"
+        ]
+      },
+      {
+        "title": "Paths, cycles and connectivity",
+        "groups": [
+          "DM-03"
+        ],
+        "depth": "Recognize paths and cycles and reason about connectivity.",
+        "introduce": "Draw a cycle with one extra branch. Name a path between two points and identify which vertices and edges it uses.",
+        "practice": "Remove an edge on the cycle and then try removing the only connection to the branch. Compare which pairs of vertices can still reach each other.",
+        "evidence": "The changed graphs and example paths justify each connectivity claim, including one disconnected case.",
+        "dependencies": [
+          "DM-01"
+        ],
+        "reading": "P09:graph-terms",
+        "projects": [
+          "P09"
+        ]
+      },
+      {
+        "title": "Adjacency and storage choices",
+        "groups": [
+          "DS-05",
+          "DS-09",
+          "DM-03"
+        ],
+        "depth": "Build an adjacency list. Understand an adjacency matrix and edge list and compare their costs.",
+        "introduce": "Label a small graph and record the neighbors of every vertex. Compare where the same connection appears in a matrix and an edge list.",
+        "practice": "Include an isolated vertex, then add several connections. Compare the work to list neighbors, check one edge and store each representation.",
+        "evidence": "A consistent adjacency list and storage comparison justify the choice for a sparse or dense graph.",
+        "dependencies": [
+          "DS-01",
+          "DS-02"
+        ],
+        "reading": "P09:graph-storage",
+        "projects": [
+          "P09"
+        ]
+      },
+      {
+        "title": "Trees and linked lists",
+        "groups": [
+          "DS-06",
+          "DS-08"
+        ],
+        "depth": "Explain common tree fundamentals at L2 and the basic structure of a linked list.",
+        "introduce": "A rooted tree can branch from a parent to several children. A singly linked list follows one next link per node. Sketch both and label the root, leaves, head and final link.",
+        "practice": "Follow one route from the root and one sequence of next links. Break a link in each drawing and identify which nodes remain reachable.",
+        "evidence": "Two annotated diagrams explain branching versus a single successor. Implementing a linked list and studying specialized trees remain recommended extensions.",
+        "dependencies": [
+          "PG-04"
+        ],
+        "reading": null,
+        "projects": []
+      },
+      {
+        "title": "Shared state and synchronization",
+        "groups": [
+          "OS-06",
+          "OS-08"
+        ],
+        "depth": "Reason about safe access and explain mutex and channel coordination.",
+        "introduce": "Divide a shared update into read, change and write. Draw one possible interleaving for two workers and check the result against their intended effect.",
+        "practice": "Compare protecting a shared update with passing requests to a single owner. Mark the protected operation or handoff and any point where a worker waits.",
+        "evidence": "An unsafe trace and two coordination sketches explain what prevents a lost update. The common checkpoint does not require two synchronization implementations.",
+        "dependencies": [
+          "OS-02",
+          "PG-04"
+        ],
+        "reading": "P06:map-concurrency",
+        "projects": [
+          "P07A",
+          "P10"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "CP08",
+    "title": "Graph traversal and reachability",
+    "prior": "Review adjacency lists, graph paths, cycles, stack and queue operations and the return order of recursive calls. Use an independent graph fixture even if Lem-in has not begun.",
+    "rehearsal": "Implement a breadth-first and a depth-first traversal on the same tiny graph. Predict the reachable set first. Compare actual traces, then account for work and extra storage.",
+    "remediation": "When traversal loops or misses a vertex, reduce the input to a cycle with one branch. Log each discovery and the pending work. Repeat with an isolated start and explain the termination condition.",
+    "topics": [
+      {
+        "title": "Reachability and visited state",
+        "groups": [
+          "DM-03",
+          "DS-05"
+        ],
+        "depth": "Use adjacency lists and explain how visited state prevents repeated work on cycles.",
+        "introduce": "Sketch a network with a cycle, a branch and a disconnected pair. Predict which vertices can be reached from one starting vertex.",
+        "practice": "Trace first visits on the adjacency list. Change the start, then reorder the neighbors and compare the reachable sets.",
+        "evidence": "The trace distinguishes a change in visit order from a change in reachability.",
+        "dependencies": [
+          "DM-01",
+          "DS-02"
+        ],
+        "reading": "P09:graph-storage",
+        "projects": [
+          "P09"
+        ]
+      },
+      {
+        "title": "Breadth-first search",
+        "groups": [
+          "AL-05",
+          "DS-04",
+          "DS-05"
+        ],
+        "depth": "Implement and analyze BFS with FIFO processing on a small graph.",
+        "introduce": "Draw a queue next to the graph. Track pending vertices and discovered vertices separately while visiting successive layers.",
+        "practice": "Implement a traversal from one start vertex. Test two routes to the same vertex and a separate unreachable component. Compare the queue with your hand trace.",
+        "evidence": "A runnable traversal and layer trace show which vertices were reached, when and why no repeated visit is needed.",
+        "dependencies": [
+          "DM-03",
+          "DS-01"
+        ],
+        "reading": "P09:bfs-layers",
+        "projects": [
+          "P09"
+        ]
+      },
+      {
+        "title": "Depth-first search",
+        "groups": [
+          "AL-06",
+          "AL-04",
+          "DS-03",
+          "DS-05"
+        ],
+        "depth": "Implement and analyze DFS. Explain the stack and the corresponding recursive call and return sequence.",
+        "introduce": "Follow one branch as far as it goes. Keep a stack of pending work and mark where a recursive call would resume.",
+        "practice": "Implement DFS with a stack or recursion. Run a cyclic fixture and a dead end. Identify the step that returns to an earlier choice.",
+        "evidence": "A trace of active frames or explicit stack entries explains backtracking and termination. The reachable set agrees with BFS.",
+        "dependencies": [
+          "DM-03",
+          "DS-01"
+        ],
+        "reading": "P09:dfs-stack",
+        "projects": [
+          "P09"
+        ]
+      },
+      {
+        "title": "Traversal time and extra space",
+        "groups": [
+          "AL-05",
+          "AL-06",
+          "DS-05"
+        ],
+        "depth": "Justify O(V + E) traversal on a suitable adjacency list.",
+        "introduce": "Label the counts of vertices and edges in two small graphs. Distinguish visiting a vertex from examining a neighbor entry.",
+        "practice": "Count first visits and scanned entries for both searches. Compare a long chain with a broad branching graph and inspect peak pending work.",
+        "evidence": "A cost argument states the representation and visited-check assumptions, accounts for disconnected vertices and separates working space from graph storage.",
+        "dependencies": [
+          "AL-01",
+          "DM-03"
+        ],
+        "reading": "P09:bfs-layers",
+        "projects": [
+          "P09"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "CP09",
+    "title": "Paths, capacity and scheduling",
+    "prior": "Review unweighted graph traversal, parent and neighbor relationships, maps and queues. Model a few moves by hand before selecting a route. The activities work without a finished routing project.",
+    "rehearsal": "Use an unweighted map with a short route and a longer alternative. Recover one path, then schedule several deliveries under a shared capacity limit and explain the first conflict you encounter.",
+    "remediation": "For a path error, work backward through the parent chain and verify every edge. For a schedule error, stop at the first invalid turn and compare the state immediately before and after the disputed move.",
+    "topics": [
+      {
+        "title": "Shortest paths and parent tracking",
+        "groups": [
+          "AL-05",
+          "AL-06",
+          "AL-07"
+        ],
+        "depth": "Explain shortest unweighted paths and reconstruct a route using parent records.",
+        "introduce": "Mark BFS layers on a graph containing two different routes to a destination. Record the predecessor at discovery and compare with one DFS visit order.",
+        "practice": "Recover a route from the parent records. Verify each edge and the hop count. Test an unreachable destination and a destination equal to the start.",
+        "evidence": "A parent trace and layer comparison justify a shortest route and explain why an arbitrary first DFS path may be longer.",
+        "dependencies": [
+          "DM-03",
+          "DS-05"
+        ],
+        "reading": "P09:path-parents",
+        "projects": [
+          "P09"
+        ]
+      },
+      {
+        "title": "State, constraints and capacity",
+        "groups": [
+          "PS-02",
+          "AL-09"
+        ],
+        "depth": "Model state changes and identify conflicts under a capacity rule.",
+        "introduce": "Draw two delivery routes that use the same transfer point. Write down its capacity, permitted movements and what counts as one turn.",
+        "practice": "Propose simultaneous moves, then check each against the current state and the proposed next state. Change the capacity and repeat the check.",
+        "evidence": "Two state snapshots locate the first conflicting move and identify the exact constraint involved.",
+        "dependencies": [
+          "DM-03",
+          "PS-03"
+        ],
+        "reading": "P09:flow-basics",
+        "projects": [
+          "P09"
+        ]
+      },
+      {
+        "title": "Feasibility and scheduling",
+        "groups": [
+          "PS-05",
+          "AL-09",
+          "PS-02"
+        ],
+        "depth": "Reason about legal schedules and distinguish feasibility from finish time.",
+        "introduce": "A feasible schedule obeys every constraint. To compare finish times, use tokens to track waiting, moving and completed deliveries over a few turns with a shared bottleneck.",
+        "practice": "Compare delaying one departure with sending one token on a longer route. Check capacity on every turn before comparing the final arrival.",
+        "evidence": "A schedule table accounts for all tokens and explains which choices are feasible and which finish earlier.",
+        "dependencies": [
+          "DM-03"
+        ],
+        "reading": null,
+        "projects": [
+          "P09"
+        ]
+      },
+      {
+        "title": "Choosing a structure for routing",
+        "groups": [
+          "DS-09",
+          "AL-07"
+        ],
+        "depth": "Justify a choice of storage for route reconstruction using access and space needs.",
+        "introduce": "List the operations needed to store a discovered vertex, find its parent and detect a missing destination.",
+        "practice": "Compare an indexed slice with a map for dense numeric IDs and sparse labels. Try the same predecessor chain in both forms and describe any extra indexing needed.",
+        "evidence": "A small example and cost comparison explain the selected structure, initialization and handling of absent entries.",
+        "dependencies": [
+          "DS-01",
+          "DS-02",
+          "AL-01"
+        ],
+        "reading": "P09:path-parents",
+        "projects": [
+          "P09"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "CP10",
+    "title": "Greedy choices and correctness",
+    "prior": "Review a small schedule with capacity limits. Identify legal moves, the objective being optimized and one condition that must hold throughout the schedule.",
+    "rehearsal": "Choose a simple greedy rule for distributing work. Try two different workloads, record each local decision and use a competing schedule or a bound to test your claim.",
+    "remediation": "If a counterexample is unclear, simplify the workload until two legal choices give visibly different outcomes. If the argument fails, separate feasibility, termination and quality before revising it.",
+    "topics": [
+      {
+        "title": "Greedy choices and global outcomes",
+        "groups": [
+          "AL-08",
+          "PS-05"
+        ],
+        "depth": "Apply a simple greedy rule and explain the limits of a local choice.",
+        "introduce": "Use two workers and a few tasks with unequal lengths. State the overall objective and choose a rule based on information available at each step.",
+        "practice": "Assign the same tasks in two different arrival orders. Compare completion times and identify the first decision that matters.",
+        "evidence": "A trace distinguishes the immediate benefit of a choice from the quality of the complete assignment.",
+        "dependencies": [
+          "PS-02"
+        ],
+        "reading": "P07B:optimization-goal",
+        "projects": [
+          "P09"
+        ]
+      },
+      {
+        "title": "Bounds and workload distribution",
+        "groups": [
+          "AL-09",
+          "DM-05",
+          "PS-05"
+        ],
+        "depth": "Reason about bounds, feasibility and the quality of a workload split.",
+        "introduce": "Give two routes different capacities and travel times. Identify an unavoidable delay and a known feasible finish time for a small workload.",
+        "practice": "Change the workload and compare an even split with a second legal allocation. Check whether either result meets a justified lower bound.",
+        "evidence": "A schedule and bounds explain what can be claimed about optimality and what remains uncertain.",
+        "dependencies": [
+          "PS-02",
+          "DM-07"
+        ],
+        "reading": "P09:flow-basics",
+        "projects": [
+          "P09"
+        ]
+      },
+      {
+        "title": "Invariants and termination",
+        "groups": [
+          "PS-06",
+          "DM-04",
+          "DM-05"
+        ],
+        "depth": "Use a condition that holds across steps to explain correctness. Give a reason the process ends.",
+        "introduce": "An invariant must survive every valid transition. Compare a rule about how many tasks are accounted for with a condition that only needs to hold when all work is finished.",
+        "practice": "Trace a transition that moves one task from waiting to active and another from active to finished. Identify a faulty transition that loses a task.",
+        "evidence": "A short argument covers the initial state, preservation and termination, with a concrete step that violates the proposed rule.",
+        "dependencies": [
+          "PS-02"
+        ],
+        "reading": null,
+        "projects": [
+          "P09"
+        ]
+      },
+      {
+        "title": "Counterexamples and claims",
+        "groups": [
+          "AL-08",
+          "PS-06",
+          "DM-04",
+          "DM-05"
+        ],
+        "depth": "Test a general claim with a counterexample and explain what it disproves.",
+        "introduce": "Write a claim that a particular greedy choice always achieves the earliest finish. Underline the assumptions and the word that makes the claim universal.",
+        "practice": "Look for one small valid input where a competing legal schedule finishes earlier. Recheck both schedules under identical constraints and keep the example as a regression case.",
+        "evidence": "A comparison challenges the claim or clearly states why the tested examples are inconclusive. A formal proof is outside the minimum.",
+        "dependencies": [
+          "PS-02",
+          "PS-05"
+        ],
+        "reading": "P09:route-tests",
+        "projects": [
+          "P09"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "CP11",
+    "title": "Relational models and SQL",
+    "prior": "Review records, IDs, sets and one-to-many relationships. Start with a small independent dataset such as members, workshops and enrollments, even if Forum has not started.",
+    "rehearsal": "Draw the relationships and write sample rows first. Use disposable SQLite data to try each operation, then compare joined and grouped output against hand counts for the same fixture.",
+    "remediation": "When a count is wrong, inspect the joined rows before grouping and check key uniqueness. When a fact repeats, ask which key identifies it and revisit the relevant dependency.",
+    "topics": [
+      {
+        "title": "Tables, relationships and an ERD",
+        "groups": [
+          "DB-01",
+          "DB-02"
+        ],
+        "depth": "Model entities, attributes, relationships and cardinality in an entity relationship diagram.",
+        "introduce": "Describe the facts recorded about members and workshops. Separate entity attributes from facts about an enrollment.",
+        "practice": "Draw the relationships and label how many records can occur on each side. Test the diagram against a member with no enrollments and a workshop with several members.",
+        "evidence": "An ERD and sample rows show how each relationship and optional case is represented.",
+        "dependencies": [
+          "PS-02",
+          "DM-02"
+        ],
+        "reading": "P10:entity-keys",
+        "projects": [
+          "P10"
+        ]
+      },
+      {
+        "title": "Keys, junctions and integrity",
+        "groups": [
+          "DB-03",
+          "DB-06"
+        ],
+        "depth": "Select keys, represent a many-to-many relationship and explain the relevant integrity rules.",
+        "introduce": "Identify candidate keys in a small table. Choose a primary key and mark the references between a junction row and its parent rows.",
+        "practice": "Try duplicate enrollments and a reference to an absent workshop. Explain what a composite key and foreign keys can enforce.",
+        "evidence": "An annotated junction table and two invalid examples connect keys to the rules they protect.",
+        "dependencies": [
+          "DM-01",
+          "DM-02"
+        ],
+        "reading": "P10:schema-rules",
+        "projects": [
+          "P10"
+        ]
+      },
+      {
+        "title": "Create, read, update and delete",
+        "groups": [
+          "DB-04"
+        ],
+        "depth": "Apply CRUD operations and select rows using filters and ordering.",
+        "introduce": "Write down a small SQLite table and predict its contents after one insert, update and deletion. Separate a schema definition from a change to a row.",
+        "practice": "Run those operations on disposable data. Select matching records, order tied values consistently and try a filter with no matches.",
+        "evidence": "Before-and-after rows and a hand-checked query result identify exactly which records changed.",
+        "dependencies": [
+          "PG-01"
+        ],
+        "reading": "P10:data-changes",
+        "projects": [
+          "P10"
+        ]
+      },
+      {
+        "title": "Joins, grouping and aggregation",
+        "groups": [
+          "DB-04",
+          "DB-05"
+        ],
+        "depth": "Apply joins and grouped aggregates. Explain how filtering changes the result.",
+        "introduce": "Combine two tiny tables by their matching keys. List each joined row before counting anything.",
+        "practice": "Count enrollments by workshop. Compare the result when empty workshops are kept or dropped. Contrast filtering individual rows with filtering the resulting groups.",
+        "evidence": "An expected result table explains each count, including the zero-match case and the effect of repeated associations.",
+        "dependencies": [
+          "DM-01",
+          "DM-02"
+        ],
+        "reading": "P10:query-relations",
+        "projects": [
+          "P10"
+        ]
+      },
+      {
+        "title": "Normal forms and dependencies",
+        "groups": [
+          "DB-07",
+          "DB-03"
+        ],
+        "depth": "Apply first normal form. Explain second and third normal forms.",
+        "introduce": "Start with an enrollment sheet that stores several workshop names in one field. Mark the facts that repeat and what determines each fact.",
+        "practice": "Reshape the data into first normal form. Identify one dependency on part of a composite key and one dependency through another non-key attribute.",
+        "evidence": "A revised table and a dependency sketch show the 1NF change and explain the 2NF and 3NF concerns.",
+        "dependencies": [
+          "DM-02"
+        ],
+        "reading": "P10:normal-forms",
+        "projects": [
+          "P10"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "CP12",
+    "title": "Integrity, sessions and failure analysis",
+    "prior": "Review CP11 keys and queries, server-side form handling, HTTP errors and basic tests. Work with synthetic records and user labels. Leave real credentials, cookies and session values out of traces.",
+    "rehearsal": "Trace one synthetic reservation request from input to persisted state. Change one assumption at a time, such as a failed second write or an expired session. Compare the expected response with the data that should remain.",
+    "remediation": "Identify the first broken boundary and isolate it in a small test or trace. Check the denial or failure case, then rerun a legitimate case. Revisit separate Forum evidence for real rollback, index plans and integrated security.",
+    "topics": [
+      {
+        "title": "Constraints and validation",
+        "groups": [
+          "DB-06",
+          "BE-06",
+          "WS-02"
+        ],
+        "depth": "Explain the difference between server-side business rules and database integrity constraints.",
+        "introduce": "Assign a required field, a uniqueness rule, a parent reference and an ownership decision to the layers that can check them.",
+        "practice": "Compare an incomplete request, a duplicate row and a well-formed request that violates a business rule. Identify the rejection point and expected final state.",
+        "evidence": "A decision table explains why each case is rejected and which rules need checks at more than one boundary.",
+        "dependencies": [
+          "DB-03",
+          "NW-04"
+        ],
+        "reading": "P10:input-rules",
+        "projects": [
+          "P10"
+        ]
+      },
+      {
+        "title": "Transactions, ACID and rollback",
+        "groups": [
+          "DB-08",
+          "DB-06"
+        ],
+        "depth": "Explain ACID and reason through commit, failure and rollback.",
+        "introduce": "Sketch an operation that must record a reservation and update the remaining capacity together. State the relationship the two changes must preserve.",
+        "practice": "Trace success and then a failure between the writes. Predict what remains visible after rollback and discuss a competing request.",
+        "evidence": "A before-and-after trace relates atomicity, consistency, isolation and durability to the operation. Forum still requires a real transaction and rollback demonstration.",
+        "dependencies": [
+          "DB-03",
+          "DB-04"
+        ],
+        "reading": "P10:acid-concurrency",
+        "projects": [
+          "P10"
+        ]
+      },
+      {
+        "title": "Index concepts",
+        "groups": [
+          "DB-09"
+        ],
+        "depth": "Explain the purpose and trade-offs of an index.",
+        "introduce": "Compare looking for one member in an unordered list with consulting an index on a suitable search field.",
+        "practice": "Consider a frequent lookup and a frequent update on the same field. Predict how an index could change the work and what storage it consumes.",
+        "evidence": "A reasoned comparison identifies potential benefits and maintenance costs. The query-plan experiment remains separate Forum evidence.",
+        "dependencies": [
+          "DB-04",
+          "AL-01"
+        ],
+        "reading": "P10:sqlite-plan",
+        "projects": [
+          "P10"
+        ]
+      },
+      {
+        "title": "Request flow and security boundaries",
+        "groups": [
+          "BE-01",
+          "BE-06",
+          "WS-02",
+          "WS-04",
+          "WS-05",
+          "WS-06"
+        ],
+        "depth": "Trace request handling and explain validation, SQL injection prevention, XSS prevention and CSRF protection.",
+        "introduce": "Draw a form submission moving through a handler, a parameterized query and a rendered response. Mark each point where untrusted data changes context.",
+        "practice": "For a local form, trace ordinary punctuation in a value and a state change without valid CSRF evidence. Identify where binding, contextual escaping and request checks apply.",
+        "evidence": "An annotated flow explains the distinct purpose of each safeguard and the expected response when validation fails.",
+        "dependencies": [
+          "NW-04",
+          "DB-04"
+        ],
+        "reading": "P10:bind-values",
+        "projects": [
+          "P03",
+          "P10"
+        ]
+      },
+      {
+        "title": "Authentication and authorization",
+        "groups": [
+          "BE-07",
+          "WS-03",
+          "WS-08"
+        ],
+        "depth": "Distinguish identity verification, password hashing and authorization for each action.",
+        "introduce": "Sketch registration and sign-in with synthetic account labels. Explain why checking a password and permitting a particular action are separate decisions.",
+        "practice": "Compare a visitor, a record owner and a different signed-in user attempting the same update. State what the server should check before storing a change.",
+        "evidence": "An access table and a password-verification explanation identify an authorization gap without revealing any secrets.",
+        "dependencies": [
+          "NW-04"
+        ],
+        "reading": "P10:permissions",
+        "projects": [
+          "P10"
+        ]
+      },
+      {
+        "title": "Session and cookie lifecycle",
+        "groups": [
+          "BE-08",
+          "WS-07"
+        ],
+        "depth": "Reason about session creation, renewal, expiry, logout and token protection.",
+        "introduce": "Draw a timeline for a browser and server across sign-in and one private action. Represent session values with labels only.",
+        "practice": "Trace a renewed session, a request after expiry and a request after logout. Explain the roles of server validation, cookie scope and protection against fixation and leakage.",
+        "evidence": "A timeline marks which requests should be rejected and which server decision enforces each rejection.",
+        "dependencies": [
+          "NW-04"
+        ],
+        "reading": "P10:session-lifetime",
+        "projects": [
+          "P10"
+        ]
+      },
+      {
+        "title": "Failure scenarios and tests",
+        "groups": [
+          "TD-01",
+          "TD-05",
+          "BE-01"
+        ],
+        "depth": "Design a focused test and reason about the effects of a simulated failure.",
+        "introduce": "Choose one business rule and state a testable expectation about its result and any stored changes. Separate a rule check from an HTTP response check.",
+        "practice": "Compare a valid request, a denied request and a simulated data-store failure. Predict the response and persisted state in each case. Identify a check that would catch a partial update.",
+        "evidence": "A compact test plan links each failure to an expected outcome and a way to detect unintended changes.",
+        "dependencies": [
+          "PG-02",
+          "NW-04"
+        ],
+        "reading": "P06:test-server",
+        "projects": [
+          "P06",
+          "P10"
+        ]
+      }
+    ]
+  }
+]

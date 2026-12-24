@@ -1,0 +1,389 @@
+{
+  "projectId": "P06",
+  "revision": 1,
+  "status": "Draft",
+  "outcomes": [
+    "Fetch external data and tell a bad response from a failed connection.",
+    "Validate JSON and connect records by identity even when their order changes.",
+    "Let a visitor request related information through a server-rendered form.",
+    "Reproduce a slow or broken upstream service and explain how the app recovers."
+  ],
+  "prior": {
+    "question": "Can you trace a P03 form through its handler and template, adjust the P04 layout and reproduce a clean P05 run?",
+    "practice": "Use your existing app. Submit an invalid value, locate the response in DevTools and follow the error back to its handler. Check the run instructions in a clean environment."
+  },
+  "defense": {
+    "question": "Can you explain the whole request from browser to external data and back, then change a teammate’s mapping or failure behavior independently?",
+    "practice": "Have a teammate introduce a changed field in a local fixture. Predict the effect on the request, mapping and page. Change the unfamiliar boundary and demonstrate the regression test."
+  },
+  "days": [
+    "Read the supplied API contract. Draw one artist and its related location, date and relation records.",
+    "Inspect a successful HTTP exchange. Identify the status, headers, body and resource owner.",
+    "Model the fields that matter. Decode a fixture and compare it with the contract.",
+    "Encode a sample for a test. Try a missing field and a wrong JSON type.",
+    "Join related records by ID. Reorder the fixtures and compare a scan with an index.",
+    "Sketch a visitor action and follow the resulting server request through to a rendered view.",
+    "Exercise empty and missing results. Inspect the browser request and visible feedback.",
+    "Bound waiting and test non-success statuses, late responses and interrupted reads.",
+    "Review resource ownership. Discuss freshness, overlapping requests and optional caching.",
+    "Run unit and integration checks with repeatable local failure simulations.",
+    "Rehearse an independent change. Have another person follow the run instructions and explain any discrepancies."
+  ],
+  "topics": [
+    {
+      "id": "NW-05",
+      "title": "Client requests and failures",
+      "depth": "L3",
+      "summary": "Your Go server now acts as a client. A transport result and a usable API response are different decisions.",
+      "details": [
+        "Read the method, endpoint, expected status and content type from the contract. Check them before assuming that a response carries the expected data.",
+        "An HTTP error status can arrive without a Go transport error. Distinguish it from connection failure, timeout, a truncated body or an unexpected representation.",
+        "Bound the wait and identify who closes a returned body on success and failure. Trace what the browser sees when an upstream dependency fails."
+      ],
+      "evidence": "Compare a valid response, a non-success response and a delayed one. Explain resource closure, client behavior and visitor feedback for each.",
+      "question": "Can you distinguish a timeout, a non-success status and a body read error and account for the response body in each case?",
+      "practice": "Have a local service return a success, a temporary error and a response delayed beyond your test deadline. Record which cases supplied headers and which supplied a readable body.",
+      "resources": [
+        "client-do"
+      ],
+      "related": [
+        "PG-07",
+        "PG-08",
+        "NW-10",
+        "BE-03"
+      ]
+    },
+    {
+      "id": "BE-04",
+      "title": "JSON and data contracts",
+      "depth": "L3",
+      "summary": "Use a small representation to make assumptions about a remote record visible.",
+      "details": [
+        "Distinguish object fields, nested values and arrays. Map them to Go structures and explain how field names and types correspond.",
+        "Decode input and serialize a test value back to JSON. A successful decode can still leave a missing identifier or an invalid relationship.",
+        "Separate syntax and type failures from application checks. Decide what an empty list means using the contract."
+      ],
+      "evidence": "Show a round trip and explain which values the contract requires. Demonstrate a case that parses but should be rejected.",
+      "question": "Can you encode and decode a record and detect both a wrong type and a missing required value?",
+      "practice": "Make three small book records. Omit a required field in one and change its type in another. Predict and test which stage catches each issue.",
+      "resources": [
+        "json-codec"
+      ],
+      "related": [
+        "PG-05",
+        "PG-07"
+      ]
+    },
+    {
+      "id": "PG-09",
+      "title": "Readers, writers and resource lifetime",
+      "depth": "L2 interfaces · L3 library use",
+      "summary": "Follow the data through a stream and identify who owns each resource.",
+      "details": [
+        "A reader supplies bytes and a writer accepts bytes. Explain how an HTTP body, a test buffer and a response writer can participate in the same library operations.",
+        "Distinguish reading from closing. A read can return useful bytes and an error together. Check incomplete input and output errors as well as empty input.",
+        "Use existing library interfaces. Defining a new interface hierarchy is unnecessary."
+      ],
+      "evidence": "Use a memory buffer to exercise the same JSON operation as a response body. Show where a read or write error becomes visible.",
+      "question": "Can you identify each Reader and Writer, explain how they are used and show who handles errors and closure?",
+      "practice": "Compare a small JSON stream from memory with one that stops partway through a value. Track bytes, errors and ownership through the operation.",
+      "resources": [
+        "io-contract",
+        "json-codec"
+      ],
+      "related": [
+        "PG-05",
+        "PG-08"
+      ]
+    },
+    {
+      "id": "BE-05",
+      "title": "Identity and relationships",
+      "depth": "L3 mapping · compare costs",
+      "summary": "An artist can have many associated places and dates. Model the relationship before choosing an index.",
+      "details": [
+        "Identify entity keys and the links between records. Array position is reliable only if the contract guarantees that relationship.",
+        "Compare repeated scans with an ID index. Account for the cost of building the map, extra memory, lookup frequency and duplicate or missing keys.",
+        "Explain the difference between an empty relationship and a failed fetch. Check what happens when a location occurs on multiple dates."
+      ],
+      "evidence": "Use shuffled fixtures to show stable associations and defend a lookup choice with time and space reasoning.",
+      "question": "Can you preserve the correct links after reordering data and justify whether to build an ID index?",
+      "practice": "Associate three museums with visiting exhibits. Reorder the museums, add an unknown museum ID and compare the number of lookups with and without an index.",
+      "resources": [
+        "map-lookup"
+      ],
+      "related": [
+        "PS-02",
+        "PS-04",
+        "DM-02",
+        "DS-02",
+        "DS-09"
+      ]
+    },
+    {
+      "id": "SA-03",
+      "title": "Server actions and boundaries",
+      "depth": "L3",
+      "summary": "Connect a visitor’s choice to the related data while keeping request handling, interpretation and rendering understandable.",
+      "details": [
+        "Trace a plain HTML action from its form fields through the Go handler to a server-rendered response. Use HTML and CSS without JavaScript.",
+        "Separate external data access, domain relationships and HTTP decisions by responsibility. Explain which part changes if an API field changes.",
+        "Give visitors clear feedback for invalid input, no related records and unavailable data. Keep diagnostics separate from public feedback."
+      ],
+      "evidence": "Demonstrate a working user action and two different failure states. Point out the boundaries using your own project organization.",
+      "question": "Can you trace a form request and adapt an API mapping without unnecessarily changing the view?",
+      "practice": "On a separate page, select a library from a form and render its hours. Change the fixture to report no hours, then simulate a service failure. Make the two results distinguishable.",
+      "resources": [
+        "safe-templates"
+      ],
+      "related": [
+        "SA-04",
+        "BE-01",
+        "BE-03",
+        "FE-05",
+        "FE-06",
+        "WS-02"
+      ]
+    },
+    {
+      "id": "SA-05",
+      "title": "Freshness and shared state",
+      "depth": "L2",
+      "summary": "Understand when saved results or overlapping requests could help and which risks they introduce.",
+      "details": [
+        "A cached response may become stale. Consider what it describes, how long it remains valid and what a visitor sees after an update.",
+        "Concurrent fetches can overlap waiting, but also introduce partial failures and shared mutable state. Explain ownership and how one visitor’s choices remain separate from another’s."
+      ],
+      "evidence": "Draw the lifetime of a result used by two visitors and identify a stale-data or shared-state risk. Explain why you would adopt or omit each optimization.",
+      "question": "Can you explain a case where caching gives an outdated answer and a case where concurrency requires careful state ownership?",
+      "practice": "Trace two requests separated by a schedule change. Compare a fresh fetch and a reused result. Then overlap the requests and mark the values each must own.",
+      "resources": [
+        "http-freshness",
+        "map-concurrency"
+      ],
+      "related": [
+        "NW-05",
+        "SA-04"
+      ]
+    },
+    {
+      "id": "TD-05",
+      "title": "Simulated failures and reproducibility",
+      "depth": "L3",
+      "summary": "Make failures repeatable without depending on a live external service.",
+      "details": [
+        "Use focused unit tests for mappings and controlled integration tests for the client and handler. Include valid, malformed, non-success and slow responses.",
+        "Compare a browser Network trace with your server-side test observations. DevTools shows the browser’s exchange with your app. A separate trace is needed for the server’s outbound call.",
+        "Record prerequisites, configuration, how to run the app and how to repeat a failing case without sharing secrets."
+      ],
+      "evidence": "Show one failing case, the smallest fixture that reproduces it and a passing check after a fix. Have a peer repeat the run.",
+      "question": "Can you reproduce a client failure locally, test the resulting HTTP behavior and explain both sides of the trace?",
+      "practice": "Simulate a service that changes from valid JSON to a truncated reply. Predict the visitor-facing result and assert that the app does not present partial data as complete.",
+      "resources": [
+        "test-server",
+        "client-do"
+      ],
+      "related": [
+        "TD-01",
+        "TD-02",
+        "TD-03",
+        "NW-10",
+        "SD-06",
+        "PE-01"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "id": "client-do",
+      "title": "net/http",
+      "publisher": "Go",
+      "section": "Client.Timeout and Client.Do · status, errors and response body",
+      "url": "https://pkg.go.dev/net/http#Client.Do",
+      "priority": "Essential",
+      "why": "Understand which failures Go reports as errors and when a caller must close a body.",
+      "level": "L3",
+      "format": "Reference",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Label the status, error and resource owner in two contrasting test runs."
+    },
+    {
+      "id": "json-codec",
+      "title": "encoding/json",
+      "publisher": "Go",
+      "section": "Decoder.Decode and Encoder.Encode",
+      "url": "https://pkg.go.dev/encoding/json#Decoder.Decode",
+      "priority": "Essential",
+      "why": "Connect JSON conversion with the streams that supply or receive data.",
+      "level": "L3",
+      "format": "Reference",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Show a round trip and one invalid record that still requires a contract check."
+    },
+    {
+      "id": "io-contract",
+      "title": "io",
+      "publisher": "Go",
+      "section": "Reader.Read and Writer.Write",
+      "url": "https://pkg.go.dev/io#Reader",
+      "priority": "Essential",
+      "why": "Interpret the byte count and error together when reading or writing values.",
+      "level": "L2 contract · L3 use",
+      "format": "Reference",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Explain a partial operation and show how a library consumer handles it."
+    },
+    {
+      "id": "map-lookup",
+      "title": "Go maps in action",
+      "publisher": "Go Blog",
+      "section": "Working with maps",
+      "url": "https://go.dev/blog/maps#working-with-maps",
+      "priority": "Essential",
+      "why": "Look up a linked record while preserving the distinction between a missing key and a zero value.",
+      "level": "L3",
+      "format": "Article",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Show how two records connect and handle a missing ID."
+    },
+    {
+      "id": "safe-templates",
+      "title": "html/template",
+      "publisher": "Go",
+      "section": "Security Model",
+      "url": "https://pkg.go.dev/html/template#hdr-Security_Model",
+      "priority": "Essential",
+      "why": "Distinguish trusted page structure from text supplied by an external service.",
+      "level": "L3",
+      "format": "Reference",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Show that a fixture containing angle brackets stays text on the rendered page."
+    },
+    {
+      "id": "http-freshness",
+      "title": "RFC 9111 · HTTP Caching",
+      "publisher": "IETF",
+      "section": "§4.2 Freshness · opening definitions before §4.2.1",
+      "url": "https://www.rfc-editor.org/rfc/rfc9111.html#section-4.2",
+      "priority": "Essential",
+      "why": "Use the difference between age and freshness lifetime to reason about whether to reuse a response.",
+      "level": "L2",
+      "format": "Reference",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Explain a stale schedule example without implementing a cache."
+    },
+    {
+      "id": "test-server",
+      "title": "net/http/httptest",
+      "publisher": "Go",
+      "section": "NewServer and its example",
+      "url": "https://pkg.go.dev/net/http/httptest#NewServer",
+      "priority": "Essential",
+      "why": "Replace a live dependency with a controlled HTTP exchange in a test.",
+      "level": "L3",
+      "format": "Reference",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Reproduce a delayed or invalid response locally and show how the test releases the server."
+    },
+    {
+      "id": "map-concurrency",
+      "title": "Go maps in action",
+      "publisher": "Go Blog",
+      "section": "Concurrency",
+      "url": "https://go.dev/blog/maps#concurrency",
+      "priority": "Recommended",
+      "why": "Recognize a possible shared-map risk when considering concurrent work.",
+      "level": "L2",
+      "format": "Article",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Identify the readers and writers in an example and explain why a design needs coordination."
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "CP03",
+      "week": 6,
+      "title": "ID indexing and relations",
+      "topics": [
+        "BE-05"
+      ],
+      "summary": "Recall map lookup and the difference between entities and relationships. This is earlier common material reused in P06.",
+      "practice": "Match museum IDs to exhibit records and describe what a missing key means."
+    },
+    {
+      "id": "CP06",
+      "week": 12,
+      "title": "Client failures and resource lifetime",
+      "topics": [
+        "NW-05",
+        "PG-09",
+        "TD-05"
+      ],
+      "summary": "Connect timeouts, blocking I/O and resource lifetime to your HTTP client.",
+      "practice": "Compare a late reply with a usable response that carries an error status. Identify the resources each case acquired."
+    }
+  ],
+  "pitfalls": [
+    {
+      "title": "Treating every successful fetch as usable data",
+      "detail": "Check status, headers, body errors and the data contract before showing a result."
+    },
+    {
+      "title": "Joining records by position",
+      "detail": "Shuffle one fixture while keeping IDs fixed. If the display changes meaning, identify the unsupported ordering assumption."
+    },
+    {
+      "title": "Only testing against the live API",
+      "detail": "Create a small controlled response for each outcome. A live service cannot reliably repeat a timeout, malformed record or missing relationship."
+    }
+  ],
+  "ai": [
+    "Describe the contract using synthetic fixtures and expected relationships. Keep credentials, personal data and full traces out of prompts.",
+    "Check suggested field types, libraries and error handling against the subject and sample responses. Ask which assumption breaks when IDs arrive out of order.",
+    "Run timeout and missing-field tests yourself. Explain the resource lifetime and independently modify the failure behavior before defending the change."
+  ],
+  "recommended": [
+    "Try caching with a freshness rule or independent concurrent requests after you can explain the failure and state risks.",
+    "Use Docker to demonstrate a reproducible run if helpful. The P06 educational baseline does not require it.",
+    "Explore retry trade-offs for temporary client failures."
+  ],
+  "exclusions": [
+    "JavaScript, client frameworks and a mandatory custom REST service",
+    "A database, a prescribed architecture framework or fixed folder layout",
+    "Compulsory cache implementation or concurrent fetching"
+  ],
+  "lab": {
+    "title": "Museum opening hours",
+    "intro": "A local service returns museums and a separate list of opening hours. A visitor chooses one museum using an HTML form.",
+    "steps": [
+      "Prepare small fixtures in different orders. Include an empty schedule and a schedule with an unknown museum ID.",
+      "Predict the result for each visitor choice. Compare the normal response with one delayed reply and one malformed record.",
+      "Trace the visitor request and the outbound call separately. Have another person reproduce the failing case from your notes."
+    ],
+    "evidence": "Show correct associations, clear empty and failure states, bounded waiting, a repeatable test and an explanation of which component closes each resource."
+  }
+}

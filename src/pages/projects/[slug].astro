@@ -1,0 +1,11 @@
+---
+import ElectiveGuide from '../../components/ElectiveGuide.astro';
+import { catalog, type CatalogItem } from '../../lib/catalog';
+import CoreGuide from '../../components/CoreGuide.astro';
+export function getStaticPaths(){
+  return catalog.map(p=>({params:{slug:p.slug},props:{item:p}}));
+}
+interface Props { item: CatalogItem }
+const {item:p}=Astro.props;
+---
+{p.role==='Elective' ? <ElectiveGuide item={p}/> : <CoreGuide item={p}/>}

@@ -1,0 +1,3 @@
+b57eeb92865633948a6f3916ba9bff9aafa2b8729c65809c0c1777253b92a3e4  NextEra-Compass-M6A-RC1.zip
+f630795467ac1e47e9e52fc8afd6379166bb2ed2b439addbe4011541eced3e18  M5-accepted.zip
+8702a6069e0eb871e67acec567ebe3ceac9199ec02111c0e9f15b3c0ef7e55d9  manifest.json

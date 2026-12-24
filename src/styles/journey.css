@@ -1,0 +1,68 @@
+.path-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.3rem }
+.route-card { border:1px solid #dcdcea; border-radius:1rem; display:grid; align-content:start; gap:.7rem; padding:1.3rem 1.5rem }
+.route-card:hover { border-color:#aa9de0 }
+.route-card:has(:checked) { border-color:var(--purple); background:#f7f5ff; box-shadow:0 0 0 1px var(--purple) }
+.choose-line { display:flex; align-items:center; gap:.8rem }
+.choose-line b { font-size:1.26rem; letter-spacing:-.03em }
+.choose-line input { margin-left:auto; width:1.2rem; height:1.2rem }
+.route-card strong { font-size:1rem }
+.route-stats,.route-note,.route-note label { display:flex; align-items:center; flex-wrap:wrap; gap:.6rem; font-size:.89rem }
+.route-stats i { width:3px; height:3px; border-radius:50%; background:#918ba9 }
+.route-note { margin-block:1rem .4rem; justify-content:space-between }
+.route-note label { min-height:2rem; color:var(--ink); font-weight:550 }
+.path-choice .notice { margin-top:1rem }
+.jump { display:flex; gap:clamp(.85rem,2vw,2rem); flex-wrap:wrap; margin:1.6rem 0 2rem; padding-block:.7rem; border-block:var(--border) }
+.jump a,.road-block a,.check-advice { font-weight:590; text-decoration:none }
+.jump a { display:flex; align-items:center; font-size:.91rem; min-height:2.2rem }
+.jump a:hover,.road-block a:hover,.check-advice:hover { text-decoration:underline }
+.journey-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(20rem,34%); column-gap:clamp(1.65rem,3.6vw,3.8rem); align-items:start }
+.journey-grid h2,.check-area h2 { margin-bottom:.7rem }
+.road-block { padding-top:1.55rem }
+.road-block h3 { letter-spacing:-.02em; font-size:1.04rem; margin-bottom:.4rem }
+[data-path=A] [data-branch=A] h3::after,[data-path=B] [data-branch=B] h3::after { content:" · Selected"; color:var(--purple) }
+.road-block ol { padding:0 }
+.road-block li { position:relative; display:flex; gap:.85rem; align-items:center; list-style:none; padding:.95rem 0 }
+.road-block li+li::before { content:""; position:absolute; top:0; left:3.65rem; right:0; border-top:var(--border) }
+.road-block li:not(:last-child)::after { content:""; position:absolute; width:2px; background:#e6defc; height:100%; top:50%; left:1.365rem; z-index:-1 }
+.node { width:2.75rem; height:2.4rem; border-radius:.67rem; display:grid; place-items:center; flex-shrink:0; background:var(--soft); color:#5429b8; font-size:.78rem; font-weight:665 }
+.road-block a { color:var(--ink); display:flex; align-items:center; gap:.3rem; width:fit-content }
+.road-block a svg { color:var(--purple) }
+.road-block small { display:block; margin-top:.1rem }
+.road-block li > small { margin-left:auto; flex-shrink:0; color:#585770; font-weight:520; text-align:right }
+.road-block .milestone .node { color:#126c64; background:#def5ef }
+.road-block [data-step],.road-block .forum-link { font-size:.83rem; font-weight:600; color:#5233ae }
+#roadmap>p+p { margin-top:.65rem }
+#budget table { width:100%; border-collapse:collapse; margin:1rem 0; font-size:.84rem; line-height:1.35; font-variant-numeric:tabular-nums }
+#budget :is(th,td) { padding:.64rem 0; text-align:right; white-space:nowrap; border-bottom:var(--border) }
+#budget :is(th,td):first-child { white-space:normal; text-align:left }
+#budget :is(th,td)+:is(th,td) { padding-left:.5rem }
+#budget tbody th { font-weight:475 }
+#budget tfoot { color:var(--purple); font-weight:680 }
+[data-path=A] #budget [data-column=A],[data-path=B] #budget [data-column=B] { color:#4c2ca6; background:#f7f5ff; font-weight:625; padding-right:.4rem }
+#budget p:not(.fine) { font-size:.9rem }
+#budget summary { margin-top:1rem; padding-top:1rem; border-top:var(--border); font-size:.92rem }
+.check-area { max-width:46rem; margin:2.5rem 0 }
+.check-area section { border-top:var(--border); padding:2rem 0 }
+.check-area p { margin-bottom:.8rem }
+.tips { padding:1rem; background:var(--paper); border-radius:.7rem; margin-block:1rem; font-size:.9rem }
+.tips p:last-child { margin:0 }
+.check-advice { display:block; background:#f5f2ff; color:#5531b8; padding:.85rem 1rem; border-radius:.65rem }
+[data-check] { width:100%; padding-block:1.15rem; border-bottom:var(--border) }
+[data-check] legend { float:left; width:100%; margin-bottom:.7rem; color:var(--ink); font-weight:550 }
+[data-check] legend small { display:block; color:var(--purple); font-weight:590; margin-bottom:.2rem }
+[data-check] .answers { clear:both }
+.check-area .text-link { margin-top:.7rem }
+@media(max-width:58rem){.journey-grid{ grid-template-columns:100%; gap:1.65rem }}
+@media(max-width:42rem){
+  .path-pair { grid-template-columns:100%; gap:.75rem }
+  .route-card { padding:1rem 1.15rem; gap:.48rem }
+  .choose-line .tile { width:2.35rem; height:2.35rem }
+  .choose-line b { font-size:1.12rem }
+  .route-stats,.route-note label,.route-note { font-size:.84rem }
+  .jump { gap:0 1.25rem; margin:1.2rem 0 1.6rem }
+  .jump a { font-size:.86rem }
+  .road-block li { display:grid; grid-template-columns:2.75rem 1fr; gap:.1rem .8rem }
+  .road-block li>small { margin-left:0; text-align:left; grid-column:2 }
+  .road-block li:not(:last-child)::after { top:2rem }
+  .node { align-self:start; margin-top:.15rem }
+}

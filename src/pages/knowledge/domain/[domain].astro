@@ -1,0 +1,25 @@
+---
+import Frame from '../../../components/Frame.astro';
+import Icon from '../../../components/Icon.astro';
+import GroupRow from '../../../components/GroupRow.astro';
+import { domains } from '../../../lib/requirements';
+import { knowledge } from '../../../lib/knowledge';
+import '../../../styles/learning.css';
+export function getStaticPaths(){
+  return domains.map(domain=>({params:{domain:domain.id},props:{domain}}));
+}
+interface Props { domain: typeof domains[number] }
+const {domain:d}=Astro.props;
+---
+<Frame page="knowledge" title={d.name}>
+  <div class="learn">
+    <a class="back-link" href="/knowledge/">← All domains</a>
+    <div class="learn-head">
+      <div class="kicker">{d.id}<span>Group-level preview</span><span>Draft</span></div>
+      <h1>{d.name}</h1>
+      <p>{d.count} groups. Select a topic to see the minimum, related projects and practice. Individual competency records are unavailable.</p>
+      <a class="text-link" href={'/knowledge/?domain='+d.id}><Icon name="search" size={17}/>Search this domain</a>
+    </div>
+    <ul class="group-list">{knowledge.filter(g=>g.domain.id===d.id).map(group=><GroupRow group={group}/>)}</ul>
+  </div>
+</Frame>

@@ -1,0 +1,71 @@
+---
+import Icon from './Icon.astro';
+import Navigation from './Navigation.astro';
+import Dialogs from './Dialogs.astro';
+import '../styles/guide.css';
+import '../styles/frame.css';
+import '../styles/site.css';
+import { checkpoints } from '../lib/checkpoints';
+import { electives } from '../lib/electives';
+import { guidePrompts } from '../lib/guide';
+import { projects, paths } from '../lib/inventory';
+interface Props { page: 'home' | 'journey' | 'projects' | 'record' | 'guide' | 'knowledge' | 'checkpoints' | 'career'; title: string; project?: string }
+const { page, title, project } = Astro.props;
+const reading = page === 'guide';
+const learning = page==='knowledge' || page==='checkpoints';
+const prompts={...guidePrompts,...Object.fromEntries(electives.map(e=>[e.id,{prior:'Elective prerequisites',review:'Optional evidence'}]))};
+const search = page==='career'?'Search career':reading ? 'Search guide' : learning ? 'Search topics' : 'Search projects';
+const menuLabel = reading ? 'Open guide menu' : 'Open menu';
+import font from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Explore the NextEra Phase 1 learning journey, study priorities and project inventory." />
+    <meta name="robots" content="noindex" />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="icon" type="image/svg+xml" href="/compass.svg" />
+    <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />
+    <title>{title} · NextEra Compass</title>
+  </head>
+  <body data-page={page} data-project={project}>
+    <a class="skip" href="#main" tabindex="0">Skip to content</a>
+    <header class="bar">
+      <button class="icon-button mobile-only interactive" data-open="menu" aria-label={menuLabel}><Icon name="menu" size={23} /></button>
+      <a class="brand" href="/" aria-label="NextEra Compass home"><img src="/compass.svg" alt="" width="35" height="35"/><span>NextEra <strong>Compass</strong></span></a>
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="/">Phase 1</a><Icon name="right" size={15}/>
+        {(reading || page === 'record') && <><a href="/projects/">Projects</a><Icon name="right" size={15}/></>}
+        {page==='career' && Astro.url.pathname!=='/career/' && <><a href="/career/">Career</a><Icon name="right" size={15}/></>}
+        {learning && Astro.url.pathname!=='/'+page+'/' && <><a href={'/'+page+'/'}>{page==='knowledge'?'Knowledge':'Checkpoints'}</a><Icon name="right" size={15}/></>}
+        <span aria-current="page">{title}</span>
+      </nav>
+      <div class="bar-actions interactive">
+        <div class="search-control">
+          <button class="search-open" data-open="search" aria-label={search} aria-keyshortcuts="Control+k Meta+k">
+            <Icon name="search" size={18}/><span>{search}</span>
+          </button>
+          <kbd aria-hidden="true">Ctrl K</kbd>
+        </div>
+        <button class="icon-button help-button" data-open="help" aria-label="About this guide"><Icon name="help" size={21}/></button>
+      </div>
+    </header>
+    <aside class="sidebar"><Navigation page={page} /></aside>
+    <dialog id="menu" aria-label="Guide menu">
+      <div class="dialog-header"><b>NextEra Compass</b><button class="icon-button" data-open="help" aria-label="About this guide"><Icon name="help"/></button><button class="icon-button" data-close aria-label="Close menu"><Icon name="close"/></button></div>
+      <Navigation page={page} />
+    </dialog>
+    <main id="main" tabindex="-1">
+      <script type="application/json" id="phase-data" set:html={JSON.stringify({paths, guidePrompts:prompts, practiceCounts:checkpoints.map(cp=>cp.topics.length), projects:projects.map(({id,title,slug}) => ({id,title,url:'/projects/'+slug+'/'}))}).replaceAll('<','\\u003c')} />
+      <noscript><p class="notice">Browse <a href="/">Home</a>, <a href="/journey/">Journey</a> and <a href="/projects/">Projects</a>. Enable scripting for search, path selection and self-reports.</p></noscript>
+      <p class="warning" id="storage-warning" role="status" hidden></p>
+      <slot />
+    </main>
+    <Dialogs career={page==='career'} learning={learning} guideId={reading ? project : undefined} />
+    <script>
+      import '../scripts/app';
+    </script>
+  </body>
+</html>

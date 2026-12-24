@@ -1,0 +1,93 @@
+{
+  "started": "2026-12-23T22:52:45.722Z",
+  "chromium": "151.0.7922.34",
+  "system": [
+    "win32",
+    "10.0.26300",
+    "AMD Ryzen 5 7530U with Radeon Graphics         "
+  ],
+  "network": {
+    "offline": false,
+    "latency": 150,
+    "downloadThroughput": 200000,
+    "uploadThroughput": 93750
+  },
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "dpr": 2,
+  "cpuSlowdown": 4,
+  "records": [
+    {
+      "trial": 1,
+      "path": "/checkpoints/CP12/",
+      "encoding": "gzip",
+      "lcp": 2720,
+      "cls": 0.000906083501937144,
+      "element": "P",
+      "scripts": [
+        [
+          "/_astro/Frame.astro_astro_type_script_index_0_lang.nNt1zEO4.js",
+          11375
+        ],
+        [
+          "/_astro/dom.DvvHJg-H.js",
+          190
+        ]
+      ],
+      "htmlBytes": 24420,
+      "jsBytes": 11565
+    },
+    {
+      "trial": 2,
+      "path": "/checkpoints/CP12/",
+      "encoding": "gzip",
+      "lcp": 2272,
+      "cls": 0.000906083501937144,
+      "element": "P",
+      "scripts": [
+        [
+          "/_astro/Frame.astro_astro_type_script_index_0_lang.nNt1zEO4.js",
+          11375
+        ],
+        [
+          "/_astro/dom.DvvHJg-H.js",
+          190
+        ]
+      ],
+      "htmlBytes": 24420,
+      "jsBytes": 11565
+    },
+    {
+      "trial": 3,
+      "path": "/checkpoints/CP12/",
+      "encoding": "gzip",
+      "lcp": 2280,
+      "cls": 0,
+      "element": "P",
+      "scripts": [
+        [
+          "/_astro/Frame.astro_astro_type_script_index_0_lang.nNt1zEO4.js",
+          11375
+        ],
+        [
+          "/_astro/dom.DvvHJg-H.js",
+          190
+        ]
+      ],
+      "htmlBytes": 24420,
+      "jsBytes": 11565
+    }
+  ],
+  "medians": [
+    {
+      "path": "/checkpoints/CP12/",
+      "lcp": 2280,
+      "cls": 0.000906083501937144,
+      "jsBytes": 11565,
+      "withinBudget": true
+    }
+  ],
+  "ended": "2026-12-23T22:53:00.220Z"
+}

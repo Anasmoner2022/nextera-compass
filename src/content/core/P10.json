@@ -1,0 +1,799 @@
+{
+  "projectId": "P10",
+  "revision": 1,
+  "status": "Draft",
+  "outcomes": [
+    "Model the forum in an entity relationship diagram and a SQLite schema. Justify keys, relationships and integrity rules.",
+    "Use Go to query and update data safely. Demonstrate transaction rollback and compare query plans.",
+    "Protect registration, sessions and user actions. Render posts, comments, reactions and filters without JavaScript.",
+    "Show that concurrent requests respect the rules and that data survives a container restart.",
+    "Defend the entire application and independently change a part another teammate built."
+  ],
+  "prior": {
+    "question": "Can you use the Go, HTTP, server-rendered forms, testing and Docker skills from your chosen core path and safely coordinate work shared by simultaneous requests?",
+    "practice": "Trace an existing request through validation, rendering and a test. Reproduce a clean container run. Before work that depends on shared state, use the concurrency bridge for any gaps on either path. Practice a shared update and explain what a mutex or channel can protect."
+  },
+  "defense": {
+    "question": "Can you explain the complete app, including security and failure behavior, then change and test an unfamiliar feature without help?",
+    "practice": "Swap areas with a teammate. Trace a request through permissions, business rules, SQL, rendering and persistence. Independently change a filter or validation rule, then show the intended result and a rejected case."
+  },
+  "days": [
+    "Review the applicable subject. Map users, posts, categories, comments and reactions. Check shared-state gaps before dependent work.",
+    "Draw the ERD. Label cardinalities, candidate keys and junctions. Apply first normal form.",
+    "Initialize a local SQLite schema. Test constraints and explain how a later schema change could preserve data.",
+    "Practice CRUD against disposable rows. Predict how filtering, ordering and limits change the result.",
+    "Compare joins and grouped counts with a hand-calculated fixture. Explain a subquery.",
+    "Connect Go to SQLite. Check parameters, row scanning, error handling and resource closure.",
+    "Choose one real multi-step operation. Demonstrate commit and force a rollback in a test.",
+    "Record a baseline query plan and repeat it after an index change. Explain trade-offs.",
+    "Check registration and authentication with synthetic accounts. Verify password handling and safe errors.",
+    "Trace session creation, renewal, expiry and logout. Test the applicable active-session rule.",
+    "Separate HTTP, business and data responsibilities. Check visitor and signed-in permissions on the server.",
+    "Exercise posts and categories. Compare valid submissions with invalid or missing associations.",
+    "Trace a comment and reaction through storage and display. Check repeated actions against the subject.",
+    "Test category and personal filters with overlapping records and empty results.",
+    "Review server-rendered forms, redirect behavior and feedback with another person. Inspect the HTTP exchange.",
+    "Check server validation, parameter safety, output escaping and CSRF defenses with local fixtures.",
+    "Run from a clean Docker environment. Restart the container and check stored data.",
+    "Exercise simultaneous requests and database contention. Run the Go race detector and inspect final state.",
+    "Repeat unit, integration, HTTP, security and failure tests. Check rollback, error feedback and diagnostics.",
+    "Have a peer reproduce the documented run. Rehearse a full technical defense and independent change."
+  ],
+  "topics": [
+    {
+      "id": "DB-02",
+      "title": "Model the relationships",
+      "depth": "L3 ERD and 1NF · L2 2NF and 3NF",
+      "summary": "Before writing SQL, decide what each row represents and how many records can participate in each relationship.",
+      "details": [
+        "Draw the required entity relationship diagram (ERD). Label cardinality, optional relationships, candidate and primary keys, foreign keys, composite keys and any junction tables.",
+        "Explain how a relational database management system stores related rows in tables. Describe how embedded SQLite fits this Go application.",
+        "Apply first normal form (1NF) to repeating values. Explain how 2NF addresses facts that depend on only part of a composite key and how 3NF addresses dependencies through another non-key attribute."
+      ],
+      "evidence": "Present your ERD and a small set of example rows. Justify a many-to-many mapping and identify a dependency that could lead to inconsistent updates.",
+      "question": "Can you draw the relationships, justify your keys, apply 1NF and explain what 2NF and 3NF address?",
+      "practice": "Model books with multiple authors. Draw the relationship and compare a repeating list of names with individual facts. Identify which attributes belong to the book, author or association.",
+      "resources": [
+        "entity-keys",
+        "normal-forms"
+      ],
+      "related": [
+        "DB-01",
+        "DB-03",
+        "DB-07"
+      ]
+    },
+    {
+      "id": "DB-06",
+      "title": "Schema and integrity",
+      "depth": "L3 constraints · L2 migrations",
+      "summary": "The schema should reject impossible database states even when a request bypasses a form.",
+      "details": [
+        "Read and write schema definitions (DDL). Choose column types and explain SQLite type affinity. Connect required, unique, check and key constraints to specific rules.",
+        "Verify foreign key enforcement on the connections your app actually uses. Compare what the database enforces with what application validation must decide.",
+        "Explain initialization on a fresh run and how a migration changes an existing schema while preserving rows. Consider a failed change and recovery."
+      ],
+      "evidence": "Create the schema from scratch. Demonstrate a rejected duplicate or missing reference and verify that reopening the database preserves existing records.",
+      "question": "Can you show that SQLite enforces your relationships and explain what would happen to existing rows after a schema change?",
+      "practice": "Use a disposable database with an author and a book. Check a valid association and one with a missing author. Repeat after reopening and explain which constraints caught the failure.",
+      "resources": [
+        "schema-rules",
+        "sqlite-foreign"
+      ],
+      "related": [
+        "DB-01",
+        "DB-03",
+        "DB-04",
+        "DB-10",
+        "WS-02"
+      ]
+    },
+    {
+      "id": "DB-04",
+      "title": "Queries and filters",
+      "depth": "L3 SQL practice · L2 subqueries",
+      "summary": "Decide what one result row should mean before combining tables. A join can change the number of rows behind a count.",
+      "details": [
+        "Practice creating, reading, updating and deleting data (CRUD) using SQL on a disposable fixture. Use filtering, deterministic ordering, DISTINCT and LIMIT where appropriate.",
+        "Apply joins, aggregate functions, GROUP BY and HAVING. Distinguish a filter on input rows from a condition on groups. Explain what a subquery supplies to an outer query.",
+        "Test categories and the signed-in user’s filters for posts they created and posts they liked. Check ownership, empty results, repeated associations and counts for posts without reactions."
+      ],
+      "evidence": "Show SQL and expected results for two users with overlapping categories. Demonstrate CRUD separately if the application has no reason to expose every operation.",
+      "question": "Can you predict the rows from a join and grouped filter, check the counts and explain a nested query?",
+      "practice": "Give two workshops overlapping participants and leave a third empty. Predict attendance by workshop, filter the groups and investigate any duplicate counts.",
+      "resources": [
+        "query-relations",
+        "select-clauses",
+        "data-changes"
+      ],
+      "related": [
+        "DB-05",
+        "BE-06",
+        "TD-08"
+      ]
+    },
+    {
+      "id": "DB-11",
+      "title": "Go and database resources",
+      "depth": "L3",
+      "summary": "Follow one query from a request to its final row. A database handle can manage several underlying connections.",
+      "details": [
+        "Explain the database/sql connection pool. Compare an execution without result rows, a single-row lookup and iteration over many rows.",
+        "Bind input values as parameters to prevent SQL injection. Treat choices that alter query structure, such as sort columns, as separate allowlisted decisions.",
+        "Check execution, Scan and iteration errors, handle absent rows and close resources on early returns. Explain how request cancellation can affect ongoing work."
+      ],
+      "evidence": "Show a parameterized query and write. Exercise an empty result, a value containing punctuation and an interrupted or failed operation. Identify who releases each resource.",
+      "question": "Can you trace pool use, parameters, row scanning and closure through both a successful query and an early failure?",
+      "practice": "In a local test, store a library title containing an apostrophe. Query it, a missing title and a list. Check errors at each boundary and explain resource lifetimes.",
+      "resources": [
+        "go-query",
+        "bind-values",
+        "go-pool"
+      ],
+      "related": [
+        "PG-07",
+        "PG-08",
+        "BE-09",
+        "BE-10",
+        "WS-04"
+      ]
+    },
+    {
+      "id": "DB-08",
+      "title": "Transactions and rollback",
+      "depth": "L2 ACID · L3 transaction and rollback",
+      "summary": "Identify changes that must succeed together. A failure after the first write should leave the application in a valid state.",
+      "details": [
+        "Explain atomicity, consistency, isolation and durability (ACID) using one application operation. Define the invariant and the point at which success can be reported.",
+        "Use at least one real Go transaction. Explain which statements share it, what happens if a step fails and how a commit error reaches the caller.",
+        "Demonstrate rollback against SQLite. Consider competing writers and distinguish contention from invalid input or a broken relationship."
+      ],
+      "evidence": "Compare committed rows with the state after a forced failure between writes. Show the HTTP result and verify the invariant independently in the database.",
+      "question": "Can you demonstrate both a successful commit and rollback of a real application operation, then explain what a concurrent request could observe?",
+      "practice": "Use a local reservation and its associated entry. Force the second write to fail. Compare the before and after rows with the successful case.",
+      "resources": [
+        "go-transaction",
+        "acid-concurrency"
+      ],
+      "related": [
+        "BE-10",
+        "SA-05",
+        "SA-06",
+        "TD-02",
+        "TD-05"
+      ]
+    },
+    {
+      "id": "DB-09",
+      "title": "Index and query plan experiment",
+      "depth": "L2 trade-offs · L3 experiment",
+      "summary": "Measure how SQLite finds the rows behind a filter. A proposed index is a hypothesis to test.",
+      "details": [
+        "Choose a representative query and fixed sample data. Predict a useful access pattern and capture EXPLAIN QUERY PLAN before and after an index change.",
+        "Compare scans, searches and index use. Check that the returned data is unchanged. Account for storage and write costs, including cases where SQLite keeps the same plan."
+      ],
+      "evidence": "Present both plans, the data size and a reason to keep or remove the index. A changed plan alone does not establish a speed improvement.",
+      "question": "Can you reproduce an index experiment, read the plan and justify the trade-off even if the plan stays the same?",
+      "practice": "On a disposable event list, compare a rare-category lookup with a broad one. Keep rows fixed while changing the index. Label the operation SQLite chose for each.",
+      "resources": [
+        "sqlite-plan",
+        "plan-detail"
+      ],
+      "related": [
+        "DB-04",
+        "PS-04"
+      ]
+    },
+    {
+      "id": "BE-07",
+      "title": "Identity and permissions",
+      "depth": "L3",
+      "summary": "Authentication establishes who is making a request. Authorization decides which actions and records that identity may access.",
+      "details": [
+        "Trace registration, duplicate handling and sign-in. Use an appropriate password hashing library and explain salts and work factors. Reversible encryption cannot replace password hashing here.",
+        "Define permitted actions for a visitor and different signed-in users. Check permissions on the server for each action and user-specific result, even when the UI hides a control.",
+        "Use synthetic accounts for tests. Keep passwords and session secrets out of diagnostics. Explain why TLS protects credentials in transit."
+      ],
+      "evidence": "Demonstrate registration and sign-in with safe password storage. Verify allowed and denied actions for a visitor and two accounts, including each account’s personal filter.",
+      "question": "Can you distinguish password verification from access control and show the server refusing an out-of-scope action without changing data?",
+      "practice": "Draft a permission table for a shared reading list with private favorites. Exercise a permitted action, a signed-out request and a request outside the signed-in user’s scope.",
+      "resources": [
+        "permissions",
+        "password-storage"
+      ],
+      "related": [
+        "WS-01",
+        "WS-03",
+        "WS-08",
+        "TD-03"
+      ]
+    },
+    {
+      "id": "BE-08",
+      "title": "Server-side sessions",
+      "depth": "L3",
+      "summary": "A cookie can carry a session reference. The server must decide whether the session still grants access.",
+      "details": [
+        "Trace session creation, retrieval, renewal, expiration and logout. Explain how unpredictable tokens, renewal after authentication and appropriate cookie scope and flags reduce exposure and fixation.",
+        "Check expiry and invalidation on the server. Explain Secure, HttpOnly and SameSite, the role of TLS and why tokens must stay out of URLs and logs.",
+        "The public subject specifies one active session per user. Apply the rule in the applicable subject and test a second sign-in. Confirm the campus version before relying on a particular policy."
+      ],
+      "evidence": "Using disposable accounts and separate browser contexts, demonstrate the session policy, expiry and logout. Show the denied request after invalidation without revealing token values.",
+      "question": "Can you follow a session across requests and demonstrate that an invalidated or expired session loses access?",
+      "practice": "Sketch a timeline for two sign-ins by the same test user. Mark each point where the server should allow or reject a private action. Compare this with observed behavior.",
+      "resources": [
+        "session-lifetime"
+      ],
+      "related": [
+        "WS-07",
+        "WS-01",
+        "WS-08",
+        "SA-05",
+        "TD-03"
+      ]
+    },
+    {
+      "id": "BE-06",
+      "title": "Business rules and server validation",
+      "depth": "L3 rules · middleware concepts",
+      "summary": "A request can contain valid fields and still describe a forbidden state change. Make each decision visible at the right boundary.",
+      "details": [
+        "Trace posts, categories, comments, reactions and filters against the subject. Check syntax, meaningful values, existing targets and permitted state transitions on the server.",
+        "Separate HTTP handling, business decisions and data access. Explain where shared middleware checks could fit while keeping action-specific checks explicit.",
+        "Distinguish invalid input, denied access, missing records and unexpected storage errors. Map them to safe responses and useful diagnostics without logging secrets."
+      ],
+      "evidence": "Trace a valid and rejected operation from form to database. Demonstrate unit tests for the rule and an HTTP test that checks both response and stored state.",
+      "question": "Can you explain which part validates a reaction, which part decides whether it is allowed and how a failure is shown safely?",
+      "practice": "Take a comment on an existing post, then remove the target in a local fixture. Compare that request with a blank comment and an unavailable database. Explain the distinct responses.",
+      "resources": [
+        "input-rules",
+        "permissions"
+      ],
+      "related": [
+        "WS-02",
+        "SA-03",
+        "SA-04",
+        "SA-06",
+        "SA-07",
+        "BE-03",
+        "TD-01",
+        "TD-03"
+      ]
+    },
+    {
+      "id": "FE-06",
+      "title": "Safe server-rendered forms",
+      "depth": "L3",
+      "summary": "Help visitors see whether a submission worked while protecting both the rendered content and the action behind each form.",
+      "details": [
+        "Use server-rendered HTML and CSS without JavaScript. Compose templates, iterate through posts and show conditional navigation, useful empty states and specific feedback.",
+        "Trace Post/Redirect/Get (PRG) for a successful action in browser DevTools. Compare a failed validation, refresh and back navigation. Ask another person to use the flow.",
+        "Prevent cross-site scripting (XSS) through context-aware escaping. Apply a suitable server-validated cross-site request forgery (CSRF) defense to state-changing forms. Keep permission checks independent."
+      ],
+      "evidence": "Show the HTTP sequence, safe display of text containing markup characters and rejection of a request missing required CSRF protection. Record an outside user’s experience.",
+      "question": "Can you demonstrate a redirect after a successful form, useful feedback after failure and the distinct protections against XSS and CSRF?",
+      "practice": "Build a small local note form. Include ordinary angle brackets in the text, repeat a refresh and compare an accepted submission with one missing the expected protection.",
+      "resources": [
+        "form-redirect",
+        "output-context",
+        "form-origin"
+      ],
+      "related": [
+        "FE-05",
+        "FE-07",
+        "WS-05",
+        "WS-06",
+        "NW-10",
+        "TD-03"
+      ]
+    },
+    {
+      "id": "TD-07",
+      "title": "Concurrent requests and failures",
+      "depth": "L3 shared state and tests · L1–L2 cancellation",
+      "summary": "Two requests can interfere through Go memory or through the order of database operations. Test each risk separately.",
+      "details": [
+        "Complete any shared-state practice before concurrency-dependent features. Identify mutable state, keep request-specific values isolated and explain what mutexes and channels can coordinate.",
+        "Exercise overlapping reads and writes with a disposable database. Check contention, logical conflicts and final invariants. Explain how cancellation or failure reaches the response boundary.",
+        "Run the Go race detector during representative concurrent tests. A clean run covers only executed paths. Compare its findings with unit, integration, HTTP and security checks."
+      ],
+      "evidence": "Show concurrent requests from distinct test users, a race-detector run and a separate check for lost updates or invalid final state. Explain any untested cases.",
+      "question": "Can you demonstrate request isolation and detect a logical error that a memory race check might miss?",
+      "practice": "Submit two overlapping reservations for a single remaining place in a local exercise. Predict the allowed outcomes, repeat the test and check stored state alongside each response.",
+      "resources": [
+        "go-races",
+        "acid-concurrency"
+      ],
+      "related": [
+        "BE-09",
+        "OS-06",
+        "OS-08",
+        "SA-05",
+        "TD-01",
+        "TD-02",
+        "TD-03",
+        "TD-05",
+        "TD-08"
+      ]
+    },
+    {
+      "id": "SD-05",
+      "title": "Reproducible delivery and persistence",
+      "depth": "L3",
+      "summary": "A clean start should be repeatable. Restarting the container must preserve the database records a user created.",
+      "details": [
+        "Document the Docker build and run environment, required configuration, paths, permissions, network settings and schema initialization. Have a peer repeat the steps in a clean environment.",
+        "Locate the SQLite file and persistent storage. Restart the container and inspect a known record. Test recreation with the same storage to distinguish a persistent mount from a surviving writable layer.",
+        "Distinguish database persistence from keeping sessions active across restarts. Session persistence is recommended unless the applicable subject requires it."
+      ],
+      "evidence": "Show a fresh documented run and the same stored record after a container restart. Explain the expected behavior when a replacement container reuses storage.",
+      "question": "Can a peer start your forum from the instructions and confirm that a test post survives a container restart?",
+      "practice": "Use a disposable database with one distinctive entry. Compare restarting the same container with recreating a test container that reuses its storage. Record which path contains the data.",
+      "resources": [
+        "docker-data"
+      ],
+      "related": [
+        "SD-02",
+        "SD-03",
+        "SD-04",
+        "SD-06",
+        "DB-10",
+        "PE-01"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "id": "entity-keys",
+      "title": "CS50 SQL · Lecture 1 · Relating",
+      "publisher": "Harvard University",
+      "section": "Entity Relationship Diagrams and Keys",
+      "url": "https://cs50.harvard.edu/sql/notes/1/#entity-relationship-diagrams",
+      "priority": "Essential",
+      "why": "Turn a relationship description into a diagram with explicit cardinalities and keys.",
+      "level": "L3",
+      "format": "Lecture notes",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Annotate a many-to-many example and explain how its rows refer to each other."
+    },
+    {
+      "id": "normal-forms",
+      "title": "Description of the database normalization basics",
+      "publisher": "Microsoft Learn",
+      "section": "First normal form through Third normal form",
+      "url": "https://learn.microsoft.com/en-us/previous-versions/troubleshoot/microsoft-365/microsoft-365-apps/access/database-normalization-description#first-normal-form",
+      "priority": "Essential",
+      "why": "Connect repeated values and dependencies to mistakes during updates.",
+      "level": "L3 1NF · L2 2NF and 3NF",
+      "format": "Article",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Apply 1NF to a small table. Identify one partial and one transitive dependency."
+    },
+    {
+      "id": "schema-rules",
+      "title": "CS50 SQL · Lecture 2 · Designing",
+      "publisher": "Harvard University",
+      "section": "CREATE TABLE, Table Constraints, Column Constraints and Altering Tables",
+      "url": "https://cs50.harvard.edu/sql/notes/2/#create-table",
+      "priority": "Essential",
+      "why": "Express integrity rules in a schema and reason about a later change.",
+      "level": "L3 DDL · L2 changes",
+      "format": "Lecture notes",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Explain why a row is rejected and how a schema change affects existing data."
+    },
+    {
+      "id": "sqlite-foreign",
+      "title": "SQLite Foreign Key Support",
+      "publisher": "SQLite",
+      "section": "§2 Enabling Foreign Key Support",
+      "url": "https://www.sqlite.org/foreignkeys.html#fk_enable",
+      "priority": "Essential",
+      "why": "Understand why declaring a foreign key alone may leave a connection without enforcement.",
+      "level": "L3",
+      "format": "Reference",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Confirm enforcement in the Go application and repeat after reconnecting."
+    },
+    {
+      "id": "query-relations",
+      "title": "CS50 SQL · Lecture 1 · Relating",
+      "publisher": "Harvard University",
+      "section": "Subqueries, JOIN and Groups",
+      "url": "https://cs50.harvard.edu/sql/notes/1/#subqueries",
+      "priority": "Essential",
+      "why": "Understand how matching rows affects aggregate results.",
+      "level": "L3 joins and groups · L2 subqueries",
+      "format": "Lecture notes",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Predict a grouped count and explain a subquery’s role."
+    },
+    {
+      "id": "select-clauses",
+      "title": "SELECT",
+      "publisher": "SQLite",
+      "section": "§§2.1, 2.3, 2.4 and 2.6 · FROM, WHERE, groups, DISTINCT, then §§4–5 · ordering and limits",
+      "url": "https://www.sqlite.org/lang_select.html#simple_select_processing",
+      "priority": "Essential",
+      "why": "Separate conditions on rows and groups from ordering and duplicate removal.",
+      "level": "L3",
+      "format": "Reference",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Show how one filter affects an aggregate and how an ordered limit changes the returned rows."
+    },
+    {
+      "id": "data-changes",
+      "title": "CS50 SQL · Lecture 3 · Writing",
+      "publisher": "Harvard University",
+      "section": "Inserting Data, Deleting Data and Updating Data",
+      "url": "https://cs50.harvard.edu/sql/notes/3/#inserting-data",
+      "priority": "Essential",
+      "why": "Practice writes and verify their effects independently of the web forms.",
+      "level": "L3",
+      "format": "Lecture notes",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Show before and after rows for each change in a disposable database."
+    },
+    {
+      "id": "go-query",
+      "title": "Querying for data",
+      "publisher": "Go",
+      "section": "Querying for multiple rows and Handling errors",
+      "url": "https://go.dev/doc/database/querying#multiple_rows",
+      "priority": "Essential",
+      "why": "Distinguish query execution, scanning, iteration errors and cleanup.",
+      "level": "L3",
+      "format": "Reference",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Trace row handling in a successful lookup and an early return."
+    },
+    {
+      "id": "bind-values",
+      "title": "Avoiding SQL injection risk",
+      "publisher": "Go",
+      "section": "Contrasting query examples and parameter placeholders",
+      "url": "https://go.dev/doc/database/sql-injection",
+      "priority": "Essential",
+      "why": "Keep values supplied by a user separate from SQL structure.",
+      "level": "L3",
+      "format": "Reference",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Explain how a title containing an apostrophe remains a single data value."
+    },
+    {
+      "id": "go-pool",
+      "title": "Managing connections",
+      "publisher": "Go",
+      "section": "Opening overview and Setting connection pool properties",
+      "url": "https://go.dev/doc/database/manage-connections",
+      "priority": "Essential",
+      "why": "Understand how a shared handle allocates and reuses connections.",
+      "level": "Explain resource lifetime and blocking",
+      "format": "Reference",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Explain how unfinished row processing can affect another request."
+    },
+    {
+      "id": "go-transaction",
+      "title": "Executing transactions",
+      "publisher": "Go",
+      "section": "Best practices and Example",
+      "url": "https://go.dev/doc/database/execute-transactions#best_practices",
+      "priority": "Essential",
+      "why": "Identify operations in one transaction and handle both early failure and a failed commit.",
+      "level": "L3",
+      "format": "Reference",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Demonstrate a rollback and inspect the stored rows after a forced error."
+    },
+    {
+      "id": "acid-concurrency",
+      "title": "CS50 SQL · Lecture 5 · Optimizing",
+      "publisher": "Harvard University",
+      "section": "Transactions and Race Conditions",
+      "url": "https://cs50.harvard.edu/sql/notes/5/#transactions",
+      "priority": "Essential",
+      "why": "Relate transaction guarantees to competing operations and partial failure.",
+      "level": "L2 ACID · L3 test",
+      "format": "Lecture notes",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Describe one invariant and check it after overlapping writes."
+    },
+    {
+      "id": "sqlite-plan",
+      "title": "EXPLAIN QUERY PLAN",
+      "publisher": "SQLite",
+      "section": "§1.1 Table and Index Scans",
+      "url": "https://sqlite.org/eqp.html#table_and_index_scans",
+      "priority": "Essential",
+      "why": "Distinguish a full scan from a search on a subset of rows.",
+      "level": "L2 index concepts · L3 experiment",
+      "format": "Reference",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Compare two plans for the same query and explain the cost of maintaining an index."
+    },
+    {
+      "id": "permissions",
+      "title": "Authorization Cheat Sheet",
+      "publisher": "OWASP",
+      "section": "Deny by Default and Validate the Permissions on Every Request",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html#deny-by-default",
+      "priority": "Essential",
+      "why": "Check action and record scope on the server for every request.",
+      "level": "L3",
+      "format": "Reference",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Demonstrate an allowed action and a denied one with unchanged data."
+    },
+    {
+      "id": "password-storage",
+      "title": "Password Storage Cheat Sheet",
+      "publisher": "OWASP",
+      "section": "Hashing vs Encryption, Salting and Password Hashing Algorithms",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html#hashing-vs-encryption",
+      "priority": "Essential",
+      "why": "Evaluate a password hashing library against current guidance and applicable package rules.",
+      "level": "L3",
+      "format": "Reference",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Explain how registration and verification work without showing credentials or stored hashes."
+    },
+    {
+      "id": "session-lifetime",
+      "title": "Session Management Cheat Sheet",
+      "publisher": "OWASP",
+      "section": "Session ID Life Cycle, Session Expiration and Cookies",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html#session-id-life-cycle",
+      "priority": "Essential",
+      "why": "Trace token renewal, cookie safeguards and server-side invalidation.",
+      "level": "L3",
+      "format": "Reference",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Demonstrate expiry and logout with synthetic users. Describe what protects the session token."
+    },
+    {
+      "id": "input-rules",
+      "title": "Input Validation Cheat Sheet",
+      "publisher": "OWASP",
+      "section": "Input Validation Strategies and Parse Safely, Then Validate",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html#input-validation-strategies",
+      "priority": "Essential",
+      "why": "Distinguish syntax checks from decisions about what an action means.",
+      "level": "L3",
+      "format": "Reference",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Test well-formed but invalid data and show which server rule rejects it."
+    },
+    {
+      "id": "form-redirect",
+      "title": "303 See Other",
+      "publisher": "MDN Web Docs",
+      "section": "Examples · 303 response on form submission",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/303#303_response_on_form_submission",
+      "priority": "Essential",
+      "why": "Trace the method used after a successful form submission.",
+      "level": "L3",
+      "format": "Reference",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Use the browser Network panel to explain the redirect and the request made on refresh."
+    },
+    {
+      "id": "output-context",
+      "title": "Cross Site Scripting Prevention Cheat Sheet",
+      "publisher": "OWASP",
+      "section": "Output Encoding for HTML Contexts and HTML Attribute Contexts",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html#output-encoding-for-html-contexts",
+      "priority": "Essential",
+      "why": "Check that untrusted text remains data in its exact rendering context.",
+      "level": "L3",
+      "format": "Reference",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Render ordinary punctuation in text and an attribute and inspect the result."
+    },
+    {
+      "id": "form-origin",
+      "title": "Cross-Site Request Forgery Prevention Cheat Sheet",
+      "publisher": "OWASP",
+      "section": "Synchronizer Token Pattern",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html#synchronizer-token-pattern",
+      "priority": "Essential",
+      "why": "Study a stateful defense suitable for a server-rendered form and understand what it verifies.",
+      "level": "L3",
+      "format": "Reference",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Explain your selected CSRF defense and demonstrate acceptance and rejection on a local form."
+    },
+    {
+      "id": "go-races",
+      "title": "Data Race Detector",
+      "publisher": "Go",
+      "section": "How To Use and Usage",
+      "url": "https://go.dev/doc/articles/race_detector#How_To_Use",
+      "priority": "Essential",
+      "why": "Understand why runtime race detection depends on the workload being exercised.",
+      "level": "L3",
+      "format": "Reference",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Show a concurrent test run and a separate application-level invariant check."
+    },
+    {
+      "id": "docker-data",
+      "title": "Keep data with volumes and bind mounts",
+      "publisher": "Docker Learn",
+      "section": "Step 2 · Keep the data in a named volume",
+      "url": "https://docs.docker.com/learn/content/keep-data-with-volumes-and-bind-mounts/#step-2-keep-the-data-in-a-named-volume",
+      "priority": "Essential",
+      "why": "Connect a durable storage location with the lifetime of a replaceable container.",
+      "level": "L3",
+      "format": "Exercise",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Locate the database and verify an existing record after a restart."
+    },
+    {
+      "id": "plan-detail",
+      "title": "Query Planning",
+      "publisher": "SQLite",
+      "section": "§1.7 Covering Indexes",
+      "url": "https://sqlite.org/queryplanner.html#_covering_indexes",
+      "priority": "Recommended",
+      "why": "Explore how an index can sometimes supply all the values a query needs.",
+      "level": "Optional · explain trade-offs",
+      "format": "Reference",
+      "language": "English",
+      "minutes": null,
+      "reviewed": "2026-12-23",
+      "status": "Editorial review pending",
+      "evidence": "Identify a case where an additional indexed column could change the plan and explain the storage cost."
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "CP11",
+      "week": 22,
+      "title": "Relational design and SQL",
+      "topics": [
+        "DB-02",
+        "DB-06",
+        "DB-04"
+      ],
+      "summary": "Relate ERDs, keys, normalization, CRUD, joins and aggregates to small tables. Practice independently if the project schedule has not reached these concepts.",
+      "practice": "Model instructors and courses. Predict how a join treats a course with no instructor. Explain a grouped count and one update anomaly."
+    },
+    {
+      "id": "CP12",
+      "week": 24,
+      "title": "Integrity, sessions and security",
+      "topics": [
+        "DB-06",
+        "DB-08",
+        "DB-09",
+        "BE-06",
+        "BE-07",
+        "BE-08",
+        "FE-06"
+      ],
+      "summary": "Review constraints, transactions, indexes and the trust boundaries of a request. Integrated demonstrations still belong in your project or lab.",
+      "practice": "Trace a failed reservation from form to rollback. Identify permission and validation checks, the expected database state and a test of the response."
+    }
+  ],
+  "pitfalls": [
+    {
+      "title": "Mistaking the diagram for an enforced rule",
+      "detail": "Connect each relationship to the actual schema. Check enforcement from the same connection pool the application uses."
+    },
+    {
+      "title": "Counting joined rows as distinct posts",
+      "detail": "A post linked to several categories can appear more than once. Check counts with a small hand-labeled fixture."
+    },
+    {
+      "title": "Mixing transaction and pool operations",
+      "detail": "Trace which handle owns each statement. After a simulated failure, look for partial writes that escaped rollback."
+    },
+    {
+      "title": "Trusting hidden controls",
+      "detail": "A request must pass server-side permission and validation checks even when a browser normally hides the operation."
+    },
+    {
+      "title": "Checking only the race detector",
+      "detail": "Check final database invariants as well. Two individually safe operations can still combine into an invalid result."
+    },
+    {
+      "title": "Testing persistence only with a refresh",
+      "detail": "Refresh checks a running app. Restart the container and verify the same record through a fresh request."
+    }
+  ],
+  "ai": [
+    "Describe the schema and trust boundaries using synthetic data. Never include passwords, tokens, database files or identifiable forum content.",
+    "Review suggested keys, constraints, SQL and transactions against the subject, your ERD and SQLite behavior. Hand-check duplicate counts and force a rollback before accepting a change.",
+    "Check authentication, session and browser-security advice against current authoritative guidance and permitted packages. Reject unsupported security claims and test denial as well as success.",
+    "Critique generated tests for missing concurrency and permission cases. Modify an unfamiliar feature independently and defend both its stored data and its HTTP behavior."
+  ],
+  "recommended": [
+    "Keep sessions across restarts if appropriate. Follow any stronger persistence rule in the applicable subject.",
+    "Explore index internals after the required query plan experiment.",
+    "Study HTTPS delivery and rate limiting as extensions. Keep an unsafe demonstration off the public internet."
+  ],
+  "exclusions": [
+    "JavaScript, a single-page application or any frontend library or framework",
+    "A prescribed folder structure, mandatory microservices or advanced database internals as a baseline",
+    "Mandatory OAuth, moderation or image upload features",
+    "Cloud or production deployment and a separate new capstone"
+  ],
+  "lab": {
+    "title": "The last workshop place",
+    "intro": "A local practice site lists workshops. Signed-in members can request a place and see their own reservations. Two members want the last place.",
+    "steps": [
+      "Draw the ERD and choose one consistency rule. Use a disposable SQLite database and two synthetic accounts. Predict the expected rows for an allowed and a denied request.",
+      "Exercise the form and follow the redirect. Check a missing authorization, an expired session and a rejected state change. Keep all evidence free of credentials.",
+      "Force a failure between related writes and verify rollback. Submit competing requests, run the race detector and check the final count against the rule.",
+      "Compare plans for a member’s reservation list before and after an index change. Restart the local container and check the stored reservation."
+    ],
+    "evidence": "Present the ERD, a redacted request trace, a rollback comparison, the competing outcomes, both query plans and evidence of persistence. Explain which checks protect access and which preserve consistency."
+  }
+}

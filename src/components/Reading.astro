@@ -1,0 +1,15 @@
+---
+import Icon from './Icon.astro';
+import type { Reading } from '../lib/knowledge';
+import { displayDate } from '../lib/guide';
+interface Props { item:Reading; compact?:boolean }
+const {item:r,compact=false}=Astro.props;
+const branch=r.project?.endsWith('A')?'Path A':r.project?.endsWith('B')?'Path B':'';
+---
+<div class="reading">
+  <small>{r.kind}{r.project && " in "+r.project}{branch && " · "+branch} · {r.publisher}</small>
+  <a href={r.url} target="_blank" rel="noreferrer noopener"><span>{r.title} · {r.section}</span><Icon name="external" size={16}/></a>
+  {!compact && <><p>{r.why}</p><p class="fine">{r.project && r.project+" "}Reading focus · {r.level}</p></>}
+  <small>{r.checked?'Link checked '+displayDate(r.checked):'Access pending'} · Review and study time pending</small>
+  {r.assignment && <a class="source-note" href={r.assignment}>Reading context in {r.project}<Icon name="arrow" size={14}/></a>}
+</div>

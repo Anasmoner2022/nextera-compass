@@ -1,0 +1,414 @@
+{
+  "roles": [
+    {
+      "slug": "backend-internship",
+      "title": "Backend engineering internship",
+      "kind": "Primary",
+      "pitch": "Follow a request from a Go handler to a database change and back.",
+      "projects": [
+        "P03",
+        "P06",
+        "P10"
+      ],
+      "foundation": "Trace HTTP inputs, validate an API response and explain how a relational constraint protects Forum data.",
+      "gap": "Practise a documented JSON contract, a migration on a second database engine and a reviewed change with repeatable checks.",
+      "evidence": "Show one valid request and one rejected request. Explain the transaction boundary, the resulting rows and the test that would detect an unintended write.",
+      "portfolio": "Turn one Forum action into a short case study with a request example, a schema sketch and a failure test. Highlight your own change.",
+      "limit": "A server-rendered project alone gives no evidence of maintaining a public API or operating a production service.",
+      "extensions": [
+        "CE-02",
+        "CE-03",
+        "CE-01",
+        "CE-04",
+        "CE-06"
+      ]
+    },
+    {
+      "slug": "software-internship",
+      "title": "Software engineering internship",
+      "kind": "Primary",
+      "pitch": "Explain a design decision, test a change and respond to review.",
+      "projects": [
+        "P01",
+        "P02",
+        "P09",
+        "P10"
+      ],
+      "foundation": "Break a problem into operations, compare data structures, reason about algorithm cost and defend a change in team code.",
+      "gap": "Build experience turning an issue into a small reviewable patch. Explain trade-offs to another engineer and adapt the design after feedback.",
+      "evidence": "Compare two routing choices on the same inputs, include a counterexample and show the regression test that protects your revision.",
+      "portfolio": "Pair a short Lem-in design note with a reviewed diff. Identify your responsibility and one unfamiliar area you learned to modify.",
+      "limit": "Peer project work leaves experience with larger codebases, team processes and maintenance to demonstrate separately.",
+      "extensions": [
+        "CE-01",
+        "CE-06",
+        "CE-04"
+      ]
+    },
+    {
+      "slug": "junior-go",
+      "title": "Junior Go backend",
+      "kind": "Stretch",
+      "pitch": "Extend Go foundations into service reliability and operational ownership.",
+      "projects": [
+        "P06",
+        "P09",
+        "P10"
+      ],
+      "foundation": "Work with Go libraries, HTTP clients, concurrent state, SQL transactions and reproducible local delivery.",
+      "gap": "Develop service contracts, cancellation and failure handling, migration practice, observability and safe deployment habits. Check each employer’s experience requirements.",
+      "evidence": "Demonstrate a failed dependency call, a bounded response and state after recovery. Explain a migration, a query plan and a rollback decision.",
+      "portfolio": "Link a service case study to its API contract, repeatable tests and a short staging runbook. Label local experiments accurately.",
+      "limit": "The foundation alone does not demonstrate professional operating experience or responsibility for a live service.",
+      "extensions": [
+        "CE-02",
+        "CE-03",
+        "CE-04",
+        "CE-01",
+        "CE-06"
+      ]
+    },
+    {
+      "slug": "integration",
+      "title": "Solutions and integration trainee",
+      "kind": "Alternative",
+      "pitch": "Connect systems and make failures understandable to another team.",
+      "projects": [
+        "P03",
+        "P06",
+        "P10"
+      ],
+      "foundation": "Inspect HTTP messages, map API data to local entities and handle missing values, timeouts and invalid responses.",
+      "gap": "Practise contract version changes, integration configuration, safe handling of service credentials and clear handoff notes.",
+      "evidence": "Replay two fixture versions and a timeout. Show how an invalid record is isolated and explain what a user or operator should see.",
+      "portfolio": "Publishable material could include a sanitized field map, a small sequence diagram and a troubleshooting example using synthetic data.",
+      "limit": "One API consumer cannot demonstrate familiarity with a particular employer’s environment or vendor systems.",
+      "extensions": [
+        "CE-02",
+        "CE-04",
+        "CE-06"
+      ]
+    },
+    {
+      "slug": "qa",
+      "title": "QA and testing internship",
+      "kind": "Alternative",
+      "pitch": "Turn a reproducible failure into a useful regression test.",
+      "projects": [
+        "P01",
+        "P03",
+        "P10"
+      ],
+      "foundation": "Choose boundary inputs, compare a handler response with expectations and trace inconsistent state across requests.",
+      "gap": "Practise risk-based test planning, reproducible defect reports, fixture management and automated checks in a team workflow.",
+      "evidence": "Demonstrate a small failing case, the expected behavior and a passing regression after the fix. Explain what the test cannot detect.",
+      "portfolio": "Pair a redacted defect report with a test matrix and a repeatable command. Include the rationale for selecting each boundary.",
+      "limit": "Project tests alone leave cross-environment testing, exploratory methods and team defect triage to develop.",
+      "extensions": [
+        "CE-01",
+        "CE-02",
+        "CE-04",
+        "CE-06"
+      ]
+    },
+    {
+      "slug": "full-stack",
+      "title": "Full-stack engineering",
+      "kind": "Further study",
+      "pitch": "Connect server-rendered foundations with later client-side study.",
+      "projects": [
+        "P03",
+        "P04",
+        "P10"
+      ],
+      "foundation": "Use semantic HTML, responsive CSS, server-rendered forms, input validation and persistence.",
+      "gap": "After the JavaScript piscine, learn browser programming, client state, asynchronous interactions and client-side tests. Keep Phase 1 student projects free of JavaScript.",
+      "evidence": "For now, show a keyboard-usable form with responsive error feedback. Later, compare a client interaction against the same server contract.",
+      "portfolio": "Annotate a before-and-after usability test. Separate server-rendered work from later client-side artifacts.",
+      "limit": "Neither a server-rendered site nor a REST extension demonstrates client-side application engineering by itself.",
+      "extensions": [
+        "CE-02",
+        "CE-06"
+      ]
+    },
+    {
+      "slug": "ai-integration",
+      "title": "AI application integration",
+      "kind": "Further study",
+      "pitch": "Evaluate model outputs as untrusted data inside an application.",
+      "projects": [
+        "P06",
+        "P10"
+      ],
+      "foundation": "Frame a task, verify code and tests, protect private data and reason about malformed responses and dependencies.",
+      "gap": "After the foundation, practise structured outputs, evaluation cases, safe tool boundaries and failure handling. Compare quality, latency and cost.",
+      "evidence": "Use synthetic examples to show a valid response, a plausible but wrong result and a safe fallback. Separate schema compliance from task quality.",
+      "portfolio": "Document the evaluation criteria and failure cases with a diagram showing which data and actions are allowed. Disclose simulated responses.",
+      "limit": "Responsible AI assistance during development alone does not establish competence in building AI applications or training models.",
+      "extensions": [
+        "CE-05",
+        "CE-02",
+        "CE-06"
+      ]
+    },
+    {
+      "slug": "machine-learning",
+      "title": "Machine learning engineering",
+      "kind": "Further study",
+      "pitch": "Identify the gap between integrating a model and developing one.",
+      "projects": [
+        "P06",
+        "P09"
+      ],
+      "foundation": "Model inputs, compare algorithms and test transformations against expected outputs.",
+      "gap": "Plan separate study of probability, statistics, linear algebra, data preparation, model training, evaluation and monitoring.",
+      "evidence": "A later project could compare a baseline with a trained model on held-out data and explain error patterns and data leakage risks.",
+      "portfolio": "Clearly separate a software integration demo from a future model-development study. Describe data provenance and limitations.",
+      "limit": "Phase 1 and CE-05 leave model development and an ML engineering workflow outside their scope.",
+      "extensions": [
+        "CE-05",
+        "CE-06"
+      ]
+    }
+  ],
+  "extensions": [
+    {
+      "id": "CE-01",
+      "title": "Professional Git workflow",
+      "hours": [
+        6,
+        8
+      ],
+      "outcome": "Trace an issue through a branch, pull request, review and conflict resolution.",
+      "exercise": "Choose a small fix in a copy of a completed project. Write the issue and acceptance example, make a focused change, then resolve a competing edit and respond to a review comment.",
+      "evidence": "A readable history, a before-and-after test and a short explanation of the merge decision. Reuse relevant Git elective evidence where it already demonstrates the skill.",
+      "question": "Explain what your reviewer changed about the outcome. Which conflicting edit would a mechanical merge lose?",
+      "groups": [
+        "PE-02",
+        "PE-03",
+        "PE-04"
+      ],
+      "projects": [
+        "P01",
+        "P02"
+      ],
+      "reading": {
+        "url": "https://docs.github.com/en/get-started/using-github/github-flow",
+        "publisher": "GitHub Docs",
+        "title": "GitHub flow",
+        "section": "Following GitHub flow · Create a branch through Create a pull request"
+      }
+    },
+    {
+      "id": "CE-02",
+      "title": "REST API engineering",
+      "hours": [
+        12,
+        16
+      ],
+      "outcome": "Expose one operation as a JSON API with validation, documented errors, an OpenAPI description and tests.",
+      "exercise": "Use a separate copy of a handler. Specify one success response and two distinct failures before implementing the contract. Test status, headers and bodies for each example.",
+      "evidence": "A machine-readable contract and request tests demonstrating how a client distinguishes invalid input from a service failure. Keep required server-rendered behavior intact.",
+      "question": "Change one field in a fixture. Can you explain whether the client and contract still agree?",
+      "groups": [
+        "NW-04",
+        "BE-02",
+        "BE-03",
+        "BE-04",
+        "TD-03"
+      ],
+      "projects": [
+        "P03",
+        "P10"
+      ],
+      "reading": {
+        "url": "https://spec.openapis.org/oas/v3.1.1.html#operation-object",
+        "publisher": "OpenAPI Initiative",
+        "title": "OpenAPI Specification v3.1.1",
+        "section": "§4.8.10 · Operation Object and example"
+      }
+    },
+    {
+      "id": "CE-03",
+      "title": "PostgreSQL/database delivery",
+      "hours": [
+        10,
+        14
+      ],
+      "outcome": "Transfer a small relational feature to PostgreSQL and practise migrations, connection handling and query-plan analysis.",
+      "exercise": "Keep Forum’s required data store intact. In an isolated copy, transfer a relationship and its constraints. Exercise a migration and recovery on sample rows, then compare a representative query plan before and after a change.",
+      "evidence": "A reproducible migration, connection configuration without secrets, integrity checks and an annotated plan comparison.",
+      "question": "What changed in the plan, what stayed correct and how would you recover the original data?",
+      "groups": [
+        "DB-06",
+        "DB-09",
+        "DB-10",
+        "DB-11"
+      ],
+      "projects": [
+        "P10"
+      ],
+      "reading": {
+        "url": "https://www.postgresql.org/docs/current/using-explain.html",
+        "publisher": "PostgreSQL",
+        "title": "Using EXPLAIN",
+        "section": "§14.1.1 · EXPLAIN Basics"
+      }
+    },
+    {
+      "id": "CE-04",
+      "title": "Production delivery basics",
+      "hours": [
+        12,
+        18
+      ],
+      "outcome": "Connect continuous integration, Docker Compose, configuration and logs in a safe staging rehearsal.",
+      "exercise": "In a disposable environment, describe the app and its dependencies, run repeatable checks, vary one configuration value and diagnose a failed start from redacted logs. Practise restoring a known working version.",
+      "evidence": "CI results, a clean Compose run, a configuration example and a recovery note. A local staging demonstration is enough for this exercise. No public deployment required.",
+      "question": "Which signal would stop a release, and how would you recover without exposing credentials?",
+      "groups": [
+        "SD-02",
+        "SD-03",
+        "SD-04",
+        "SD-06",
+        "SA-06"
+      ],
+      "projects": [
+        "P05",
+        "P10"
+      ],
+      "reading": {
+        "url": "https://docs.docker.com/compose/intro/compose-application-model/",
+        "publisher": "Docker Docs",
+        "title": "How Compose works",
+        "section": "Opening description of services, networks and volumes"
+      }
+    },
+    {
+      "id": "CE-05",
+      "title": "Applied AI integration",
+      "hours": [
+        12,
+        18
+      ],
+      "outcome": "Design a Go or other appropriate API integration with structured outputs, evaluation, tool boundaries and failure handling.",
+      "exercise": "Start with a mock API and synthetic data. Specify the allowed output shape and evaluate valid, malformed and misleading replies. Trace timeouts, privacy and security risks, cost and latency. Explain when a tool action must stop for review.",
+      "evidence": "A contract, evaluation examples, a fallback demonstration and a written privacy and cost review. Distinguish simulated values from measured results. Compass sends no requests to AI services.",
+      "question": "How would you reject a plausible but incorrect answer that parses successfully? Which actions must remain outside model control?",
+      "groups": [
+        "AI-01",
+        "AI-03",
+        "AI-06",
+        "AI-07",
+        "AI-08",
+        "AI-09",
+        "BE-04"
+      ],
+      "projects": [
+        "P06"
+      ],
+      "reading": {
+        "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+        "publisher": "Anthropic",
+        "title": "Demystifying evals for AI agents",
+        "section": "02 · The structure of an evaluation, focusing on task, trial and outcome"
+      }
+    },
+    {
+      "id": "CE-06",
+      "title": "Portfolio/interview",
+      "hours": [
+        6,
+        10
+      ],
+      "outcome": "Turn existing technical work into a case study, README, demo, CV entry and mock interview.",
+      "exercise": "Choose a change you can defend. Reproduce it in a clean environment with synthetic data. Show the original problem, rejected alternative, test and limitation, then ask a peer for an unfamiliar follow-up.",
+      "evidence": "A concise case study, reproducible README, demo plan and factual CV bullet. Include what you personally contributed and a revision after mock interview feedback.",
+      "question": "Can another person reproduce the result and distinguish your contribution from the team’s work?",
+      "groups": [
+        "PE-01",
+        "PE-04",
+        "PE-05",
+        "PE-06"
+      ],
+      "projects": [
+        "P09",
+        "P10"
+      ],
+      "reading": {
+        "url": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes",
+        "publisher": "GitHub Docs",
+        "title": "About the repository README file",
+        "section": "About READMEs · project purpose, setup and help"
+      }
+    }
+  ],
+  "upgrades": [
+    {
+      "project": "P01",
+      "title": "Practical CLI",
+      "idea": "Show a command, a failure case and an actionable message in a clean environment.",
+      "extension": "CE-06"
+    },
+    {
+      "project": "P02",
+      "title": "Reusable library",
+      "idea": "Separate rendering from the caller and document one reusable interface with tests.",
+      "extension": "CE-01"
+    },
+    {
+      "project": "P03",
+      "title": "JSON API",
+      "idea": "Compare a small JSON endpoint with the original form handler and test both.",
+      "extension": "CE-02"
+    },
+    {
+      "project": "P04",
+      "title": "Accessibility",
+      "idea": "Document keyboard navigation, readable feedback and a change prompted by an outside user.",
+      "extension": "CE-06"
+    },
+    {
+      "project": "P05",
+      "title": "CI and reproducibility",
+      "idea": "Turn the documented clean build into an automated check and explain a failed run.",
+      "extension": "CE-04"
+    },
+    {
+      "project": "P06",
+      "title": "Robust integration",
+      "idea": "Replay a slow response and a changed payload. Show the fallback and a useful diagnostic.",
+      "extension": "CE-02"
+    },
+    {
+      "project": "P07A",
+      "title": "Load and diagnostics",
+      "idea": "Run a controlled local session with slow clients and document resource cleanup.",
+      "extension": "CE-04"
+    },
+    {
+      "project": "P07B",
+      "title": "Benchmarks",
+      "idea": "Compare two pruning choices on fixed inputs and verify the result before interpreting time.",
+      "extension": "CE-06"
+    },
+    {
+      "project": "P08B",
+      "title": "Filesystem tests",
+      "idea": "Compare permission errors, nested directories and special entries using a disposable fixture.",
+      "extension": "CE-01"
+    },
+    {
+      "project": "P09",
+      "title": "Algorithm comparison",
+      "idea": "Explain which route strategy wins on two contrasting examples and where it falls short.",
+      "extension": "CE-06"
+    },
+    {
+      "project": "P10",
+      "title": "API, PostgreSQL and delivery",
+      "idea": "In a separate copy, document an endpoint, database transfer, CI checks and a staging deployment rehearsal.",
+      "extension": "CE-03"
+    }
+  ]
+}

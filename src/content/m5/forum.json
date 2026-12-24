@@ -1,0 +1,342 @@
+[
+  {
+    "id": "OPT-13",
+    "prior": "Reuse P06 artist identities, links between records and the Go templates that display them.",
+    "groups": [
+      "PG-03",
+      "DS-09",
+      "BE-05",
+      "FE-05",
+      "TD-01"
+    ],
+    "minimum": [
+      "Normalize case for matching and preserve the original display text. Search by artist or band, member, location, first album date and creation year.",
+      "Show suggestions as the visitor types. Label each by its matching field and keep distinct matches for the same name.",
+      "Compare a scan with an index for lookup time, storage and updates. Test empty input and searches that find nothing."
+    ],
+    "recommended": "Try the same searches with a keyboard in two browsers and record which suggestion labels remain understandable.",
+    "exercise": "Make up a performer who appears as a solo artist and a band member. Trace a mixed-case query through both records, then try a partial location and an unknown year.",
+    "evidence": "Bring a table of expected suggestions and results, a demonstration of both name matches and a short explanation of the search cost.",
+    "pitfall": "A map with a single entry per display name can silently discard another matching artist or role.",
+    "exclude": "Fuzzy ranking and external search services are outside the local target. A submit-only search omits the required suggestions.",
+    "worth": "Useful for practising search trade-offs and making ambiguous results understandable to visitors.",
+    "defer": "Wait for campus confirmation that the full suggestion behaviour can be met without JavaScript. If JavaScript is required, defer until after the JavaScript piscine.",
+    "question": "Can you show two labeled suggestions for the same name and explain how each finds the correct artist records?",
+    "subject": {
+      "url": "https://raw.githubusercontent.com/01-edu/public/master/subjects/groupie-tracker/search-bar/README.md",
+      "summary": "Use Go standard packages for case-insensitive search across five attributes, with labeled suggestions during typing."
+    },
+    "audit": {
+      "url": "https://raw.githubusercontent.com/01-edu/public/master/subjects/groupie-tracker/search-bar/audit/README.md",
+      "summary": "Reviewers try partial names and locations while typing, then compare results for members, dates and different letter cases."
+    },
+    "compatibility": "Check first",
+    "reason": "The subject links to JavaScript event guidance without explicitly requiring the language. Browser support for native suggestions varies. Confirm that the full interaction satisfies the audit.",
+    "resources": [
+      {
+        "title": "strings package",
+        "publisher": "Go",
+        "url": "https://pkg.go.dev/strings#ToLower",
+        "section": "ToLower",
+        "why": "Check how case conversion affects a comparison key while the original spelling remains available for display.",
+        "group": "PG-03",
+        "kind": "Essential",
+        "type": "Documentation",
+        "focus": "Apply case normalization to text fields."
+      },
+      {
+        "title": "The HTML data list element",
+        "publisher": "MDN Web Docs",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/datalist#usage_notes",
+        "section": "Usage notes and Accessibility",
+        "why": "Check browser variation in option labels and keyboard access before assessing feasibility. This example carries no audit approval.",
+        "group": "FE-05",
+        "kind": "Reference",
+        "type": "Documentation",
+        "focus": "Explain native suggestion behaviour and its limitations."
+      }
+    ]
+  },
+  {
+    "id": "OPT-14",
+    "prior": "Reuse Forum registration, local password checks, server-side sessions and authorization rules.",
+    "groups": [
+      "BE-07",
+      "BE-08",
+      "WS-06",
+      "WS-07",
+      "TD-05"
+    ],
+    "minimum": [
+      "Explain OAuth authorization and the identity information that OpenID Connect adds. Compare the Google and GitHub flows in their current documentation.",
+      "Support registration and sign-in with both named providers. Explain how each confirmed provider identity links to a Forum account.",
+      "Check the callback against the originating request. Test successful sign-in, cancellation, mismatched state and failed linking without exposing credentials."
+    ],
+    "recommended": "Draw a sequence diagram that marks when a provider grants access and when Forum creates its own session.",
+    "exercise": "Use a local test double with two fictional provider identities sharing a display name. Compare a valid callback, a cancelled sign-in and a callback with mismatched state.",
+    "evidence": "Show sanitized traces for each provider, the resulting account and session decisions, and tests proving failed callbacks leave accounts unchanged.",
+    "pitfall": "Matching by display name alone can link unrelated users. Provider approval alone does not decide what a Forum user may edit.",
+    "exclude": "Keep local authentication working. A third provider and a new identity service are outside the local target.",
+    "worth": "Useful for practising external service integration and explaining identity boundaries to a backend reviewer.",
+    "defer": "Wait if local login or logout is unreliable, or if safe provider configuration and allowed packages are still unclear.",
+    "question": "Can you trace a successful login and show that a rejected callback creates neither an account link nor a session?",
+    "subject": {
+      "url": "https://raw.githubusercontent.com/01-edu/public/master/subjects/forum/authentication/README.md",
+      "summary": "The public Go subject names Google and GitHub for registration and login. Check its package list before choosing dependencies."
+    },
+    "audit": {
+      "url": "https://raw.githubusercontent.com/01-edu/public/master/subjects/forum/authentication/audit/README.md",
+      "summary": "Reviewers check both providers, posting and logout, repeat sign-in, duplicate registration and local credential errors."
+    },
+    "compatibility": "Compatible",
+    "reason": "Both providers document server-side redirect flows. No student JavaScript is specified. Confirm campus dependencies and provider setup before implementation.",
+    "resources": [
+      {
+        "title": "OpenID Connect",
+        "publisher": "Google for Developers",
+        "url": "https://developers.google.com/identity/openid-connect/openid-connect#server-flow",
+        "section": "Server flow · steps 1–6",
+        "why": "Trace state verification and the use of an ID token before local sign-in.",
+        "group": "BE-07",
+        "kind": "Essential",
+        "type": "Documentation",
+        "focus": "Explain the server-side identity checks."
+      },
+      {
+        "title": "Authorizing OAuth apps",
+        "publisher": "GitHub Docs",
+        "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps#web-application-flow",
+        "section": "Web application flow",
+        "why": "Follow the redirect and state check, then identify where the app learns which GitHub user authorized access.",
+        "group": "WS-06",
+        "kind": "Essential",
+        "type": "Documentation",
+        "focus": "Trace success and rejection at the callback."
+      }
+    ]
+  },
+  {
+    "id": "OPT-15",
+    "prior": "Reuse Forum post creation, form handling, authorization and the relationship between a post and its stored data.",
+    "groups": [
+      "BE-02",
+      "WS-02",
+      "PG-08",
+      "TD-03",
+      "TD-05"
+    ],
+    "minimum": [
+      "Process text and image fields from a multipart request for a registered author. Support at least JPEG, PNG and GIF.",
+      "Enforce the published 20 MB image limit and validate file type on the server. Give the author clear feedback on rejection.",
+      "Keep each image associated with its post for readers and guests. Test retrieval, invalid data and storage failures."
+    ],
+    "recommended": "Compare how the page behaves when an image cannot be loaded and provide useful fallback text.",
+    "exercise": "Build local fixtures for the three formats. Compare a boundary-size image, one just over the limit and an invalid file. Simulate a failed storage write.",
+    "evidence": "Show acceptance and rejection tests, one post revisited as a guest and the stored state after the failed write.",
+    "pitfall": "A multipart memory threshold can move data to disk. It does not enforce the maximum image size. A client-supplied type label alone is insufficient.",
+    "exclude": "Extra formats, cloud storage and an image editor are outside the local minimum.",
+    "worth": "Useful for practising the point where an HTTP request becomes persistent content and handling a partial write.",
+    "defer": "Resolve gaps in post permissions, file handling or error reporting first. Confirm the campus size convention before boundary tests.",
+    "question": "Can you demonstrate a rejected upload and show that it leaves no broken image reference on the post?",
+    "subject": {
+      "url": "https://raw.githubusercontent.com/01-edu/public/master/subjects/forum/image-upload/README.md",
+      "summary": "Registered authors can attach an image to post text. JPEG, PNG and GIF are required, with a 20 MB ceiling and an oversize warning. Guests can view images."
+    },
+    "audit": {
+      "url": "https://raw.githubusercontent.com/01-edu/public/master/subjects/forum/image-upload/audit/README.md",
+      "summary": "Reviewers create posts in all three formats, try an oversized image and return to a post to check the attachment remains visible."
+    },
+    "compatibility": "Compatible",
+    "reason": "The Go backend can receive multipart forms and render stored images through HTML. No student JavaScript is specified.",
+    "resources": [
+      {
+        "title": "File Upload Cheat Sheet",
+        "publisher": "OWASP",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html#content-type-validation",
+        "section": "Content-Type Validation and File Signature Validation",
+        "why": "Compare the limits of each signal before deciding whether to accept an image.",
+        "group": "WS-02",
+        "kind": "Essential",
+        "type": "Guidance",
+        "focus": "Explain why several checks are needed."
+      },
+      {
+        "title": "net/http package",
+        "publisher": "Go",
+        "url": "https://pkg.go.dev/net/http#Request.ParseMultipartForm",
+        "section": "Request.ParseMultipartForm",
+        "why": "Trace how the parser divides uploaded data between memory and temporary storage.",
+        "group": "BE-02",
+        "kind": "Reference",
+        "type": "Documentation",
+        "focus": "Distinguish parser memory use from an upload limit."
+      }
+    ]
+  },
+  {
+    "id": "OPT-16",
+    "prior": "Keep Forum password hashing, access checks, validation, secure cookies and session expiry in place.",
+    "groups": [
+      "WS-01",
+      "WS-03",
+      "WS-07",
+      "BE-01",
+      "BE-08",
+      "TD-05"
+    ],
+    "minimum": [
+      "Configure HTTPS with a certificate and explain TLS settings and server timeouts.",
+      "Implement rate limiting and test the request that reaches the limit, the first rejection and later recovery.",
+      "Keep session state on the server across restarts. Show that expiry and logout still invalidate a session.",
+      "Review the configuration and test the controls in an isolated local setup with test accounts."
+    ],
+    "recommended": "Compare two rate-limit policies for a shared network. Explain which legitimate requests each could reject.",
+    "exercise": "In a local test, use a simulated clock and a small request allowance. Restart the service with one valid and one expired test session. Check both again after logout.",
+    "evidence": "Bring a redacted TLS configuration review, repeatable limit and recovery tests, and a session lifecycle table covering restart, expiry and logout.",
+    "pitfall": "Persisting a session record without rechecking expiry can revive a session that should have ended.",
+    "exclude": "Core Forum security remains required. The public subject treats database encryption as a bonus. No public deployment is needed for this exercise.",
+    "worth": "Useful for connecting transport, resource limits and session lifetime to observable service behaviour.",
+    "defer": "Resolve the password wording with the campus first. Postpone this work if basic Forum security or a safe local test setup is missing.",
+    "question": "Can you demonstrate that an expired session stays invalid after restart and explain how a limited request recovers?",
+    "subject": {
+      "url": "https://raw.githubusercontent.com/01-edu/public/master/subjects/forum/security/README.md",
+      "summary": "The public brief covers HTTPS, rate limiting and distinct session identifiers backed by server state. It uses the term encryption for password storage."
+    },
+    "audit": {
+      "url": "https://raw.githubusercontent.com/01-edu/public/master/subjects/forum/security/audit/README.md",
+      "summary": "Reviewers inspect TLS settings, server timeouts, request limits, password protection, a UUID session cookie, certificate configuration and packages."
+    },
+    "compatibility": "Check first",
+    "reason": "The password wording needs campus clarification. Preserve the approved one-way password hashing policy. Never replace it with reversible password storage. No student JavaScript is specified.",
+    "resources": [
+      {
+        "title": "Password Storage Cheat Sheet",
+        "publisher": "OWASP",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html#hashing-vs-encryption",
+        "section": "Hashing vs Encryption",
+        "why": "Explain the wording conflict to a reviewer and preserve the existing password safeguards.",
+        "group": "WS-03",
+        "kind": "Essential",
+        "type": "Guidance",
+        "focus": "Distinguish password hashing from reversible storage."
+      },
+      {
+        "title": "Session Management Cheat Sheet",
+        "publisher": "OWASP",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html#session-expiration",
+        "section": "Session Expiration · automatic and manual expiry",
+        "why": "Decide which test sessions must remain invalid when the application reloads persistent state.",
+        "group": "WS-07",
+        "kind": "Essential",
+        "type": "Guidance",
+        "focus": "Apply expiry and logout rules across restarts."
+      }
+    ]
+  },
+  {
+    "id": "OPT-17",
+    "prior": "Reuse Forum account identity, per-request authorization, post visibility and database updates.",
+    "groups": [
+      "BE-06",
+      "BE-07",
+      "WS-08",
+      "SA-05",
+      "TD-02"
+    ],
+    "minimum": [
+      "Distinguish guests, users, moderators and administrators. Check each action against the current role and content state on the server.",
+      "Model how a post awaiting approval becomes visible. Track moderator requests, promotion, demotion, reports and administrator replies.",
+      "Apply the specified deletion and category permissions. Test allowed actions and verify that denied actions leave stored content unchanged."
+    ],
+    "recommended": "Compare two moderation decisions arriving close together and describe how the final state should be explained to reviewers.",
+    "exercise": "Use fictional accounts to follow one pending post and one moderator request. Promote a reviewer, process a report, then demote the reviewer and repeat a restricted action.",
+    "evidence": "Bring a role and action table, a visibility trace before and after approval and a test showing a denied change after demotion.",
+    "pitfall": "A hidden button cannot enforce a permission. A previously opened page may still show controls after the user changes roles.",
+    "exclude": "More roles, automated classification and an external moderation service are outside the local minimum.",
+    "worth": "Useful for practising backend authorization when both the actor and the content can change state.",
+    "defer": "Resolve uncertainties about basic ownership or visibility first. Confirm which posts need approval in the applicable subject.",
+    "question": "Can you show that a demoted moderator loses the restricted action and that a rejected request preserves the post?",
+    "subject": {
+      "url": "https://raw.githubusercontent.com/01-edu/public/master/subjects/forum/moderation/README.md",
+      "summary": "The brief describes four roles, moderation before publication where applicable, role requests, reports, replies and administrator control of content and categories."
+    },
+    "audit": {
+      "url": "https://raw.githubusercontent.com/01-edu/public/master/subjects/forum/moderation/audit/README.md",
+      "summary": "Reviewers compare guest and member actions, then follow moderator requests, promotion, deletion, reports, responses and demotion."
+    },
+    "compatibility": "Compatible",
+    "reason": "The workflow supports Go handlers and server-rendered forms. Neither public document requires student JavaScript.",
+    "resources": [
+      {
+        "title": "Authorization Cheat Sheet",
+        "publisher": "OWASP",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html#validate-the-permissions-on-every-request",
+        "section": "Validate the Permissions on Every Request",
+        "why": "Connect each action in the role table to a server decision, including the request after a role changes.",
+        "group": "WS-08",
+        "kind": "Essential",
+        "type": "Guidance",
+        "focus": "Apply permission checks to changing roles."
+      }
+    ]
+  },
+  {
+    "id": "OPT-18",
+    "prior": "Reuse Forum posts, comments, reactions, owner checks, SQL joins and transaction handling.",
+    "groups": [
+      "BE-05",
+      "BE-10",
+      "DB-05",
+      "DB-08",
+      "WS-08",
+      "TD-02"
+    ],
+    "minimum": [
+      "Notify post authors about likes, dislikes and comments. Distinguish the person acting from the recipient.",
+      "Build a personal activity history with SQL joins for authored posts, reactions and comments together with their parent posts.",
+      "Support authorized edits and removal of posts and comments. Test the effect of changes and failed writes on related views."
+    ],
+    "recommended": "Compare query plans for a small and a larger activity history. Explain where an index could help and what it costs to maintain.",
+    "exercise": "Use two test users and one post. Have the second user react and comment. Predict each view, edit the comment, remove it and compare the results with a simulated failed update.",
+    "evidence": "Show both users’ activity and notification views, the query relationships and a consistency test for an edit or deletion that fails.",
+    "pitfall": "Joining reactions and comments through a post can multiply rows and make one event appear several times.",
+    "exclude": "The public documents prescribe no WebSockets or JavaScript implementation. Keep the required notifications, activity history and editing behaviour.",
+    "worth": "Useful for demonstrating how one backend change affects several readers and related SQL queries.",
+    "defer": "Resolve gaps in joins, ownership or rollback first. Confirm campus delivery expectations if notification timing is unclear.",
+    "question": "Can you explain which account receives a notification and show that a failed edit leaves the related views consistent?",
+    "subject": {
+      "url": "https://raw.githubusercontent.com/01-edu/public/master/subjects/forum/advanced-features/README.md",
+      "summary": "Notify authors about reactions and comments, show each user their own activity and support editing and removal of posts and comments."
+    },
+    "audit": {
+      "url": "https://raw.githubusercontent.com/01-edu/public/master/subjects/forum/advanced-features/audit/README.md",
+      "summary": "Reviewers switch users to check notifications, examine personal history including the parent post and exercise edits and deletion."
+    },
+    "compatibility": "Compatible",
+    "reason": "The brief mentions real-time notifications as a learning topic. The public audit checks receipt on return and specifies no transport. If the campus requires JavaScript, defer until after the JavaScript piscine.",
+    "resources": [
+      {
+        "title": "SELECT",
+        "publisher": "SQLite",
+        "url": "https://www.sqlite.org/lang_select.html#determination_of_input_data_from_clause_processing_",
+        "section": "2.1 · Determination of input data · FROM clause processing",
+        "why": "Trace how joins combine rows and explain repeated activity entries using a small example.",
+        "group": "DB-05",
+        "kind": "Essential",
+        "type": "Documentation",
+        "focus": "Predict join results for related records."
+      },
+      {
+        "title": "Executing transactions",
+        "publisher": "Go",
+        "url": "https://go.dev/doc/database/execute-transactions#best_practices",
+        "section": "Best practices and Example",
+        "why": "Identify which related changes must succeed together and when a failed write should roll back.",
+        "group": "DB-08",
+        "kind": "Reference",
+        "type": "Documentation",
+        "focus": "Trace commit and rollback in a coordinated update."
+      }
+    ]
+  }
+]

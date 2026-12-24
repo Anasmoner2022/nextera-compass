@@ -1,0 +1,68 @@
+[
+  {
+    "group": "PS-01",
+    "title": "Variables and Decomp",
+    "publisher": "Stanford University · CS106A",
+    "section": "Page 28 · Top Down strategy",
+    "level": "Break a problem into smaller tasks",
+    "why": "Decide what one function should provide to its caller before working out the details of that function.",
+    "kind": "Reference",
+    "url": "https://web.stanford.edu/class/archive/cs/cs106a/cs106a.1238/lectures/03-decomposition/lecture.pdf#page=28",
+    "checked": "2026-12-23"
+  },
+  {
+    "group": "PS-02",
+    "title": "State Spaces and Search Problems",
+    "publisher": "UC Berkeley · CS 188",
+    "section": "§1.2 · Opening list of problem elements, through the goal test",
+    "level": "Model state, actions and transitions",
+    "why": "Describe what can change, which actions are possible and how a student can recognize the desired state. Only the opening definitions are relevant here.",
+    "kind": "Reference",
+    "url": "https://inst.eecs.berkeley.edu/~cs188/textbook/search/state.html#12-state-spaces-and-search-problems",
+    "checked": "2026-12-23"
+  },
+  {
+    "group": "PS-03",
+    "title": "Writing user stories",
+    "publisher": "GOV.UK Service Manual",
+    "section": "Acceptance criteria",
+    "level": "Translate a requirement into observable checks",
+    "why": "Compare a general goal with concrete outcomes. Identify an assumption that still needs clarification before writing a test.",
+    "kind": "Reference",
+    "url": "https://www.gov.uk/service-manual/agile-delivery/writing-user-stories#acceptance-criteria",
+    "checked": "2026-12-23"
+  },
+  {
+    "group": "PS-05",
+    "title": "The Job Shop Problem",
+    "publisher": "Google for Developers · OR-Tools",
+    "section": "Opening constraints and Example Problem through the first schedule diagram",
+    "level": "Compare feasibility and completion time",
+    "why": "Check whether each task respects the ordering and capacity constraints. Explain why a legal schedule might finish later than another. Skip the solver and code sections.",
+    "kind": "Reference",
+    "url": "https://developers.google.com/optimization/scheduling/job_shop#example_problem",
+    "checked": "2026-12-23"
+  },
+  {
+    "group": "PS-06",
+    "title": "Loop invariants",
+    "publisher": "Cornell University · CS 2110",
+    "section": "Using loop invariants to show code is correct · opening discussion through Termination",
+    "level": "Explain preservation, correctness and termination",
+    "why": "Distinguish a rule that remains true at each step from the separate reason the process finishes. Use the reasoning outline only. Formal proofs remain outside the minimum.",
+    "kind": "Reference",
+    "url": "https://www.cs.cornell.edu/courses/cs2110/2022fa/lectures/loopinv/",
+    "checked": "2026-12-23"
+  },
+  {
+    "group": "OS-04",
+    "title": "Course Overview + The Shell",
+    "publisher": "MIT · The Missing Semester",
+    "section": "Connecting programs",
+    "level": "Trace pipes and input and output redirection",
+    "why": "Follow data between processes and files. Predict which program receives each stream before testing in a disposable directory.",
+    "kind": "Reference",
+    "url": "https://missing.csail.mit.edu/2020/course-shell/#connecting-programs",
+    "checked": "2026-12-23"
+  }
+]
